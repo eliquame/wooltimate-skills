@@ -1,0 +1,11 @@
+{
+  "name": "wooltimate",
+  "displayName": "Wooltimate AI skills",
+  "version": "1.1.4",
+  "description": "Companion skill for the Wooltimate AI WordPress / WooCommerce plugin: how Claude should work safely through its tools (preview, approval, undo) and where the plugin's built-in guides are.",
+  "author": { "name": "simplecreative.hu", "url": "https://simplecreative.hu" },
+  "homepage": "https://github.com/eliquame/wooltimate-skills",
+  "repository": "https://github.com/eliquame/wooltimate-skills",
+  "license": "Apache-2.0",
+  "keywords": ["wordpress", "woocommerce", "wooltimate", "mcp", "skills"]
+}
