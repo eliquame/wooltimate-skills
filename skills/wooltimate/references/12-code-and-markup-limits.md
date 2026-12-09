@@ -1,0 +1,95 @@
+# Code and markup limits – what the pipeline refuses, and the PHP snippet flow
+
+When to read: a write is refused for markup, a shortcode or code (`script_markup`, `shortcode_added`, `code_*`,
+`bricks_*_refused`), or the person wants custom PHP / JS / CSS. **Where** code belongs and how to check it runs:
+`wooltimate-describe {"guide": "code-placement"}` – read it first; this file adds only what it lacks. Measured on
+plugin 1.1.5 – the refusal's `hint` wins.
+
+## Markup in any text you write
+One rule for every writer (content, blocks, block attribute values, custom fields, ACF texts, variation descriptions,
+builder texts) and every role. It looks only at **new** parts – markup the stored text already holds may stay.
+- **Allowlist of elements:** ordinary post HTML, form controls, picture / video / audio, canvas, dialog. Anything else
+  is code (`script_markup`).
+- **Always code:** `script`, `style`, `iframe`, `object`, `svg`, `math`, `noscript`, `template`, `textarea`, `title`,
+  `xmp`, `plaintext`, `noembed`, `noframes`; `on…=` attributes, `srcdoc`, `data-wp-*` (Interactivity API); CDATA,
+  `<?…`, a comment holding `<`, a bogus comment or doctype; a `javascript:` / `vbscript:` / unusual URL scheme
+  (`data:` only for raster images); a tag cut in two by a block boundary; blocks nested deeper than 64.
+- Why: WordPress' HTML tag processor and a browser can read these differently (or they run script), so the check
+  could be fooled. It is not a judgement on the person's intent.
+- Instead: an icon or picture → image block / media; a video → embed block with the URL; a link → plain http(s).
+- Exception: an administrator's full connection with the admin's "code inside the builder" switch on may write it –
+  then as a high-risk call (destroy gateway, the person's yes).
+- A stored text that already holds `svg`, `math`, `noscript`, `template` or CDATA cannot be changed in part by your
+  connection (`markup_not_keepable`): change its block with block tools, or a person edits it.
+- Markup your role's HTML filter would alter is refused unchanged-or-nothing (`markup_filtered`) – `gutenberg` guide.
+
+## Shortcodes
+- A bracketed tag counts as a shortcode when WordPress has it registered – now, or on a front-end page view the plugin
+  saw. Until such a view was seen (or when the list overflows) **every** `[` + name counts (fail closed). So "[AKCIÓ]"
+  may pass on one site and be refused on another: write test marks as "(teszt)".
+- Not shortcodes: digits only (`[1]`, `[2024]`), JSON data (`[{"…"}]`), text in a title.
+- New or changed shortcodes are refused (`shortcode_added`) unless an admin allowed shortcodes – then each such write
+  is high risk. A REST writer never writes one. Unchanged stored shortcodes stay.
+
+## Page builders (details in the builder guides)
+- PHP never goes into a builder (code elements with PHP, query editors, `<?`) – it goes through `code-snippet-propose`.
+- JS in code elements / JS interactions / page scripts: only an administrator's full connection with the builder
+  code switch on. `{echo:fn}` only for a function on the builder's own echo allowlist; `{do_action:}` only for the
+  WooCommerce template hooks the builder's presets print (`bricks` guide, chapter on code).
+- Form actions, recipients, sender, reply-to, redirect, webhooks: always a person in the builder. Vendor abilities
+  that write notification or e-mail recipients are blocked on the bridge too.
+- Elementor custom CSS and style writes: `elementor` guide, Style and CSS.
+
+## Code rights by connection
+| Connection | CSS / JS / HTML snippets | PHP snippets | Builder code (JS, HTML) |
+|---|---|---|---|
+| full, user with `manage_options` + `unfiltered_html` | as the security level says (`10-…`) | chat yes (or per level); `code_path: chat` | with the builder code switch |
+| full, any other user | wp-admin approval queue | wp-admin approval queue | refused; builder texts are filtered by the role's HTML rules |
+| draft / read | refused (`code_level`) | refused | refused |
+
+`code_path: none` = no code at all (below full, or every code place switched off). Without a chosen security level a
+live site sends even the administrator's code to wp-admin (`code_path: wp_admin`). Check it before promising anything.
+
+## The PHP snippet flow
+1. `code-snippet-propose {"type", "title", "purpose", "code", "target"?, "location"?}`. Title and purpose without
+   square brackets. Code ≤ 16 KB.
+2. Static check (refused with a line reason, `code_refused`): `eval` / dynamic calls, shell and system calls, network
+   and file writes, raw database calls and `$wpdb` writes, users / roles / capabilities / passwords, hooks that decide
+   logins or rights, Wooltimate's own hooks and options, core options such as site URL or active plugins. Rewrite the
+   construct; never try to slip past the check.
+3. **Trial load:** the site loads the code once in a separate request. The top level really runs – put the work inside
+   hooks; guard functions with `function_exists` and prefix names.
+4. Chat path: `confirmation_required` → the person's yes → written **and switched on**, `change_id`, undo removes it.
+   wp-admin path: the call only files a proposal (`approval_required`); the admin's approval runs the same check,
+   trial load and switch-on; a failed trial writes nothing and the row says why. Follow it with `approval-get` (its
+   `state`: waiting / rejected / approved_not_running / running).
+5. Verify the effect (`code-placement#verify`).
+
+## Changing code you already placed
+- Send a **new version**, never a second copy: `code-snippet-propose` with `snippet_id` = the ref from the first answer
+  or `wooltimate-changes` (`"wpcode:12"`, `"code-snippets:5"`, `"file:code-…"`). The trial runs without the earlier
+  version, so the same function name does not hit "cannot redeclare"; the earlier version is switched off only after a
+  successful trial and is kept – undo of the new one switches it back on. Same place and type; give `location` again.
+- A second copy beside the first declares the same functions → fatal error on the trial (or the site). Do not stack
+  copies when "it does not work" – find why with `diag-hooks` / `diag-error-log`.
+- A pending proposal you want to replace: withdraw it first (`approval-cancel`), then propose the new version.
+- Only code Wooltimate wrote can be switched or removed through it (`code_not_ours` otherwise).
+
+## Code switches (admin, wp-admin)
+- Four places: snippet plugin, child theme, mu-plugin, builder code. Measured on 1.1.5: on by default without an end;
+  an admin can switch a place off or give it 1 / 7 / 30 days. An expired switch stops **new** proposals only;
+  code already approved keeps running – unless an admin switched the place off, which stops that place's files.
+- `code_switch_off` = this place is off now: nothing was written. `code_target_unavailable` = that snippet plugin is
+  not active → `target: "auto"`. With code off, hand the code over as text with where it should go.
+
+## Snippet-plugin traps
+- **WPCode:** it runs snippets from its own cache. A snippet only set to draft can still run until that cache is
+  rebuilt; Wooltimate rebuilds it when it switches one off. If you see a "switched off" WPCode snippet still acting,
+  report it – do not add a counter-snippet.
+- **Fluent Snippets:** snippets are files; in its standalone mode they can run even while the plugin is switched off,
+  and their state cannot be read then. Never say "it no longer runs" without checking the effect. It also executes the
+  code when saving – the trial load is the only safe preview.
+- **Code Snippets:** its safe mode is a wp-config constant – a person's step.
+- After removing code, read back that it is gone (`code_snippet_left` names a leftover).
+- Snippet plugins that publish their own write abilities to every MCP client (the adapter's default server) bypass
+  this flow: write code only through Wooltimate.

@@ -3,6 +3,23 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.1.7 – 2026-12-09
+
+- Ten new field-note references in the `wooltimate` skill, from the project's test and survey rounds (general, no site
+  data; checked against plugin 1.1.5), routed from a new "Field notes" table in `SKILL.md`:
+  - `references/10-levels-approvals-refusals.md` – levels, confirmations, live approvals, why a call was refused.
+  - `references/11-tool-traps-and-error-codes.md` – using the gateways well; error code table.
+  - `references/12-code-and-markup-limits.md` – refused markup, shortcodes, code rights, snippet flow and plugins.
+  - `references/13-connect-troubleshooting.md` – HTTPS, lost secret, 401 / 403, firewalls and caches, adapter clashes.
+  - `references/14-woocommerce-store-traps.md` – shipping, refunds and e-mails, HPOS, prices, store settings, imports.
+  - `references/15-vendor-plugins.md` – ACF / ACPT / JetEngine storage, Fluent, WP All Import, SEO, tracking, cache.
+  - `references/16-site-survey-and-diagnostics.md` – survey order, blind spots, local copies, privacy findings.
+  - `references/17-performance-probes-and-speedups.md` – measuring, option priming, asset diet, LCP, safe rollout.
+  - `references/18-hungarian-eu-webshop.md` – HU store settings, gross / net shipping, legal pages, EAA, filters, CWV.
+  - `references/19-elementor-notes.md` – open editor, outline, write traps, Elementor's own MCP, V4, theme ports.
+- `bricks-field-notes`: five new references – `15` Bricks 2.4 → 2.5 changes, `16` write traps through Wooltimate,
+  `17` shop UI patterns, `18` Bricks Ultimate notes, `19` testing and measurement recipes; measured on Bricks 2.5 too.
+
 ## v1.1.6 – 2026-12-09
 
 - New skill in the same plugin: `bricks-field-notes` – measured Bricks Builder 2.4 / 2.5 field notes (components, dynamic

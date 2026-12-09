@@ -1,6 +1,6 @@
 ---
 name: bricks-field-notes
-description: "Measured Bricks Builder 2.4 field notes: silent failures, vendor bugs and workarounds the official bricks:* skills lack (components, dynamic data, loops, query filters, styling, Woo v2, conditions, forms, custom code, performance, Wooltimate MCP). Use before building or debugging Bricks, or when output is empty, wrong or disappears."
+description: "Measured Bricks Builder 2.4 / 2.5 field notes: silent failures, vendor bugs and workarounds the official bricks:* skills lack (components, dynamic data, loops, query filters, styling, Woo v2, conditions, forms, custom code, performance, Wooltimate MCP). Use before building or debugging Bricks, or when output is empty, wrong or disappears."
 ---
 
 # Bricks field notes (measured)
@@ -8,7 +8,7 @@ description: "Measured Bricks Builder 2.4 field notes: silent failures, vendor b
 Adds to the official `bricks:*` skills, `bricks-development` and `bricks-academy-docs`; it does not repeat them. Read the
 official skill for the data model, then the matching file here for what was measured and where it disagrees.
 
-**Measured on:** Bricks 2.4.6 (lines marked "2.5" on Bricks 2.5), WooCommerce 11.3, WordPress 7.1, ACF PRO 6.8, Core Framework 2.1 (2026-12), clean test
+**Measured on:** Bricks 2.4.6 and 2.5 (files 15–19 and lines marked "2.5" on Bricks 2.5), Bricks Ultimate 2.5.5, WooCommerce 11.3, WordPress 7.1, ACF PRO 6.8, Core Framework 2.1 (2026-12), clean test
 site plus a copy of a real shop. When measurement and docs disagree, the file says so; trust the measurement for 2.4.x
 and re-check after a Bricks upgrade (several hooks in the docs exist only from 2.5).
 
@@ -30,7 +30,11 @@ and re-check after a Bricks upgrade (several hooks in the docs exist only from 2
 | Woo shop grid from a loop, classic cart / checkout, v2 checkout layout, shipping / tax facts | `references/12-woo-shop-grid-cart-checkout.md` | `bricks:bricks-woocommerce` |
 | Popup layout keys, small patterns (ACF repeater loop, sticky bar, stars, icons, placeholders) | `references/13-popup-layout-and-small-patterns.md` | `bricks:bricks-popups` |
 | Local Docker lab: HTTPS, mail, PHP errors, CLI render check, `/tmp` trap, backups | `references/14-local-docker-lab.md` | `wp-local-dev` |
-| Bricks Ultimate add-on | separate skill `bricks-ultimate` | – |
+| What changed 2.4.6 → 2.5 (breaking, off-by-default, filters, components, Woo, media, abilities) | `references/15-bricks-24-to-25-changes.md` | `bricks:bricks-maintenance` |
+| Writing Bricks through Wooltimate: whole-page validation, kses, ignored keys, preview vs real page | `references/16-wooltimate-bricks-write-traps.md` | – |
+| Shop UI patterns: class CSS traps, scroll-spy, purchase row, AJAX cart, mini cart, speculative loading, account v2 | `references/17-shop-ui-patterns.md` | `bricks:bricks-woocommerce` |
+| Bricks Ultimate 2.5.5: switches, interaction set, version notes | `references/18-bricks-ultimate-notes.md` + skill `bricks-ultimate` | – |
+| Testing and measurement recipes (counters, Playwright, Mailpit, tag matrix, filter index) | `references/19-testing-and-measurement-recipes.md` | `bricks:bricks-browser-verify` |
 
 ## Symptom → file
 
@@ -59,6 +63,13 @@ and re-check after a Bricks upgrade (several hooks in the docs exist only from 2
 | Checkbox filters empty after a reindex | 03 (full rebuild is queued) |
 | Theme style container width hits nested containers; breakpoints refused | 04 |
 | HTTPS warning in wp-admin on an HTTPS site; WP core mails silently fail locally | 10, 14 |
+| Feature / setting from the changelog not there; search or form looks different after upgrade | 15 |
+| Write refused for an element you did not touch (`invalid_query_shape`) | 16 |
+| Write "ok", value has no effect; preview ok but real page 500 | 16 |
+| "Buy now" lands on the cart page | 17 (speculative loading) |
+| Class rules missing for a class added by an interaction; comma selector broken | 17 |
+| BU element missing, BU loop empty, extra items in cart, double swatches | 18 |
+| Filter index stuck at 0 % for hours | 19 |
 
 ## Ground rules (measured)
 - Element ids are exactly 6 characters. Give your own (`ab12cd`) when one call must reference another element.

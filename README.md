@@ -15,7 +15,8 @@ termékeket, árakat, képeket, menüket szerkeszthet – előnézettel, jóváh
 
 Ez a tároló a plugin **kísérő tudása a Claude számára**: egy rövid útmutató (skill), amely megmondja a Claude-nak, **hogyan
 dolgozzon biztonságosan** a Wooltimate eszközeivel, és hol találja a plugin beépített, verzióhoz illő útmutatóit; mellette
-mért receptek (webshop-oldalak, termékszűrő, termékfeltöltés) és egy második skill, a `bricks-field-notes`: Bricks
+mért receptek (webshop-oldalak, termékszűrő, termékfeltöltés), terepjegyzetek (jóváhagyások és elutasítások, hibakódok,
+bekötés, WooCommerce, külső pluginek, felmérés, sebesség, magyar / uniós webshop, Elementor) és egy második skill, a `bricks-field-notes`: Bricks
 Builder-tapasztalatok (néma hibák, gyártói hibák és kerülőutak). Egy telepítéssel mindkettő megjön.
 Sima szöveg (Markdown) – nincs benne futtatható program, nincs telemetria (lásd [SECURITY.md](SECURITY.md)).
 
@@ -98,7 +99,8 @@ prices, images, menus – with previews, approvals and undo.
 
 This repository is the plugin's **companion knowledge for Claude**: a short skill that tells Claude **how to work
 safely** with the Wooltimate tools and where to find the plugin's built-in, version-matched guides, plus measured recipes
-(shop pages, product filters, product uploads) and a second skill, `bricks-field-notes`: measured Bricks Builder notes
+(shop pages, product filters, product uploads), field notes (approvals and refusals, error codes, connecting,
+WooCommerce, third-party plugins, site surveys, speed, Hungarian / EU shops, Elementor) and a second skill, `bricks-field-notes`: measured Bricks Builder notes
 (silent failures, vendor bugs and workarounds). One install brings both. It is plain text
 (Markdown) – no executable code, no telemetry (see [SECURITY.md](SECURITY.md)).
 

@@ -1,0 +1,92 @@
+# WooCommerce store traps (measured, not in the guide)
+
+**When to read:** before changing shipping, tax, store settings, refunds, coupons or imports on a shop, or before
+answering "why does the shop do X". The tool table and the value rules (which price / shipping change needs a yes) are in
+the plugin guide `woocommerce` – read that first; levels and approvals: `references/10-levels-approvals-refusals.md`.
+Measured on WooCommerce 11.3.x unless stated otherwise.
+
+## Shipping methods and zones
+| Symptom | Cause | Do |
+|---|---|---|
+| A new / changed shipping method answers "ok", but customers get free shipping or the default cost | WooCommerce's own method writer (`update_fields()`, the code behind its zone screen and `wc/v3`) **returns** an error on an invalid setting instead of raising it; a caller that ignores it leaves the method on with its defaults | Wooltimate validates first and answers the error (1.1.x). Still read the method back after every shipping write: cost, `requires`, minimum amount, `enabled` |
+| Free shipping for everybody although a minimum was meant | `requires: min_amount` / `either` with an empty, missing or 0 minimum = no condition | always send the amount; check with `woo-shipping-zones` |
+| A cost like `1990*0` or `[qty]*…` | WooCommerce cost formulas are text, not numbers – a "0" may be hidden in a formula | show the formula to the person; do not claim a price you did not compute |
+| Renaming / reordering zones changed what customers pay | WooCommerce takes the **first** matching zone by order, then id; a zone **without regions matches every country**; postcode rules narrow (`10*`, ranges `1000...1999`); nothing matched = "Locations not covered" | treat zone order, regions and postcodes as money, not as a label – Wooltimate compares the cheapest cost before / after and asks for a yes when customers would pay less (disabled methods count; local pickup is not "cheapest") |
+| A plugin's pickup-point / parcel-locker price is not in `woo-shipping-zones` | many carrier plugins keep their price in their own options; the zone shows an empty or fallback cost | read the plugin's settings (`diag-plugin-settings`) and say where the price lives |
+| Two plugins hide the other methods when free shipping applies | both filter `woocommerce_package_rates` | `diag-hooks {"hook": "woocommerce_package_rates"}`; tell the person which ones run |
+
+## Time zone and dates
+- Sale dates are read and written in the **site's time zone** (`woo-product-get` gives an offset, e.g.
+  `…T23:59:59+01:00`); a bare `YYYY-MM-DD` end means 23:59:59 that day. Compare with `wooltimate-context` before you
+  tell a person "the sale ends at…". Time filters of the undo chain: `references/11` (tool traps).
+- A sale price without an end date is the most common silent mistake of a "short sale" – always set
+  `date_on_sale_to`. An ended sale keeps its price stored; moving the dates can put it live again (value rule).
+
+## Orders, refunds, e-mails
+- `payment.paid: true` comes from the order **status** (`is_paid()`), so a cash-on-delivery order in processing reads
+  "paid" while `dates.paid` is `null`. Say "status counts as paid", not "the money arrived".
+- WooCommerce's REST `refunds` endpoint refunds through the gateway by default (`api_refund: true`);
+  `woo-refund-create` defaults to `refund_payment: false` (only records it). Ask which one the person means.
+- A full refund is "the rest rounded to the shop's decimals" (HUF: 0 decimals; an order in another currency: that
+  currency's decimals) – preview, yes and run show the same number.
+- E-mail hold covers e-mails sent **during** the agent's call. Not held: e-mails of a status change the person asked for
+  (the preview names them), e-mails a cron job or queue sends later, and any mail when another plugin replaces
+  `wp_mail()` – then the preview says e-mails may go out. Read that warning before a refund or status change.
+- Order-workflow plugins that send **delayed** mails (review request, "how was it") queue them in Action Scheduler; the
+  mail goes out later from cron, outside any hold. Never move a real order into a status that triggers such a queue "to
+  test it".
+- `view_woocommerce_reports` gates Analytics, `wc/v3/reports` and the report tools; other plugins may tie their own
+  reports to it. Missing right = say so; do not look for another route.
+
+## HPOS
+- With HPOS on, orders live in WooCommerce's own tables; `get_post_meta()` / post-meta queries on orders read nothing or
+  stale placeholder rows (sync on). Use the order tools / CRUD, never post meta, to judge an order.
+- A plugin that does not declare HPOS compatibility is incompatible while HPOS is on: `diag-wc-features`.
+  Admin list columns added through post hooks silently disappear under HPOS.
+
+## Customers, guests, reports
+- A guest order has `customer_id 0`; the customer list (role "customer") does not show guests. "Who spent most" =
+  `woo-report-top-customers` (guests grouped by e-mail, shown anonymised).
+- Order lines of deleted products have `product_id: 0` – count them as "deleted product", not as an error.
+- An empty 30-day report on a **copy** of a shop usually means the copy stops at its export date: check the last order
+  date and move the window. Custom order statuses are left out of the default status filter.
+- Top sellers rows carry no stock – read stock separately.
+- Category counts can differ between `term-list` and the shop: a filter plugin may filter term queries; `term-get` is
+  the authority.
+
+## Prices and coupons
+- Prices are strings; a variable product's own price is empty – variations carry price and stock, the parent shows a
+  cached range (`wc_var_prices`). Write the variation, then re-read the parent.
+- A duplicate SKU passes a `dry_run` and fails on the real call; a sale price ≥ regular is refused
+  (`wooltimate_bad_price`); a coupon with min > max is refused (`wooltimate_bad_coupon`).
+- A coupon expiry in the past is accepted – check the date yourself; a percentage above 100 is refused.
+- Two products with the same name: identify by id / SKU first, never write "the first match".
+- Making a hidden / draft variation live with a deep sale price is a price fact (needs a yes).
+
+## WooCommerce's own abilities (`woocommerce/*`)
+- Only a handful exist (products query / create / update / delete, orders query, order notes, order status). The
+  product writer has **no image download, no category, no weight / dimensions, no variations**; an image URL is not
+  fetched. Use `woo-product-full` / `woo-product-images-set` (media uploaded first).
+- `woocommerce/product-create` silently drops a sale price ≥ regular: read `verified` / `mismatches`.
+- Their shared `extensions` input runs other plugins' field callbacks with unknown effect – on a draft-level connection a
+  call with `extensions` cannot be approved; leave `extensions` out unless the person names the plugin field.
+- `woo-product-full` makes simple and variable products only. Grouped / external: `woocommerce/product-create`
+  (`product_type_alias`), then terms and images separately (recipe: `references/07-product-recipes.md`).
+
+## Store-setting writers
+- `woo-settings-update` is store-wide; one wrong key in a vendor settings call fails the whole batch – send small,
+  previewed batches and keep the before values from the preview.
+- Currency, taxes on / off, gross prices, decimals, a tax rate 27 → 0, shipping cost to 0 are value-changing (yes needed,
+  even though undoable). Hungarian values: `references/18-hungarian-eu-webshop.md`.
+- "Coming soon" mode with "store pages only" masks just the shop pages – a "shop is empty" report may be that mode.
+- Outdated theme overrides of WooCommerce templates break pages after an update: `diag-wc-status {"sections":
+  ["templates"]}`; overridden e-mail templates age the same way.
+
+## Imports raise the risk class
+- Every WP All Import run through Wooltimate is high risk (preview + yes; on a live site an approval). The preview names
+  the value groups it writes (price, sale price, sale dates, stock) and warns when items missing from the file would be
+  changed or deleted – that part has **no undo**; images it downloads stay in the media library.
+- An import set up in wp-admin that updates more than it maps, or uses PHP in a field, is not run here: copy it or the
+  person runs it in wp-admin.
+- If products are kept by a recurring import, a manual / AI edit is overwritten on the next run – check whether the item
+  came from an import before editing it.

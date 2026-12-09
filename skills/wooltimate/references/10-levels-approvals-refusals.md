@@ -1,0 +1,113 @@
+# Levels, approvals and refusals – why a call asks, waits or is refused
+
+When to read: a Wooltimate call answers `confirmation_required`, `approval_required` or `refused`, or runs without
+asking when you expected a question – and you must tell the person why and who can change it.
+Measured on plugin 1.1.5; the site's own answer wins: `wooltimate-context` and the refusal's `hint`. Approvals are
+the person's – never look for another way.
+
+## Where the rules are (one `wooltimate-context` call)
+| Field | Says |
+|---|---|
+| `connection_level` | `read` / `draft` / `full` – what the connection may touch at all |
+| `security_level`, `security_note` | when it asks (below); `not_chosen` = the older rule of the connection level |
+| `role_limits` | what the WordPress role itself may not do (e.g. publish) – no level adds a WP right |
+| `code_path` | `chat` / `wp_admin` / `none` – how code gets in (`12-code-and-markup-limits.md`) |
+| `approval_queue`, `mode` | whether some calls wait for an admin in wp-admin; development / staging / production |
+| `paused`, `writes_frozen`, `session_mode` | nothing writes now |
+| `switched_off` | tools, plugins, code places, uploads, styles, shortcodes an admin switched off |
+| `trust`, `trust_note` | an older per-connection switch, still effective only where no level was chosen |
+
+Two layers: the **level** decides *when it asks*; the admin's **rules and switches** decide *what it may do at all*.
+A level never loosens the blocklists, masking, the PHP denylist / trial load, PHP in builders, the pause or read-only.
+
+## Security levels (chosen by an admin in wp-admin; never over MCP)
+| Kind of call | `super` | `free` | `admin` | `careful` | `read` |
+|---|---|---|---|---|---|
+| undoable write | runs | runs | runs | runs | refused |
+| publishing, bulk write (> 20 items), structure (field group, CPT, global class), trash | runs | runs | runs | chat yes | refused |
+| cannot be undone, another plugin's settings | runs | runs | chat yes | wp-admin | refused |
+| code: CSS / JS / HTML | runs | runs | runs | chat yes | refused |
+| code: PHP (after its trial load) | runs | chat yes | chat yes | wp-admin | refused |
+| money, customer e-mail, customer / order data | chat yes | chat yes | chat yes | wp-admin | refused |
+
+- `super` / `free` / `admin` exist only for a connection whose user has `manage_options` + `unfiltered_html`; on any
+  other user they count as `careful`. The labels in wp-admin may differ – quote `security_note`, not this table.
+- "runs" means **no preview first**, also on `wooltimate-destroy`: the first call can execute. Want a preview? Send
+  `dry_run: true` yourself; for anything visible to visitors, show it before the real call.
+- `not_chosen` (older connections): `full` runs undoable writes, asks a chat yes for a call the undo cannot fully
+  reverse, and on a production site sends it to wp-admin instead; `draft` writes only drafts / non-public items.
+
+## The three answers
+| Answer | Means | Do |
+|---|---|---|
+| `status: ok` + `change_id` | it ran | check the effect (`verified`), log the change id |
+| `confirmation_required` | nothing changed; a preview + `confirm_token` | show the preview, wait for an explicit yes, repeat the **identical** call with the token |
+| `approval_required` (`code: approval_pending`) | nothing changed; filed for a site admin; no `change_id` | give the person the approval number (and `approval_url` for the admin); never retry another way |
+
+## confirm_token rules
+- Bound to the tool, the exact input (any field), the user, the connection and the target's state at the preview.
+  Changed input or a changed item → `token_mismatch`: get a fresh preview, ask again.
+- Single token: 10 minutes, once (`token_used`, `token_expired`, `token_malformed` = not copied unchanged).
+- **Batch** (`confirm_batch`): send each further preview with `"confirm_batch": "<first token>"`; `batch.covers` lists
+  the calls – show the whole list, one yes covers each, repeat each call with the same token. 30 minutes after the last
+  use, at most 2 hours and 20 calls; a batch takes no new call once one ran. `token_busy`: repeat in a moment.
+- Never batched (own token; a batch token there → `token_mismatch`): code / PHP, money, a customer e-mail, a plugin
+  switch, a vendor plugin's high or destructive ability. Never add calls the person has not seen.
+- Send confirmed calls with an `idempotency_key`; after a lost answer repeat the same call with the same key – see
+  `11-tool-traps-and-error-codes.md`.
+
+## Approvals (wp-admin)
+- `approval-get {"approval_id": n}`: state (pending, approved, rejected, expired, stale, executed …; for code `state`:
+  waiting / rejected / approved_not_running / running). Once approved, repeat the same call with `approval_id` – it runs
+  once. Pending requests expire after 3 days.
+- `approval_mismatch` = your repeat differs from the approved input; `approval_target_changed` = the item changed since:
+  new request. `approval_rejected` / `approval_cancelled` (an admin's) / `approval_expired`: nothing changed – say so.
+- `approval-cancel {"approval_id": n}` withdraws **your own** pending request (e.g. before proposing a better version);
+  someone else's or a decided one → `approval_not_found` / `approval_not_pending`.
+- A `draft` connection's write to a published content item (post, page, product, variation, public term) is
+  `level_draft_public` – or waits for approval if the admin switched that on. Settings, options, customers, styles,
+  templates, menus and comments stay refused for `draft`.
+
+## Money, customers, e-mails
+- Counts as money: a value that raises risk (price cut, free shipping, tax / currency change), customer or order data,
+  a call that can e-mail a customer, and any general writer whose effect cannot be seen but may reach shop, payment or
+  mailing data (REST writer, a vendor ability without a profile, an order import). Orders, refunds, coupons,
+  customers: use Wooltimate's own tools (`wooltimate-find`), not a REST writer.
+- E-mails an agent write would send are **held** for an admin (released or discarded in wp-admin; deleted unsent after
+  7 days); you only learn the count. Not held: e-mails of an order status change the person asked for (the preview
+  names them), cron and background jobs. If another plugin replaces `wp_mail()`, the preview says the hold is not
+  guaranteed – then treat the call as sending. Customer e-mails: preview only unless the person explicitly asks.
+
+## Live-site guards
+- **Reviews:** on a live site an AI-written review stays pending; approving it → `wooltimate_ai_review_held`; an admin
+  publishes it. Invented reviews on a live shop are a consumer-protection risk.
+- **Publishing** (`content-status-set`; products `woo-product-status-set`): the AI publishes Bricks pages and
+  templates only. One yes opens a series (≤ 20 publications, 30 minutes after the last, ≤ 2 hours). Asked every time:
+  header, footer, templates with conditions and site-wide default templates. Taking the front page, shop / cart /
+  checkout / account page or a site-wide template offline is destructive. A future-dated item → `wooltimate_wrong_status`.
+- **Trash:** there is no key-page check on trashing – before trashing a page, check yourself that it is not the front
+  page or a shop page. With the trash off (`wooltimate_trash_off`) a trash would be a permanent delete: a person does it.
+
+## Change rows that cannot be undone
+A write without a snapshot target is logged as `recorded` (`undoable: false`, the hint says "Recorded in the change
+log as #n"); `wooltimate-undo` refuses it (`wooltimate_change_recorded_only`). Say before the call that undo will not
+cover it; read the state before, so a person can restore it by hand.
+
+## Refusal → who changes what
+| Code | Cause | Who / where |
+|---|---|---|
+| `level_read`, `level_draft_public`, `level_draft_no_destructive` / `_high` | connection level | admin raises level (Connections) or enables draft approvals |
+| `wooltimate_forbidden` (+ `role_limits`) | the WP role lacks a right (e.g. `publish_pages`) | admin changes the role; level does not help |
+| `wooltimate_vendor_forbidden` | the vendor plugin's own permission check | admin grants it in that plugin's role settings |
+| `tool_disabled_by_admin`, `level_below_tool_minimum`, `admin_requires_confirmation` | per-tool restriction | admin (tool rules); never auto-approved |
+| `structure_write_off` | field-group / CPT editing off | admin switch |
+| `wooltimate_rest_read_off` / `_rest_write_off` | plugin off for AI reading / writing | `rest-read-request`, or admin switch |
+| `code_level`, `code_switch_off`, `script_markup` | code rights / code switches | see `12-code-and-markup-limits.md` |
+| `shortcode_added` | shortcodes off | admin may allow (then high risk each time) |
+| `session_read_only`, `read_only_site`, `write_freeze`, `paused` | read-only window, wp-config constant, freeze, pause | admin in wp-admin / wp-config; ends by itself if timed |
+| `foreign_override` | other code overrides Wooltimate's safety in memory | **stop**; admin runs the connection check, removes that code |
+| `wooltimate_foreign_guard` | another AI tool tried to write past Wooltimate | write through Wooltimate; its exception list is not a permission |
+| `site_moved` | database bound to another address | admin confirms the new address |
+
+A vendor's own refusal code is not lifted by any Wooltimate switch: name the affected item; a person does it in that
+plugin, or an admin grants that plugin's right.
