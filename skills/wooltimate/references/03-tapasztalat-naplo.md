@@ -1,6 +1,6 @@
 # Experience log (`wooltimate-naplo/`) – only when the person asked for it
 
-The site administrator can switch on an experience log on wp-admin → Wooltimate AI → Skills (off by default).
+The site administrator can switch on an experience log on wp-admin → Wooltimate AI → Site knowledge → Skills (off by default).
 `wooltimate-context` then answers `"experience_log": true` and `"experience_log_folder": "wooltimate-naplo/"`.
 When it says `false` (or the field is missing), write nothing.
 
@@ -8,7 +8,7 @@ When it says `false` (or the field is missing), write nothing.
 - At the end of every task, add one short entry to `wooltimate-naplo/YYYY-MM-DD.md` in the project folder you work in
   (today's date; create the folder and the file if needed, append when the file exists). Never write it on the site.
 - Tell the person in one sentence that you added the entry and where it is. They read it first and decide
-  themselves whether to send it to the address shown on the Skills page.
+  themselves whether to send it to the address shown on the Skills tab (Site knowledge).
 
 ## What one entry holds (in the person's language; at most ~10 lines)
 ```

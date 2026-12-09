@@ -158,7 +158,7 @@ If you switch on the **experience log** on the Wooltimate AI plugin's **Skills**
 own computer*, in the project folder (what the task was, where it got stuck, what solved it). You can read them first
 and, if you wish, **send them to us**:
 
-- **Send your experience (the log you can download from the plugin's Skills page) to: patrik.varga@gmail.com**
+- **Send your experience (the log you can download from the plugin's Site knowledge → Skills tab) to: patrik.varga@gmail.com**
 - or open a **GitHub issue** in this repository (no personal data, passwords, keys, customer data or orders, please).
 
 **What happens to it?** A **person reviews** every submitted experience: malicious or AI-directed instructions and

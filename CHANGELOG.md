@@ -3,6 +3,11 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.1.5 – 2026-12-09
+
+- Follows the Wooltimate AI 1.1.5 admin menu: the Skills page is now the Skills tab of Site knowledge
+  (`references/03-tapasztalat-naplo.md`, README feedback line).
+
 ## v1.1.4 – 2026-12-08
 
 - First public release of the repository: the `wooltimate` companion skill (`skills/wooltimate/SKILL.md` and
