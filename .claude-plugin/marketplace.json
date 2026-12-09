@@ -6,7 +6,7 @@
     {
       "name": "wooltimate",
       "source": "./",
-      "description": "Companion skill for the Wooltimate AI plugin: safe work on WordPress / WooCommerce sites through its MCP tools (preview, approval, undo), with a map to the plugin's built-in guides."
+      "description": "Companion skills for the Wooltimate AI plugin: safe work on WordPress / WooCommerce sites through its MCP tools (preview, approval, undo), measured recipes, and Bricks Builder field notes."
     }
   ]
 }

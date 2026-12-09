@@ -3,6 +3,23 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.1.6 – 2026-12-09
+
+- New skill in the same plugin: `bricks-field-notes` – measured Bricks Builder 2.4 / 2.5 field notes (components, dynamic
+  data, loops and filters, styling, Woo v2, templates and popups, forms, developer hooks, performance, vendor traps, working
+  through Wooltimate MCP, shop grid / cart / checkout, local Docker test sites). Installed together with `wooltimate`.
+
+- New recipe references (measured in test rounds on Bricks 2.5 + WooCommerce; general, no site data), routed from a new
+  "Recipes" table in `SKILL.md`:
+  - `references/04-bricks-shop-page-set.md` – a whole shop page set, menu and footer in one round; import traps.
+  - `references/05-bricks-product-filter-panel.md` – full filter panel; the filter-index wait.
+  - `references/06-bricks-one-h1.md` – finding a second h1 (hooked templates), rewriting template conditions.
+  - `references/07-product-recipes.md` – variable product in one call, bulk sale with end date, stock states,
+    grouped / external products, ACF fields, demo reviews, "discontinued" as a tag.
+  - `references/08-bricks-ultimate-check.md` – measuring BU switches; silent BU elements.
+  - `references/09-bricks-25-recipes.md` – copy to clipboard, cookie condition, background preload, BU on-sale loop,
+    contact form, keys to leave to the builder.
+
 ## v1.1.5 – 2026-12-09
 
 - Follows the Wooltimate AI 1.1.5 admin menu: the Skills page is now the Skills tab of Site knowledge

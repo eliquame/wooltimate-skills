@@ -70,6 +70,19 @@ relying on it. The site's admin can switch a guide off (Safety page); `start` al
 | custom PHP / JS / CSS, "where should this code go" | `code-placement` |
 | first look at an unknown site | the `site-profile` tool, then `design-profile` |
 
+## Recipes in `references/` (read the named guide first; these add only what it lacks)
+| Task | File |
+|---|---|
+| several shop pages at once on Bricks (about, contact, sale, legal, footer, menu) | `references/04-bricks-shop-page-set.md` |
+| a full product filter panel; filters render empty after a reindex | `references/05-bricks-product-filter-panel.md` |
+| two `<h1>` on a page, template conditions read back and refused | `references/06-bricks-one-h1.md` |
+| demo / test products, bulk sale with end date, stock states, ACF fields, reviews, "discontinued" | `references/07-product-recipes.md` |
+| "is every Bricks Ultimate feature on?", a BU element shows nothing | `references/08-bricks-ultimate-check.md` |
+| Bricks 2.5: copy to clipboard, cookie condition, image preload, BU loop, contact form, keys for the builder | `references/09-bricks-25-recipes.md` |
+
+General Bricks Builder behaviour (silent failures, vendor bugs, workarounds – independent of these tools) is in the
+`bricks-field-notes` skill of the same plugin.
+
 ## Rules that always hold
 1. Start with `wooltimate-context` and repeat its warnings to the person.
 2. Preview every write (`dry_run: true`); the `confirm_token` is not the person's approval – ask them. On a live site
@@ -83,6 +96,6 @@ relying on it. The site's admin can switch a guide off (Safety page); `start` al
 ## Keeping this skill current
 Every test and survey round adds its lessons to the plugin guides (`wooltimate-mcp/guides/*.md` in the project) – this
 file only routes to them (decision D-065). Exception: tables about one theme or plugin that the general plugin guide
-should not carry (field names of a theme's widgets) live in `references/` here.
+should not carry (field names of a theme's widgets) and measured multi-step recipes live in `references/` here.
 
 When `wooltimate-context` answers `"experience_log": true`, follow `references/03-tapasztalat-naplo.md` at the end of every task.
