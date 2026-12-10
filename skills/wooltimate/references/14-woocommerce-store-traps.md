@@ -70,8 +70,9 @@ Measured on WooCommerce 11.3.x unless stated otherwise.
 - `woocommerce/product-create` silently drops a sale price ≥ regular: read `verified` / `mismatches`.
 - Their shared `extensions` input runs other plugins' field callbacks with unknown effect – on a draft-level connection a
   call with `extensions` cannot be approved; leave `extensions` out unless the person names the plugin field.
-- `woo-product-full` makes simple and variable products only. Grouped / external: `woocommerce/product-create`
-  (`product_type_alias`), then terms and images separately (recipe: `references/07-product-recipes.md`).
+- `woo-product-full` makes simple, variable, grouped (`children`) and external (`product_url`) products (plugin 1.2.0+;
+  earlier: simple and variable only – then `woocommerce/product-create` with `product_type_alias`, terms and images
+  separately; recipe: `references/07-product-recipes.md`).
 
 ## Store-setting writers
 - `woo-settings-update` is store-wide; one wrong key in a vendor settings call fails the whole batch – send small,

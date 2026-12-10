@@ -23,11 +23,14 @@ first; this file adds the panel layout, the 2.5 keys and the index trap.
    step (guide `bricks#filters`: one filter set, toggled by a state class).
 
 ## Traps (measured)
-- `filterGroupLabel` is refused on `filter-search` and `filter-range` – put a separate `text-basic` label above them.
+- `filterGroupLabel` is refused on `filter-search` and `filter-range` – put a separate `text-basic` label above them
+  (the refusal lists the filters that take it).
 - **The filter index.** After many product changes or new filters the index is rebuilt with `bricks/reindex-filters`
   (administrator-only – the agent role is refused; the person uses Bricks → Settings → Query filters). The rebuild runs
   in the background (WP-Cron / admin requests): on a catalogue of several hundred products with ~15 filters it took
   **hours**. Until it finishes, checkbox filters render **empty** and a price range shows 0–100.
+- Read `wooltimate/bricks-filter-index-status` instead of waiting blind: `indexing` (jobs with a percentage), `queued`
+  (the 5-minute cron carries it), `stalled` (WP-Cron / "Continue index job" in Bricks), `complete`.
 - Before you hand the page over, look at the rendered HTML: there must be `<input type="checkbox">` options in each
   checkbox filter. If there are none, tell the person the index is still building (or has not been started) – do not
   rebuild the filters.

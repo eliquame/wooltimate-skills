@@ -3,6 +3,19 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.0 – 2026-12-09
+
+- Follows the Wooltimate AI 1.2.0 admin menu (Dashboard · Connections · Rules · Tools · Log · Diagnostics · Skills): the
+  local files live under one `wooltimate/` folder (`wooltimate-context` → `local_files`; older `docs/site/` and
+  `wooltimate-naplo/` files move once, after a yes), the "Ask Claude" requests of wp-admin (`requests`) are offered and
+  closed with `request-done`, and the wp-admin names of the security levels are listed.
+- Follows Bricks 2.5 and the 1.2.0 tool changes: `references/09` (2.5 form keys, `inner_content`, `%selector%` and the
+  condition rows are now written by the plugin – the "leave to the builder" table became a note for older versions),
+  `04` / `05` / `06` (import `warnings[]` and `source_ids`, the filter-index status reader, the template list on a page),
+  `07` / `14` (grouped / external products in `woo-product-full`, bulk terms and ACF values), `10` (a destroy call may
+  run at once – `executed_without_confirm`; key pages are always confirmed), `12` (no mail / recipient hooks, no
+  WooCommerce settings forms in proposed PHP; the correct `function_exists` guard), and three new rows in the symptom table.
+
 ## v1.1.7 – 2026-12-09
 
 - Ten new field-note references in the `wooltimate` skill, from the project's test and survey rounds (general, no site

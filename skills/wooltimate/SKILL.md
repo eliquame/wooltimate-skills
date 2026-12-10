@@ -17,15 +17,24 @@ fingerprint (`guides_fingerprint`). Every answer carries `_meta.guides`: when it
   the person answers the last question of the connect script ("what should Claude no longer ask about": reading, or
   reading + undoable changes), or adds `mcp__<server>__wooltimate-<tool>` lines to `permissions.allow` in the project's
   `.claude/settings.json` (or uses `/permissions`); `wooltimate-destroy` should always keep asking.
-- `wooltimate-read` → `design-notes-get {"format": "markdown"}`: a `markdown` mezőt változtatás nélkül mentsd a projekt
-  mappájába (`docs/site/design.md`, vagy a `file` mező szerinti `design-notes.md` néven). Ha a `wooltimate-context`
+- Local files go under one root in the project folder, `wooltimate/` – the paths are in `wooltimate-context` →
+  `local_files.files` (design copy `wooltimate/oldal/design.md`, change log `wooltimate/oldal/valtozasok.md`, handoff
+  `wooltimate/atadas/`, audits `wooltimate/audit/`, measurements `wooltimate/meres/`, experience log
+  `wooltimate/kozossegi-naplo/`; `wooltimate/README.md` the first time). Files at an older place (`docs/site/`,
+  `wooltimate-naplo/`): move them once, after the person's yes. Guide `start#local-files`.
+- `wooltimate-read` → `design-notes-get {"format": "markdown"}`: a `markdown` mezőt változtatás nélkül mentsd a
+  `local_files.files.design` útvonalra (`wooltimate/oldal/design.md`). Ha a `wooltimate-context`
   `design_notes_status`-a hiányzó vagy elavult jegyzetet jelez, ajánlj átvilágítást:
   `wooltimate-describe {"guide": "page-building#design-audit"}`.
+- `wooltimate-context` → `requests`: what an administrator asked for with an "Ask Claude" button in wp-admin (fixed
+  ids; `ask` says what they want). Offer each one in one sentence at the start of the session, do it only after the
+  person's yes, then close it: `wooltimate-write {"tool": "wooltimate/request-done", "input": {"id": "<id>"}}` (declined:
+  `"outcome": "declined"`). Do not ask again about the same request in a session. Guide `start#requests`.
 
 ## Map
 | Guide | Comes when | Covers |
 |---|---|---|
-| `start` | always | working order, levels, approvals, undo, reading traps, images, SEO basics, thrifty work, the local files (`docs/site/design.md`, `docs/site/valtozasok.md`, handoff) – **read once per session** |
+| `start` | always | working order, levels, approvals, undo, reading traps, images, SEO basics, thrifty work, requests from wp-admin, the local files (`wooltimate/` – `local_files`) – **read once per session** |
 | `page-building` | always | building or extending any page: survey and design analysis first, follow the brief, classes only for repeats, fluid tokens, checks – **read before building** |
 | `live-change` | always | preview → approval → change id → check → undo on a live site; what to tell the person; change-log row |
 | `code-placement` | always | where custom code belongs (mu-plugin, snippet plugin, child theme), `code-snippet-propose`, checking that code runs |
@@ -46,12 +55,15 @@ fingerprint (`guides_fingerprint`). Every answer carries `_meta.guides`: when it
 | `transfer` | Transfer module | downloading / uploading files through a one-time link |
 
 A guide written for an older version of its plugin or theme starts with "Checked with … up to …" – verify a step before
-relying on it. The site's admin can switch a guide off (Safety page); `start` always stays.
+relying on it. The site's admin can switch a guide off (Skills → Notes and guides); `start` always stays.
 
 ## Symptom → guide
 | You see | Read |
 |---|---|
 | `approval_required`, `confirm_token`, `auto_approved` | `start` → Levels, modes, approvals |
+| `executed_without_confirm` (a destroy call ran at once), `key_page` (front / shop / cart page confirmed) | `start` (order, step 4); `references/10-levels-approvals-refusals.md` |
+| `code_refused` on a mail / `recipient` hook, `woocommerce_*_settings`, `function_exists` "Cannot redeclare" | `code-placement` → Rules; `references/12-code-and-markup-limits.md` |
+| a filter list renders empty after a reindex | `bricks-filter-index-status`; `references/05-bricks-product-filter-panel.md` |
 | `undo_conflict`, `kept_later_edits`, "the date / revisions did not come back" | `start` → Undo |
 | `verified: false` with a `reason` | `start` (step 5); on a product `woocommerce` |
 | `builder_managed`, `hash_mismatch`, `locked`, `editor_unsaved`, `wooltimate_store_altered` | `elementor` / `bricks` |

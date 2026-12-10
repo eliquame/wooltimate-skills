@@ -6,7 +6,8 @@ hero heading.
 ## Find the source
 1. Count and name them in the real HTML of the published page: every `<h1 …>` with its class. The class tells which
    element / template prints it.
-2. Common sources:
+2. `preview-render` / `bricks-outline` list the templates that draw on the page (`templates_on_page`); a double h1 shows
+   as `h1_in_template` with the template id. Common sources:
    - a **content template** (Page / Single) that wraps the page and has its own title heading;
    - a **hooked section template** (e.g. breadcrumbs + title rendered after the header) – it does not appear in the
      page's own tree, only in `theme-layout-sources {"id": <page>}`;
@@ -18,8 +19,8 @@ hero heading.
 - Prefer **excluding your page** from the template over deleting the template's heading:
   `bricks/set-template-conditions` replaces the **whole** condition array – send every existing row plus one new row
   `{"main": "ids", "ids": [<page id>], "exclude": true}`.
-- When you send back rows you have read: **remove each row's `id` field** and send `ids` as **integers** – the read
-  shape (`id` per row, `ids` as strings) is refused by the write ("id is not a valid property").
+- Rows you have read go back as they are on plugin 1.2.0+ (Wooltimate drops each row's `id` and makes `ids` integers –
+  `input_notes` says so). On an older plugin do that yourself: the read shape is refused ("id is not a valid property").
 - Template conditions decide what visitors see: the write goes through `wooltimate-destroy` (undoable), show the
   person the before / after rows first.
 - Re-count the h1s on the published page.

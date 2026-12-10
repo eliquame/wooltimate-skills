@@ -3,7 +3,7 @@
 When to read: the Wooltimate server does not connect, every call fails with HTTP 401 / 403 / 404 / 503, the tools
 vanished, or the site moved / switched to HTTPS. The client's own "Allow" prompts are not a plugin problem – see
 SKILL.md "First steps". Measured on plugin 1.1.x; the site admin's **connection check** (wp-admin → Wooltimate AI →
-Connections, "doctor") names most causes – ask the person to run it and read you its red lines.
+Diagnostics → Connection check) names most causes – ask the person to run it and read you its red lines.
 
 ## Never
 - Ask for, paste or store the connection code (Application Password) in chat, files or URLs; it belongs in the

@@ -32,9 +32,11 @@ payment, returns, legal pages, footer) on a Bricks site with WooCommerce. Measur
    the footer present, the element count you expect.
 
 ## Import traps (measured)
-- `background:` shorthand → custom CSS instead of a control: write `background-color:`.
-- `box-shadow` and a one-sided `border` (`border-bottom`) are not converted – set them afterwards on the class
-  (`wooltimate/bricks-class-update`) or use a utility class.
+- Read the import answer's `warnings[]`: every CSS declaration that did not become a Bricks setting is listed
+  (`kept_as: custom_css` / `dropped`, `suggested_key`). `background:` shorthand with an image or gradient and a one-sided
+  `border` stay custom CSS (plain `background-color:` converts); on 2.5 `box-shadow` is native, on 2.4.6 it is not.
+  Set the rest on the class (`wooltimate/bricks-class-update`) or use a utility class.
+- After a commit `source_ids` maps the HTML `id`s to the saved element ids – use them in the next writes.
 - A later import whose CSS **redefines** a class that already exists is refused
   (`bricks_conflict_duplicate_global_class_name`). Leave that class's rules out of the CSS – the name in the HTML binds
   it – and change the class itself if its style must change.

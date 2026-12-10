@@ -36,8 +36,9 @@ builder texts) and every role. It looks only at **new** parts – markup the sto
 - JS in code elements / JS interactions / page scripts: only an administrator's full connection with the builder
   code switch on. `{echo:fn}` only for a function on the builder's own echo allowlist; `{do_action:}` only for the
   WooCommerce template hooks the builder's presets print (`bricks` guide, chapter on code).
-- Form actions, recipients, sender, reply-to, redirect, webhooks: always a person in the builder. Vendor abilities
-  that write notification or e-mail recipients are blocked on the bridge too.
+- Form actions, recipients, sender, reply-to, redirect, webhooks: always a person in the builder (the refusal's
+  `next_step` / `builder_edit_url` lead there). Vendor abilities that write notification or e-mail recipients are
+  blocked on the bridge too.
 - Elementor custom CSS and style writes: `elementor` guide, Style and CSS.
 
 ## Code rights by connection
@@ -55,10 +56,16 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
    square brackets. Code ≤ 16 KB.
 2. Static check (refused with a line reason, `code_refused`): `eval` / dynamic calls, shell and system calls, network
    and file writes, raw database calls and `$wpdb` writes, users / roles / capabilities / passwords, hooks that decide
-   logins or rights, Wooltimate's own hooks and options, core options such as site URL or active plugins. Rewrite the
-   construct; never try to slip past the check.
+   logins or rights, Wooltimate's own hooks and options, core options such as site URL or active plugins, **e-mail**
+   (hooks or options with `mail` / `recipient` in the name – `wp_mail`, `phpmailer_init`, `woocommerce_email_*` – and
+   `wp_mail()` / `mail()` / PHPMailer calls) and WooCommerce's own settings forms (`woocommerce_<id>_settings` for e-mail
+   classes and payment methods, `woocommerce_bacs_accounts`). A hook name must be plain text (no variable, constant,
+   joined text), one hook per call. Rewrite the construct; never try to slip past the check; recipients, senders and
+   bank details are set by a person in WooCommerce → Settings → Emails / Payments.
 3. **Trial load:** the site loads the code once in a separate request. The top level really runs – put the work inside
-   hooks; guard functions with `function_exists` and prefix names.
+   hooks; prefix names and wrap **each function** in `if ( ! function_exists( 'x' ) ) { function x() {…} }` (a
+   `function_exists` + `return` at the file top does not guard: PHP declares top-level functions at compile time →
+   "Cannot redeclare" on the second load).
 4. Chat path: `confirmation_required` → the person's yes → written **and switched on**, `change_id`, undo removes it.
    wp-admin path: the call only files a proposal (`approval_required`); the admin's approval runs the same check,
    trial load and switch-on; a failed trial writes nothing and the row says why. Follow it with `approval-get` (its

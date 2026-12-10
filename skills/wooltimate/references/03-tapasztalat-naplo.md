@@ -1,14 +1,20 @@
-# Experience log (`wooltimate-naplo/`) – only when the person asked for it
+# Experience log (`wooltimate/kozossegi-naplo/`) – only when the person asked for it
 
-The site administrator can switch on an experience log on wp-admin → Wooltimate AI → Site knowledge → Skills (off by default).
-`wooltimate-context` then answers `"experience_log": true` and `"experience_log_folder": "wooltimate-naplo/"`.
-When it says `false` (or the field is missing), write nothing.
+The site administrator can switch on the experience log in wp-admin → Wooltimate AI → Dashboard ("Community
+collaboration" card) or Skills → Companion skill – the same switch, off by default. `wooltimate-context` then answers
+`"experience_log": true`; the path is `local_files.files.community` (`wooltimate/kozossegi-naplo/YYYY-MM-DD.md`).
+`experience_log_folder` (`wooltimate-naplo/`) is only the older place. When `experience_log` is `false` (or missing),
+write nothing.
 
 ## When and where
-- At the end of every task, add one short entry to `wooltimate-naplo/YYYY-MM-DD.md` in the project folder you work in
-  (today's date; create the folder and the file if needed, append when the file exists). Never write it on the site.
+- At the end of every task, add one short entry to `wooltimate/kozossegi-naplo/YYYY-MM-DD.md` in the project folder
+  you work in (today's date; create the folder – and `wooltimate/README.md` the first time – and the file if needed,
+  append when the file exists). Never write it on the site.
+- Entries at the older place (`wooltimate-naplo/`): tell the person once and, after their yes, move the files to the
+  new folder.
 - Tell the person in one sentence that you added the entry and where it is. They read it first and decide
-  themselves whether to send it to the address shown on the Skills tab (Site knowledge).
+  themselves whether to send it to the address shown on the Dashboard's "Community collaboration" card ("Send the
+  Wooltimate experience log." asks you to prepare it).
 
 ## What one entry holds (in the person's language; at most ~10 lines)
 ```

@@ -31,9 +31,12 @@ A level never loosens the blocklists, masking, the PHP denylist / trial load, PH
 | money, customer e-mail, customer / order data | chat yes | chat yes | chat yes | wp-admin | refused |
 
 - `super` / `free` / `admin` exist only for a connection whose user has `manage_options` + `unfiltered_html`; on any
-  other user they count as `careful`. The labels in wp-admin may differ – quote `security_note`, not this table.
-- "runs" means **no preview first**, also on `wooltimate-destroy`: the first call can execute. Want a preview? Send
-  `dry_run: true` yourself; for anything visible to visitors, show it before the real call.
+  other user they count as `careful`. In wp-admin (Connections → the connection's row) they are called Everything /
+  Almost everything / Daily work / Small steps / Read only; quote `security_note`, not this table.
+- "runs" means **no preview first**, also on `wooltimate-destroy`: the first call can execute – the answer is
+  `status: ok` with `executed_without_confirm: true` and a `note` (the level's name, or that the undo restores
+  everything). Read it and tell the person what ran. Want a preview? Send `dry_run: true` yourself; for anything
+  visible to visitors, show it before the real call.
 - `not_chosen` (older connections): `full` runs undoable writes, asks a chat yes for a call the undo cannot fully
   reverse, and on a production site sends it to wp-admin instead; `draft` writes only drafts / non-public items.
 
@@ -85,8 +88,11 @@ A level never loosens the blocklists, masking, the PHP denylist / trial load, PH
   templates only. One yes opens a series (≤ 20 publications, 30 minutes after the last, ≤ 2 hours). Asked every time:
   header, footer, templates with conditions and site-wide default templates. Taking the front page, shop / cart /
   checkout / account page or a site-wide template offline is destructive. A future-dated item → `wooltimate_wrong_status`.
-- **Trash:** there is no key-page check on trashing – before trashing a page, check yourself that it is not the front
-  page or a shop page. With the trash off (`wooltimate_trash_off`) a trash would be a permanent delete: a person does it.
+- **Trash and key pages:** trashing (or deleting) the front page, the blog page, the privacy page or the shop / cart /
+  checkout / account page is **always confirmed**, on every level and at full trust (`key_page` in the answer, "KEY PAGE"
+  in the summary). WordPress resets Settings → Reading when the front or blog page is trashed: undo brings the page
+  back, not that setting – tell the person to set it again. With the trash off (`wooltimate_trash_off`) a trash would
+  be a permanent delete: a person does it.
 
 ## Change rows that cannot be undone
 A write without a snapshot target is logged as `recorded` (`undoable: false`, the hint says "Recorded in the change

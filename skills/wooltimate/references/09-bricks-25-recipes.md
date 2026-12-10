@@ -16,7 +16,8 @@ The target needs a real `#brxe-` id in the HTML (own style or `_cssId`, see guid
 
 ## Cookie condition
 `{"key": "cookie", "cookie_name": "<name>", "compare": "exists" | "not_exists" | "==" | "!="}` – `cookie_name` is
-required, `value` only with `==` / `!=`. Conditions are a destroy-gateway write (guide `bricks#write`).
+required, `value` only with `==` / `!=`. Conditions are a destroy-gateway write (guide `bricks#write`). `inner_content`
+is writable on 2.5 too.
 
 ## Background image preload (LCP)
 `_background: {"image": {…}, "preload": true}` → `<link rel="preload" as="image" fetchpriority="high">` in the head and
@@ -35,13 +36,14 @@ badge `text-basic` with `woo_product_sale` `==` `1`, `product-title {"tag": "h3"
 Verify on the published page or with `{post_title}` in a native text inside the loop – the preview leaves BU out.
 
 ## Contact form
-- Through the MCP: the form's look, texts and `fields` (`id`, `type`, `label`, `required`, `width`).
-- **Not** through the MCP (by design): actions, recipients, sender, redirect, captcha. Tell the person it is one step in
-  the builder (form element → Actions) and what to set; do not look for another way.
+- Through the MCP: the form's look, texts and `fields` (`id`, `type`, `label`, `required`, `width`; 2.5 field keys
+  `description`, `time24hr`, `noCalendar`, `l10n`; form `autofocusField`, `description*` styles).
+- **Not** through the MCP (by design): actions, recipients, sender, redirect, captcha. The refusal's `next_step` and
+  `builder_edit_url` lead to the builder (form element → Actions): tell the person what to set; do not look for another
+  way.
 
-## Leave to the builder (refused or not applied through the MCP today)
-| Key | What happens | Do |
-|---|---|---|
-| Form 2.5 display keys `description`, `noCalendar`, `time24hr`, form `autofocusField` | refused as if outgoing (`bricks_outgoing_refused`) by plugin versions that do not know them yet | ask the person to set them in the builder |
-| element condition `inner_content` | `bricks_condition_refused` ("not registered") – Bricks registers it only inside the builder | builder |
-| `%selector%` in element custom CSS | not replaced | `%root%` or the real `#brxe-<id>` |
+## Older plugin versions
+A plugin older than 1.2.0 refuses the 2.5 form keys above as if outgoing (`bricks_outgoing_refused`) and the element
+condition `inner_content` as "not registered" (`bricks_condition_refused`), and leaves `%selector%` in element custom CSS
+as it is: set those in the builder, write `%root%` in CSS. From 1.2.0 on they are written / replaced (`input_notes`).
+A condition the builder shows but the list lacks: set it in the element's Conditions.

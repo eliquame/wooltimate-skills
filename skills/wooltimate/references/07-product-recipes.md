@@ -33,14 +33,17 @@ own dates: `woo-product-fields-set {id, date_on_sale_from, date_on_sale_to}`.
 - On back-order: the same with `backorders: "notify"` → status `onbackorder`.
 
 ## Grouped / external products
-`woocommerce/product-create` with `product_type_alias: "grouped"` (`grouped_products: [ids]`) or `"affiliate"` (the
-external type: `external_url`, `button_text`). It takes no category, brand or image, so then `content-terms-set` (`product_cat` replaces "Uncategorized"; brand) and
-`woo-product-images-set`.
+`woo-product-full` with `"type": "grouped"` (`children: [ids]`; no price or stock) or `"external"` (`product_url` – an
+accented address is stored encoded, `notes` says so; `button_text`; no stock): category, tags, image, gallery, SKU, GTIN
+and SEO go in the same call. The older `woocommerce/product-create` (`product_type_alias: "grouped"` / `"affiliate"`)
+takes no category, brand or image.
+Many products, one category or tag: `content-terms-set` with `ids` (≤ 50; adds, `append: false` replaces; one undo).
 
 ## ACF fields on products
 1. `acf-group-update` (destroy gateway: preview + the person's yes) with your own **stable keys** (`group_…`,
    `field_…`) – the Bricks tag name `{acf_<name>}` is then known in advance.
-2. Plain values: `acf-value-update {object, values: {field_key: value}}`.
+2. Plain values: `acf-value-update {object, values: {field_key: value}}`; the same fields on many products:
+   `acf-values-bulk {items: [{post_id, field, value}]}` (≤ 50; one bad item → nothing written, all named; `dry_run`).
 3. Repeater rows: `acf-rows-add {object, field: "field_…", rows: [{values: {sub_name: "…"}}]}` (`acf-value-update` does
    not write repeaters).
 

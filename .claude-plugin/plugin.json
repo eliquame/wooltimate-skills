@@ -1,7 +1,7 @@
 {
   "name": "wooltimate",
   "displayName": "Wooltimate AI skills",
-  "version": "1.1.7",
+  "version": "1.2.0",
   "description": "Companion skills for the Wooltimate AI WordPress / WooCommerce plugin: how Claude should work safely through its tools (preview, approval, undo), measured recipes, the plugin's built-in guides, and measured Bricks Builder field notes.",
   "author": { "name": "simplecreative.hu", "url": "https://simplecreative.hu" },
   "homepage": "https://github.com/eliquame/wooltimate-skills",

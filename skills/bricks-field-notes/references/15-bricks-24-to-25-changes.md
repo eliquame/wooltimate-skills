@@ -103,3 +103,16 @@ unverified.
   "to be safe".
 - A term loop (`objectType:"term"`, `product_brand` / `product_cat`) with `{term_url}` builds brand / category index
   pages without code.
+
+## Measured on 2.5 – HTML / CSS import and filters (2026-12-10)
+- The 2.5 HTML/CSS converter turns `id="x"` into `_cssId`; `box-shadow` becomes a native setting; an image
+  `background` and `border-left` stay in custom CSS – expect those as "kept as custom CSS", not as errors.
+- `slider-nested` defaults to 50vh; inside a query loop set `height:auto` or the slides are cut.
+- `filter-select` placeholder key is `placeholder`; `filterGroupLabel` exists only on some filters (`filter-checkbox`
+  yes, `filter-search` no); `_cssFilters` keys are hyphenated.
+- The 2.5 builder itself writes `%selector%` into element custom CSS – rewrite it to `%root%` before saving via the API.
+- An empty `editor_mode` still renders the Bricks content (not a sign of "no Bricks data").
+- Filter Manager writers (upsert / delete global filter) expect the `version` read by `list-global-filters` as
+  `expectedVersion` (optimistic lock) – read first, then write with that value.
+- WordPress itself: trashing the front page or the posts page resets Settings → Reading; restoring the page does not
+  restore that setting – set it again by hand.
