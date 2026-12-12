@@ -105,6 +105,12 @@ relying on it. The site's admin can switch a guide off (Skills → Notes and gui
 | slow pages beyond `diag-*`: probes, option priming, asset diet, LCP, rolling a speed fix out safely | `references/17-performance-probes-and-speedups.md` |
 | a Hungarian or EU shop: HUF / VAT settings, gross / net shipping, parcel lockers, invoicing, legal pages, accessibility | `references/18-hungarian-eu-webshop.md` |
 | Elementor beyond the guide: open editor, outline, silent write differences, Elementor's own MCP, V4, theme ports | `references/19-elementor-notes.md` |
+| JetEngine (CPT, meta, Query Builder loop, listing grid): what works, what the owner must create | `references/20-jetengine.md` |
+| Yoast / Rank Math / SEOPress: which `seo-*` tool works, Yoast not supported, Rank Math shows nothing | `references/21-seo-plugins.md` |
+| zone with several methods, Table Rate / Pickup Points / Extra Rates, real shipping price check, Google product feed | `references/22-woo-shipping-and-feed.md` |
+| Fluent Forms, `code-snippet-propose` with Code Snippets / Fluent Snippets | `references/23-forms-and-snippets.md` |
+| ACF options page in Bricks, BricksExtras, BU add-ons, Core Framework, WP Grid Builder, Advanced Themer | `references/24-bricks-addons.md` |
+| Gutenberg page / pattern / menu build, ACF block bindings | `references/25-gutenberg-building.md` |
 
 General Bricks Builder behaviour (silent failures, vendor bugs, workarounds – independent of these tools; Bricks 2.4 → 2.5
 changes, Bricks write traps through Wooltimate, Bricks Ultimate) is in the `bricks-field-notes` skill of the same plugin.

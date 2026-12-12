@@ -79,6 +79,7 @@ The shortcode check knows shortcodes registered **in the MCP request**. A theme 
   `build-composition` returns no `document_hash` – read it with `elementor-outline {"max_depth": 0}`.
 - **What V4 inherits:** headings and paragraphs take the theme's global rules; buttons usually do not (themes style a
   class, not the tag) – always give `e-button` its style.
+- **Shared element:** editing, inserting into or moving an element of a template / block shown on other pages or menu items (`used_by` in the preview) is a destructive call – show the person where it appears and wait for the yes (V4 components list `used_by` too).
 - **Dry runs:** Elementor's own `dry_run: true` on `build-composition` runs as a read. If `wooltimate-changes` ever
   lists a row for a call you made as a dry run, do **not** undo it (an undo of a row without a real change could remove
   data) – report it.

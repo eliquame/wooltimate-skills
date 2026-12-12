@@ -86,3 +86,12 @@ Never report success the answer does not show; undo first if the visible result 
 | `not_authenticated`, HTTP 401 / 403 / 503 | connection problem | `13-connect-troubleshooting.md` |
 
 Any other code: read `hint` and follow it; on `refused` do not try a second route to the same effect.
+
+## 1.2.1 notes
+- **`rest-write` on an item route** (`/wp/v2/posts/<id>`): the id lives only in the path – an `id` in `params` is
+  refused. A key page (shop, cart, checkout, home…) asks for a yes on a DELETE, on any status but `publish`, and on a
+  `date` / `date_gmt` change (a future date takes the page offline). The call cannot be undone – prefer `content-*`
+  tools, which can.
+- **`wooltimate-changes` `structure`:** a builder change (Bricks, Elementor) carries a short summary of the page's
+  elements: counts before / after and the ids added, removed and moved (long lists end in `*_more` counts). Use it to
+  check that a write touched only what you meant, before saying "done".

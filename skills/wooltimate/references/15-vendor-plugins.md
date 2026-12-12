@@ -66,7 +66,11 @@ as code targets: `references/12` (code & markup limits). Versions are those meas
 ## Tracking and cache
 - **PixelYourSite 11:** settings live in its own table `{prefix}pys_options`; the `pys_*` rows in `wp_options` are
   stale copies. `diag-plugin-settings` reads the table; `option-set` refuses `pys_*`
-  (`wooltimate_option_elsewhere`) – the person changes it on PixelYourSite's page.
+  (`wooltimate_option_elsewhere`); `described-value-set` writes the switches listed under `writable` into the table.
+- **Described values (FastPixel rule lists, PixelYourSite switches, Hitek theme switches):** `described-value-set`
+  changes only the keys `diag-plugin-settings` lists under `writable`; a rule list takes `add` / `remove` as listed
+  (`/path [regex] [no delay]`). Optimised pages keep the old result until the cache is emptied. Input `{"plugin", "field", "value"}` or `{"plugin", "field", "add"/"remove": [...]}`; `dry_run` first. The risky direction (consent-wait off, data sending on) is **high** risk – say what it does to visitors and tracking; undo is per field (`plugin_setting`). Any key not in `writable` is refused; use `diag-plugin-settings` to see the list. A Hitek preset may set
+  the same field for its page types – the preview names it.
 - **FastPixel:** purge goes through its own ability, which requires `manage_options` (an agent connection is refused by
   its own check). At most 50 URLs / 20 s per call (`truncated`, `next_urls`). Re-optimisation is an outgoing call that
   uses the account's quota – only when asked (`fastpixel_reoptimize`). Its `success: false` is an error, not "done".

@@ -91,3 +91,12 @@ Report what, where and who fixes it; never values, never how to abuse it.
 | Outdated vendor code with known issues | builder / add-on / field plugin versions | name the plugin and that an update is due; no detail |
 
 Report format: guide `audit` (chapter `report`) and `plugin-audit` (the three lists).
+
+## Read-only helpers added in 1.2.1 (all read, no personal data)
+| Question | Tool | Notes |
+|---|---|---|
+| Can a visitor download import / export files, dumps, logs from uploads? | `uploads-exposure-scan {"folder"?, "include_media_years"?}` | local scan, no web request, no file content; per folder: count, size, age, risky types, protected by `.htaccess` deny or only an index file; `blocked_if_apache` = the rule counts only on Apache |
+| Which forms exist, do they store submissions? | `forms-status {"plugin"?, "per_page"?, "page"?}` | Fluent Forms, Gravity Forms, WPForms, Contact Form 7: id, title, status, counts (unread, spam, trashed, newest) – never field values, IP or e-mail; CF7 stores nothing |
+| Did WP All Import create this item? | `import-origin {"ids": [...]}` or `{"import_id"}` | import id, name, source kind, last run, counts; the source record id masked; works with the plugin off. Saved imports: `allimport-list` |
+| WP Grid Builder grids, cards, facets, facet index, where placed | `wpgb-inventory {"limit"?, "placements"?}` | also shows what an uninstalled plugin left behind |
+| Theme / plugin option not readable by `option-get` | `option-get` with no `names` | the answer lists `allowed` and `candidates` (names of stored options of the active theme and plugins); an administrator ticks them in wp-admin (Tools → Reading settings → Plugin settings for the AI) – only then readable; values stay masked |

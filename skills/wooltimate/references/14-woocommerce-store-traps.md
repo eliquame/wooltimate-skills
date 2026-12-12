@@ -13,6 +13,7 @@ Measured on WooCommerce 11.3.x unless stated otherwise.
 | A cost like `1990*0` or `[qty]*…` | WooCommerce cost formulas are text, not numbers – a "0" may be hidden in a formula | show the formula to the person; do not claim a price you did not compute |
 | Renaming / reordering zones changed what customers pay | WooCommerce takes the **first** matching zone by order, then id; a zone **without regions matches every country**; postcode rules narrow (`10*`, ranges `1000...1999`); nothing matched = "Locations not covered" | treat zone order, regions and postcodes as money, not as a label – Wooltimate compares the cheapest cost before / after and asks for a yes when customers would pay less (disabled methods count; local pickup is not "cheapest") |
 | A plugin's pickup-point / parcel-locker price is not in `woo-shipping-zones` | many carrier plugins keep their price in their own options; the zone shows an empty or fallback cost | read the plugin's settings (`diag-plugin-settings`) and say where the price lives |
+| "How is the shipping price computed?" (formula, per-class cost, rate-table rows) | `woo-shipping-zones` shows methods, not rules | `woo-shipping-rates` (read; `zone_id` / `instance_id` narrow it): the cost formula, cost per shipping class, free-shipping minimum, and the rule rows of known rate-table plugins (Extra Shipping Rates, Hungarian Pickup Points) as stored |
 | Two plugins hide the other methods when free shipping applies | both filter `woocommerce_package_rates` | `diag-hooks {"hook": "woocommerce_package_rates"}`; tell the person which ones run |
 
 ## Time zone and dates
@@ -91,3 +92,12 @@ Measured on WooCommerce 11.3.x unless stated otherwise.
   person runs it in wp-admin.
 - If products are kept by a recurring import, a manual / AI edit is overwritten on the next run – check whether the item
   came from an import before editing it.
+
+## Reviews, attribute groups (1.2.1)
+- **Fixing a review or comment text:** `comment-update {"id", "content", "author"?}` (write, `dry_run` shows old and new
+  side by side, undoable). It replaces the whole text, WordPress filters the HTML by your role; status, date and a
+  review's star rating stay. A visible comment on a published item is a public change – quote the new text to the
+  person first; personal data in it is masked in the preview.
+- **Specification-table groups** (plugin "WooCommerce Group Attributes"): `woo-attribute-groups {"search"?, "per_page"?,
+  "page"?}` (read) lists each group's title, order, status, its attributes and the product categories it is bound to.
+  The attributes themselves: `woo-attribute-list`.

@@ -3,6 +3,12 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.1 – 2026-12-13
+
+- Measured in a real build round (2026-12-12), references 20–25 – measured call sequences, input shapes and traps for JetEngine (Bricks and Gutenberg), Yoast / Rank Math / SEOPress with the `seo-*` tools, shipping plugins and the Google product feed, Fluent Forms and snippet plugins, Bricks add-ons (ACF options page, BricksExtras, Bricks Ultimate add-ons, Core Framework, WP Grid Builder, Advanced Themer) and Gutenberg building with ACF block bindings; each states what the tools cannot do today and what to tell the person.
+
+- Follows Wooltimate AI 1.2.1: `references/12` (the PHP trial is a real run – `side_effects_possible`, `trial_unreachable`, `location: admin`; the code gate flags `$wpdb` structured writes and refuses raw SQL, file-level `use`, `class_alias`, dynamic `constant()`, keyed arrays prepared in a variable), `14` (`comment-update`, `woo-attribute-groups`, `woo-shipping-rates`), `15` (`described-value-set`: high-risk direction, per-field undo), `16` (`uploads-exposure-scan`, `forms-status`, `import-origin`, `wpgb-inventory`, `option-get` candidates), `11` (`rest-write` item routes, the `structure` summary in `wooltimate-changes`), `19` (shared Elementor element = confirmation).
+
 ## v1.2.0 – 2026-12-09
 
 - Follows the Wooltimate AI 1.2.0 admin menu (Dashboard · Connections · Rules · Tools · Log · Diagnostics · Skills): the

@@ -55,18 +55,33 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
 1. `code-snippet-propose {"type", "title", "purpose", "code", "target"?, "location"?}`. Title and purpose without
    square brackets. Code ≤ 16 KB.
 2. Static check (refused with a line reason, `code_refused`): `eval` / dynamic calls, shell and system calls, network
-   and file writes, raw database calls and `$wpdb` writes, users / roles / capabilities / passwords, hooks that decide
+   and file writes, raw SQL (`$wpdb->query()` and the like), users / roles / capabilities / passwords, hooks that decide
    logins or rights, Wooltimate's own hooks and options, core options such as site URL or active plugins, **e-mail**
    (hooks or options with `mail` / `recipient` in the name – `wp_mail`, `phpmailer_init`, `woocommerce_email_*` – and
    `wp_mail()` / `mail()` / PHPMailer calls) and WooCommerce's own settings forms (`woocommerce_<id>_settings` for e-mail
    classes and payment methods, `woocommerce_bacs_accounts`). A hook name must be plain text (no variable, constant,
    joined text), one hook per call. Rewrite the construct; never try to slip past the check; recipients, senders and
    bank details are set by a person in WooCommerce → Settings → Emails / Payments.
+   **Limits that surprise (1.2.1):** a structured `$wpdb->insert/update/replace/delete` is not refused but flagged
+   (first line of the preview and of the chat text) – tell the person before you ask for the yes; raw SQL stays
+   refused. Also refused: `class_alias`, a dynamic `constant()`, the `DB_*` / key / salt constants, file-level `use`
+   (import / alias / trait), the `namespace\` prefix, `dbDelta` / `maybe_*` table helpers, `$wpdb->__get` and other
+   `wpdb::` methods, callback arrays in `*_args` / `rest_endpoints` filters. SQL-filter hooks are flagged. Write the
+   options array of `register_*` / `register_rest_route` / `->register()` **in place inside the call** – a keyed array
+   prepared in a variable is refused. Rule source (read only): `wooltimate-mcp/src/Code/CodeGate.php`.
 3. **Trial load:** the site loads the code once in a separate request. The top level really runs – put the work inside
    hooks; prefix names and wrap **each function** in `if ( ! function_exists( 'x' ) ) { function x() {…} }` (a
    `function_exists` + `return` at the file top does not guard: PHP declares top-level functions at compile time →
    "Cannot redeclare" on the second load).
 4. Chat path: `confirmation_required` → the person's yes → written **and switched on**, `change_id`, undo removes it.
+   **The trial is a real run.** Every answer carries `side_effects_possible` (+ `side_effects_note`): code that writes
+   data at the top level (an option, a table, a post, a request) has already done it once – tell the person before
+   proposing such code, and keep the work inside hooks. `location: admin` → only the wp-admin test runs.
+   `trial_unreachable` is not a fault of the code: the front-end test page answered without reporting back (a page
+   cache or a CDN). If the wp-admin test passed, relay the call's warning in plain words and, **only after the
+   person's yes**, repeat with `confirm_token` – the code is written and switched on (over an AI connection the
+   wp-admin test only checks that the code loads; admin hooks did not run). If it failed too, nothing is written:
+   the person can paste the code by hand.
    wp-admin path: the call only files a proposal (`approval_required`); the admin's approval runs the same check,
    trial load and switch-on; a failed trial writes nothing and the row says why. Follow it with `approval-get` (its
    `state`: waiting / rejected / approved_not_running / running).
