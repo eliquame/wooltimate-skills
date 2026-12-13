@@ -56,7 +56,7 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
    square brackets. Code ≤ 16 KB.
 2. Static check (refused with a line reason, `code_refused`): `eval` / dynamic calls, shell and system calls, network
    and file writes, raw SQL (`$wpdb->query()` and the like), users / roles / capabilities / passwords, hooks that decide
-   logins or rights, Wooltimate's own hooks and options, core options such as site URL or active plugins, **e-mail**
+   logins or rights, Wooltimate AI's own hooks and options, core options such as site URL or active plugins, **e-mail**
    (hooks or options with `mail` / `recipient` in the name – `wp_mail`, `phpmailer_init`, `woocommerce_email_*` – and
    `wp_mail()` / `mail()` / PHPMailer calls) and WooCommerce's own settings forms (`woocommerce_<id>_settings` for e-mail
    classes and payment methods, `woocommerce_bacs_accounts`). A hook name must be plain text (no variable, constant,
@@ -95,7 +95,7 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
 - A second copy beside the first declares the same functions → fatal error on the trial (or the site). Do not stack
   copies when "it does not work" – find why with `diag-hooks` / `diag-error-log`.
 - A pending proposal you want to replace: withdraw it first (`approval-cancel`), then propose the new version.
-- Only code Wooltimate wrote can be switched or removed through it (`code_not_ours` otherwise).
+- Only code Wooltimate AI wrote can be switched or removed through it (`code_not_ours` otherwise).
 - Code of ours that is **switched off** (Active code tab, its crash fuse, or replaced): `code-switch-on {"ref": "…"}`
   (from 1.2.2) – the switch, the code check and for PHP a fresh trial run again; PHP asks the person's yes on every
   security level (`wooltimate-destroy`, show the code and the trial result); on the "careful" level it is refused
@@ -111,7 +111,7 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
 
 ## Snippet-plugin traps
 - **WPCode:** it runs snippets from its own cache. A snippet only set to draft can still run until that cache is
-  rebuilt; Wooltimate rebuilds it when it switches one off. If you see a "switched off" WPCode snippet still acting,
+  rebuilt; Wooltimate AI rebuilds it when it switches one off. If you see a "switched off" WPCode snippet still acting,
   report it – do not add a counter-snippet.
 - **Fluent Snippets:** snippets are files; in its standalone mode they can run even while the plugin is switched off,
   and their state cannot be read then. Never say "it no longer runs" without checking the effect. It also executes the
@@ -119,4 +119,4 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
 - **Code Snippets:** its safe mode is a wp-config constant – a person's step.
 - After removing code, read back that it is gone (`code_snippet_left` names a leftover).
 - Snippet plugins that publish their own write abilities to every MCP client (the adapter's default server) bypass
-  this flow: write code only through Wooltimate.
+  this flow: write code only through Wooltimate AI.

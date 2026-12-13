@@ -1,6 +1,6 @@
 # Connecting and keeping the connection
 
-When to read: the Wooltimate server does not connect, every call fails with HTTP 401 / 403 / 404 / 503, the tools
+When to read: the Wooltimate AI server does not connect, every call fails with HTTP 401 / 403 / 404 / 503, the tools
 vanished, or the site moved / switched to HTTPS. The client's own "Allow" prompts are not a plugin problem – see
 SKILL.md "First steps". Measured on plugin 1.1.x; the site admin's **connection check** (wp-admin → Wooltimate AI →
 Diagnostics → Connection check) names most causes – ask the person to run it and read you its red lines.
@@ -34,9 +34,9 @@ Diagnostics → Connection check) names most causes – ask the person to run it
 | 403 bare HTML page (not WordPress JSON) | a firewall / WAF in front of the site | allow `/wp-json/wooltimate/` (and `?rest_route=/wooltimate/`) for the client |
 | 403 `wooltimate_agent_scope` | the agent account was used outside the MCP route | use it only for the MCP endpoint |
 | 403 `wooltimate_connection_not_allowed` | the connection has an IP allow-list and this address is not on it | admin updates the list (behind a proxy: the trusted proxy setting) |
-| 403 `wooltimate_connection_unknown` | the Application Password was not made by Wooltimate | create the connection in Wooltimate |
+| 403 `wooltimate_connection_unknown` | the Application Password was not made by Wooltimate AI | create the connection in Wooltimate AI |
 | 403 `wooltimate_site_moved` | the database was copied to another address | admin confirms the new address |
-| 403 `wooltimate_foreign_override` | other code overrides Wooltimate's safety decisions | stop; admin runs the connection check, removes that code |
+| 403 `wooltimate_foreign_override` | other code overrides Wooltimate AI's safety decisions | stop; admin runs the connection check, removes that code |
 | 404 `rest_no_route` / HTML 404 | `/wp-json/` blocked or pretty permalinks off | the same endpoint answers at `?rest_route=/wooltimate/mcp`; the connect script tries it |
 | 404 with a JSON-RPC body mid-session | the MCP session expired (measured) | reconnect / restart the client session |
 | 503 `wooltimate_mcp_paused` | paused by an admin (admin bar or settings), by a wp-config constant, or because the settings are damaged (fail closed) | admin resumes; a wp-config pause can only be removed in wp-config |
@@ -75,6 +75,6 @@ Inside a working session the same states appear as refusals (`paused`, `site_mov
   - **broken:** the adapter was installed from a source-code zip without its libraries → use the wordpress.org copy.
   - **missing / inactive:** install / activate it.
 - `wooltimate-context` → `versions.mcp_adapter` shows the running version.
-- Another plugin registering abilities under Wooltimate's names: those never run (`wooltimate_ability_hijacked`) –
+- Another plugin registering abilities under Wooltimate AI's names: those never run (`wooltimate_ability_hijacked`) –
   the admin deactivates that plugin.
 - A plugin switched on or off changes the tool set and guides: `_meta.guides` differs → call `wooltimate-context` again.

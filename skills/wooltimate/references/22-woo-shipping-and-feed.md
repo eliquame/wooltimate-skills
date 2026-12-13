@@ -53,7 +53,7 @@ point is picked at checkout (not measured).
 - Activating Hungarian Pickup Points from the command line redirects and aborts the rest of the command: activate it
   alone.
 - It can log database errors ("Duplicate column name 'carrier'") on admin-ajax requests – a vendor message, not caused by
-  Wooltimate.
+  Wooltimate AI.
 
 ## Google Product Feed (Ademti)
 | Need | How |

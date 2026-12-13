@@ -8,10 +8,10 @@ Measured on WooCommerce 11.3.x unless stated otherwise.
 ## Shipping methods and zones
 | Symptom | Cause | Do |
 |---|---|---|
-| A new / changed shipping method answers "ok", but customers get free shipping or the default cost | WooCommerce's own method writer (`update_fields()`, the code behind its zone screen and `wc/v3`) **returns** an error on an invalid setting instead of raising it; a caller that ignores it leaves the method on with its defaults | Wooltimate validates first and answers the error (1.1.x). Still read the method back after every shipping write: cost, `requires`, minimum amount, `enabled` |
+| A new / changed shipping method answers "ok", but customers get free shipping or the default cost | WooCommerce's own method writer (`update_fields()`, the code behind its zone screen and `wc/v3`) **returns** an error on an invalid setting instead of raising it; a caller that ignores it leaves the method on with its defaults | Wooltimate AI validates first and answers the error (1.1.x). Still read the method back after every shipping write: cost, `requires`, minimum amount, `enabled` |
 | Free shipping for everybody although a minimum was meant | `requires: min_amount` / `either` with an empty, missing or 0 minimum = no condition | always send the amount; check with `woo-shipping-zones` |
 | A cost like `1990*0` or `[qty]*…` | WooCommerce cost formulas are text, not numbers – a "0" may be hidden in a formula | show the formula to the person; do not claim a price you did not compute |
-| Renaming / reordering zones changed what customers pay | WooCommerce takes the **first** matching zone by order, then id; a zone **without regions matches every country**; postcode rules narrow (`10*`, ranges `1000...1999`); nothing matched = "Locations not covered" | treat zone order, regions and postcodes as money, not as a label – Wooltimate compares the cheapest cost before / after and asks for a yes when customers would pay less (disabled methods count; local pickup is not "cheapest") |
+| Renaming / reordering zones changed what customers pay | WooCommerce takes the **first** matching zone by order, then id; a zone **without regions matches every country**; postcode rules narrow (`10*`, ranges `1000...1999`); nothing matched = "Locations not covered" | treat zone order, regions and postcodes as money, not as a label – Wooltimate AI compares the cheapest cost before / after and asks for a yes when customers would pay less (disabled methods count; local pickup is not "cheapest") |
 | A plugin's pickup-point / parcel-locker price is not in `woo-shipping-zones` | many carrier plugins keep their price in their own options; the zone shows an empty or fallback cost | read the plugin's settings (`diag-plugin-settings`) and say where the price lives |
 | "How is the shipping price computed?" (formula, per-class cost, rate-table rows) | `woo-shipping-zones` shows methods, not rules | `woo-shipping-rates` (read; `zone_id` / `instance_id` narrow it): the cost formula, cost per shipping class, free-shipping minimum, and the rule rows of known rate-table plugins (Extra Shipping Rates, Hungarian Pickup Points) as stored |
 | Two plugins hide the other methods when free shipping applies | both filter `woocommerce_package_rates` | `diag-hooks {"hook": "woocommerce_package_rates"}`; tell the person which ones run |
@@ -85,7 +85,7 @@ Measured on WooCommerce 11.3.x unless stated otherwise.
   ["templates"]}`; overridden e-mail templates age the same way.
 
 ## Imports raise the risk class
-- Every WP All Import run through Wooltimate is high risk (preview + yes; on a live site an approval). The preview names
+- Every WP All Import run through Wooltimate AI is high risk (preview + yes; on a live site an approval). The preview names
   the value groups it writes (price, sale price, sale dates, stock) and warns when items missing from the file would be
   changed or deleted – that part has **no undo**; images it downloads stay in the media library.
 - An import set up in wp-admin that updates more than it maps, or uses PHP in a field, is not run here: copy it or the

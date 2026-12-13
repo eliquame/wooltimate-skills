@@ -74,7 +74,7 @@ plugin's REST routes need a browser nonce (as of 1.2.2 checked), so `rest-write`
 facet or grid through `rest-write` is not measured (as of 1.2.2: the `wpgb/v2/item` route takes `object` – e.g.
 `facets` –, `data` and `id`; the lab's `type` / `name` were wrong names). As of 1.2.2 `bricks/add-element`
 takes `wpgb-facet` with `{"id":"<facet id>","grid":"<grid id or the loop element id>"}` (and `style`, `element_id`) and
-`wpgb-grid` with `id` – their controls exist only inside the builder, Wooltimate supplies them for its own call.
+`wpgb-grid` with `id` – their controls exist only inside the builder, Wooltimate AI supplies them for its own call.
 `index.total: 0` = nothing indexed yet: WP Grid Builder indexes in the background through a request the site sends to itself
 (loopback) or WP-Cron; as of 1.2.2 `index.queued` counts the waiting jobs and the hint names the condition – where loopback
 is blocked (local Docker, password-protected staging) the person runs the index in WP Grid Builder -> Facets. It filters Bricks `post` loops; a JetEngine

@@ -53,7 +53,7 @@ reviewed batch, then check a product and the checkout.
   previous 30 days. WooCommerce does not track this by itself; a placeholder box ("Omnibus – …") left in a product card
   component is a finding. Ask how the shop meets it before building a sale display.
 - Invented reviews are a consumer-protection risk (EU 2019/2161, Hungarian unfair commercial practices rules): on a
-  live site Wooltimate creates reviews pending; demo reviews only on a test site.
+  live site Wooltimate AI creates reviews pending; demo reviews only on a test site.
 - Structured data must match the shop: a custom stock state (e.g. "coming soon") is exported by WooCommerce as
   `InStock` – a mismatch for search results and merchant feeds; the fix (offer filter) is the owner's choice.
 
@@ -90,6 +90,6 @@ the text comes from the shop's legal adviser.
 | LCP | ≤ 2.5 s | > 4.0 s |
 | INP | ≤ 200 ms | > 500 ms |
 | CLS | ≤ 0.1 | > 0.25 |
-Field data comes from outside tools (Search Console / PageSpeed), not from Wooltimate; a local copy's numbers are not
+Field data comes from outside tools (Search Console / PageSpeed), not from Wooltimate AI; a local copy's numbers are not
 visitor numbers. Shops usually struggle with INP (third-party scripts, large DOM, filter and cart interactions).
 How to improve: `references/17`.

@@ -7,7 +7,7 @@ inputs are guide `diagnostics`; one plugin in depth is guide `plugin-audit`. Thi
 ## Order of a shop survey
 1. **Environment:** `wooltimate-context`, `diag-snapshot`, `diag-environment`, `diag-wc-features` (HPOS, sync).
 2. **What else talks to the site:** `abilities-list`, `mcp-servers`, `integrations-audit` – vendor MCP servers and
-   public abilities that write outside Wooltimate.
+   public abilities that write outside Wooltimate AI.
 3. **Data:** catalogue (attributes → category tree → product gaps → image alt), then checkout / shipping / payment,
    then forms, SMTP, SEO.
 4. **Admin tools and builders:** theme options, Elementor / Bricks templates, header / footer sources
@@ -26,7 +26,7 @@ Let each step's output decide the next; do not re-run a step "to be sure".
 - "Every module of plugin X is on" – read the plugin's settings (`diag-plugin-settings`), never trust the statement.
 
 ## What the MCP cannot see
-- **Vendor MCP servers** (SEO, forms, builder, WooCommerce's own) next to Wooltimate: their writes have no Wooltimate
+- **Vendor MCP servers** (SEO, forms, builder, WooCommerce's own) next to Wooltimate AI: their writes have no Wooltimate AI
   log or undo. The survey reads only.
 - **Front-end-only hooks:** popups, side carts, mobile bars hook on `wp` – a REST request never runs them, so
   `diag-hooks` misses them. Judge front-end output from the page HTML.
@@ -73,7 +73,7 @@ Let each step's output decide the next; do not re-run a step "to be sure".
 - Themes that compile CSS to a file regenerate it only on an admin save; an option written another way leaves the old
   CSS (the status still says "valid"). Tell the person to save the theme settings once, or check the CSS link.
 - Debug lines from custom code on every render fill `debug.log`; a debug log inside the web root is downloadable.
-  Report both (`diag-launch`, `diag-error-log {"search": "<prefix>"}`). A fatal from Wooltimate's own sandbox test
+  Report both (`diag-launch`, `diag-error-log {"search": "<prefix>"}`). A fatal from Wooltimate AI's own sandbox test
   load is logged under the theme's name – ignore lines whose path names the sandbox.
 
 ## Privacy and security findings to report (high level)

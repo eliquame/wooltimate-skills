@@ -14,7 +14,7 @@ write nothing.
   new folder.
 - Tell the person in one sentence that you added the entry and where it is. They read it first and decide
   themselves whether to send it to the address shown on the Dashboard's "Community collaboration" card ("Send the
-  Wooltimate experience log." asks you to prepare it).
+  Wooltimate AI experience log." asks you to prepare it).
 
 ## What one entry holds (in the person's language; at most ~10 lines)
 ```

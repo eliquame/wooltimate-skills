@@ -40,14 +40,14 @@ written for. / A tároló minden kiadása címkézett verzió, és a hozzá tart
   - `references/17-performance-probes-and-speedups.md` – measuring, option priming, asset diet, LCP, safe rollout.
   - `references/18-hungarian-eu-webshop.md` – HU store settings, gross / net shipping, legal pages, EAA, filters, CWV.
   - `references/19-elementor-notes.md` – open editor, outline, write traps, Elementor's own MCP, V4, theme ports.
-- `bricks-field-notes`: five new references – `15` Bricks 2.4 → 2.5 changes, `16` write traps through Wooltimate,
+- `bricks-field-notes`: five new references – `15` Bricks 2.4 → 2.5 changes, `16` write traps through Wooltimate AI,
   `17` shop UI patterns, `18` Bricks Ultimate notes, `19` testing and measurement recipes; measured on Bricks 2.5 too.
 
 ## v1.1.6 – 2026-12-09
 
 - New skill in the same plugin: `bricks-field-notes` – measured Bricks Builder 2.4 / 2.5 field notes (components, dynamic
   data, loops and filters, styling, Woo v2, templates and popups, forms, developer hooks, performance, vendor traps, working
-  through Wooltimate MCP, shop grid / cart / checkout, local Docker test sites). Installed together with `wooltimate`.
+  through Wooltimate AI, shop grid / cart / checkout, local Docker test sites). Installed together with `wooltimate`.
 
 - New recipe references (measured in test rounds on Bricks 2.5 + WooCommerce; general, no site data), routed from a new
   "Recipes" table in `SKILL.md`:

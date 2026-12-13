@@ -1,4 +1,4 @@
-# Bricks 2.5 recipes through Wooltimate (and keys to leave to the builder)
+# Bricks 2.5 recipes through Wooltimate AI (and keys to leave to the builder)
 
 **When:** the site runs Bricks 2.5 and you need one of the newer features, a contact form, or a BU loop. A plugin guide
 that says "Checked with Bricks … up to 2.4.x" is still the base (`bricks`); these shapes were measured on 2.5.

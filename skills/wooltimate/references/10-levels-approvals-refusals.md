@@ -1,6 +1,6 @@
 # Levels, approvals and refusals – why a call asks, waits or is refused
 
-When to read: a Wooltimate call answers `confirmation_required`, `approval_required` or `refused`, or runs without
+When to read: a Wooltimate AI call answers `confirmation_required`, `approval_required` or `refused`, or runs without
 asking when you expected a question – and you must tell the person why and who can change it.
 Measured on plugin 1.1.5; the site's own answer wins: `wooltimate-context` and the refusal's `hint`. Approvals are
 the person's – never look for another way.
@@ -75,7 +75,7 @@ A level never loosens the blocklists, masking, the PHP denylist / trial load, PH
 - Counts as money: a value that raises risk (price cut, free shipping, tax / currency change), customer or order data,
   a call that can e-mail a customer, and any general writer whose effect cannot be seen but may reach shop, payment or
   mailing data (REST writer, a vendor ability without a profile, an order import). Orders, refunds, coupons,
-  customers: use Wooltimate's own tools (`wooltimate-find`), not a REST writer.
+  customers: use Wooltimate AI's own tools (`wooltimate-find`), not a REST writer.
 - E-mails an agent write would send are **held** for an admin (released or discarded in wp-admin; deleted unsent after
   7 days); you only learn the count. Not held: e-mails of an order status change the person asked for (the preview
   names them), cron and background jobs. If another plugin replaces `wp_mail()`, the preview says the hold is not
@@ -87,7 +87,7 @@ A level never loosens the blocklists, masking, the PHP denylist / trial load, PH
 - **Publishing** (`content-status-set`; products `woo-product-status-set`): as of 1.2.2 the AI agent on a full
   connection publishes pages and posts of any builder and Bricks templates (the admin's publish switch). Several
   previews may share one yes (`confirm_batch`: the first preview's token) – publishing is undoable, not "cannot be
-  undone". One yes opens a series of items you created with Wooltimate (not copies, not re-authored items; ≤ 20
+  undone". One yes opens a series of items you created with Wooltimate AI (not copies, not re-authored items; ≤ 20
   publications, 30 minutes after the last, ≤ 2 hours). A site-wide template never joins a batch. As of 1.2.2 the
   agent also creates patterns (full level) and makes coupons active (full; a yes each – money). As of 1.2.2 a
   `wooltimate-write {"calls": [...]}` batch does the joining by itself: one `confirm_token` for every batchable
@@ -120,9 +120,9 @@ cover it; read the state before, so a person can restore it by hand.
 | `code_level`, `code_switch_off`, `script_markup` | code rights / code switches | see `12-code-and-markup-limits.md` |
 | `shortcode_added` | shortcodes off | admin may allow (then high risk each time) |
 | `session_read_only`, `read_only_site`, `write_freeze`, `paused` | read-only window, wp-config constant, freeze, pause | admin in wp-admin / wp-config; ends by itself if timed |
-| `foreign_override` | other code overrides Wooltimate's safety in memory | **stop**; admin runs the connection check, removes that code |
-| `wooltimate_foreign_guard` | another AI tool tried to write past Wooltimate | write through Wooltimate; its exception list is not a permission |
+| `foreign_override` | other code overrides Wooltimate AI's safety in memory | **stop**; admin runs the connection check, removes that code |
+| `wooltimate_foreign_guard` | another AI tool tried to write past Wooltimate AI | write through Wooltimate AI; its exception list is not a permission |
 | `site_moved` | database bound to another address | admin confirms the new address |
 
-A vendor's own refusal code is not lifted by any Wooltimate switch: name the affected item; a person does it in that
+A vendor's own refusal code is not lifted by any Wooltimate AI switch: name the affected item; a person does it in that
 plugin, or an admin grants that plugin's right.

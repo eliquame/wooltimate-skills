@@ -56,7 +56,7 @@ Never report success the answer does not show; undo first if the visible result 
 - `wooltimate-read {"calls": [...]}` takes 1–10 read calls (more → `invalid_input`); writes are never batched this way.
 - Measured costs (plugin 1.1.3, a copy of a real shop): `diag-snapshot` ≈ 3–4k tokens, `design-profile` summary
   ≈ 3k; a builder's own ability list through a vendor MCP ≈ 73k characters unpaged, a product page read through it
-  ≈ 3 × 72k – Wooltimate's readers are paged and filtered. A tag finder in one call (≈ 1.6 KB) replaced 15 paged
+  ≈ 3 × 72k – Wooltimate AI's readers are paged and filtered. A tag finder in one call (≈ 1.6 KB) replaced 15 paged
   list calls (≈ 40 KB). A whole simple task (read a page, add 5 elements, change price + stock) cost 36–50k net
   tokens in 3–12 calls; complex loop + component work 22–29 calls.
 - `friction-list` (read) summarises this site's refusals and errors by code – useful before a long task on a site you
