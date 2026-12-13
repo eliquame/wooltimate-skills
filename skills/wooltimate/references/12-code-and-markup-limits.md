@@ -96,6 +96,11 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
   copies when "it does not work" – find why with `diag-hooks` / `diag-error-log`.
 - A pending proposal you want to replace: withdraw it first (`approval-cancel`), then propose the new version.
 - Only code Wooltimate wrote can be switched or removed through it (`code_not_ours` otherwise).
+- Code of ours that is **switched off** (Active code tab, its crash fuse, or replaced): `code-switch-on {"ref": "…"}`
+  (from 1.2.2) – the switch, the code check and for PHP a fresh trial run again; PHP asks the person's yes on every
+  security level (`wooltimate-destroy`, show the code and the trial result); on the "careful" level it is refused
+  (`code_level`) – an administrator switches it on in wp-admin → Approvals → Active code. JS / CSS at once; undo
+  switches it off again.
 
 ## Code switches (admin, wp-admin)
 - Four places: snippet plugin, child theme, mu-plugin, builder code. Measured on 1.1.5: on by default without an end;

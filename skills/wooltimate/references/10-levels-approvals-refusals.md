@@ -84,8 +84,17 @@ A level never loosens the blocklists, masking, the PHP denylist / trial load, PH
 ## Live-site guards
 - **Reviews:** on a live site an AI-written review stays pending; approving it → `wooltimate_ai_review_held`; an admin
   publishes it. Invented reviews on a live shop are a consumer-protection risk.
-- **Publishing** (`content-status-set`; products `woo-product-status-set`): the AI publishes Bricks pages and
-  templates only. One yes opens a series (≤ 20 publications, 30 minutes after the last, ≤ 2 hours). Asked every time:
+- **Publishing** (`content-status-set`; products `woo-product-status-set`): as of 1.2.2 the AI agent on a full
+  connection publishes pages and posts of any builder and Bricks templates (the admin's publish switch). Several
+  previews may share one yes (`confirm_batch`: the first preview's token) – publishing is undoable, not "cannot be
+  undone". One yes opens a series of items you created with Wooltimate (not copies, not re-authored items; ≤ 20
+  publications, 30 minutes after the last, ≤ 2 hours). A site-wide template never joins a batch. As of 1.2.2 the
+  agent also creates patterns (full level) and makes coupons active (full; a yes each – money). As of 1.2.2 a
+  `wooltimate-write {"calls": [...]}` batch does the joining by itself: one `confirm_token` for every batchable
+  preview of the batch; the calls confirmed on their own keep their token in `results[i].confirm_token`. A coupon's
+  `code` (and a shipping region's `code`) no longer counts as program code.
+  `wooltimate-context` → `role_limits.granted` / `role_limits.raise` say what this connection may do and how to get
+  more. Asked every time:
   header, footer, templates with conditions and site-wide default templates. Taking the front page, shop / cart /
   checkout / account page or a site-wide template offline is destructive. A future-dated item → `wooltimate_wrong_status`.
 - **Trash and key pages:** trashing (or deleting) the front page, the blog page, the privacy page or the shop / cart /

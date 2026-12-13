@@ -3,6 +3,10 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.2 – 2026-12-13
+
+- Follows Wooltimate AI 1.2.2: several writes in one `wooltimate-write {"calls": […]}` with one yes (not a transaction; resend with the returned `batch_id`); compact `find` / `context` (`detail: "full"` for the long form; with at most 3 hits `find` brings the schema); publishing rules per level, patterns and coupons; `code-switch-on`; Yoast SEO with the `seo-*` tools and `seo-meta-bulk`; JetEngine building through `rest-write` profiles; shipping tables, `woo-shipping-quote`; ACF options pages for Bricks. References 10, 11, 12, 15, 20–24 updated.
+
 ## v1.2.1 – 2026-12-13
 
 - Measured in a real build round (2026-12-12), references 20–25 – measured call sequences, input shapes and traps for JetEngine (Bricks and Gutenberg), Yoast / Rank Math / SEOPress with the `seo-*` tools, shipping plugins and the Google product feed, Fluent Forms and snippet plugins, Bricks add-ons (ACF options page, BricksExtras, Bricks Ultimate add-ons, Core Framework, WP Grid Builder, Advanced Themer) and Gutenberg building with ACF block bindings; each states what the tools cannot do today and what to tell the person.

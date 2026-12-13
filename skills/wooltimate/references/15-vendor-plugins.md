@@ -43,7 +43,8 @@ as code targets: `references/12` (code & markup limits). Versions are those meas
   variation may arrive as simple. Risk class and missing-item behaviour: `references/14`.
 
 ## SEO plugins – including silent failures
-- One SEO owner per site: SEOPress, Rank Math and a builder's own SEO output collide (two titles, two canonicals).
+- One SEO owner per site: SEOPress, Rank Math, Yoast SEO and a builder's own SEO output collide (two titles, two
+  canonicals). Yoast specifics: `references/21-seo-plugins.md`.
 - **SEOPress:** real meta keys are `_seopress_*`; its own writers answer "success" for an unknown key and write nothing
   (use `seo-update`); its robots meta is negative (`yes` = noindex). Global settings readers are admin-only
   (`vendor_forbidden` for an agent). Pro AI generators and the technical audit call out – not offered.

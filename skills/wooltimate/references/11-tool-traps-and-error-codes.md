@@ -19,7 +19,10 @@ and thrifty reading are in the `start` guide (`#order`, `#thrifty`) – not repe
 ## Before a write: describe, then match the names exactly
 - Run `wooltimate-describe` for every tool you have not used in this session. Key names differ between tools of the
   same family (`id` / `postId` / `classId` / `elementName`; a finder that wants `name`, not `query`); some tools take
-  aliases, most do not. A refused first call names the right key – read it, do not guess again.
+  aliases, most do not. A refused first call names the right key – read it, do not guess again. As of 1.2.2 `id` /
+  `object` / `post_id` are read as the tool's own name for its object (`input_notes` says so), a reader's `type`
+  (post / term) defaults to `post`, an error on the input brings `input_schema` + `example`, and `find` with at most
+  3 hits already carries the schema (no describe needed then).
 - `intent` goes at the top level next to `input` (inside `input` it is refused). One sentence; also say it in chat.
 - A vendor tool's own `dryRun` flag runs as the gateway preview (`dry_run_note` in the answer: nothing was written).
 - For some bridged vendor writers the preview only echoes the input; validation happens on the real call. Read the
@@ -68,6 +71,7 @@ Never report success the answer does not show; undo first if the visible result 
 | `tool_unavailable` | not registered now (plugin off, module off) | `wooltimate-context`, tell the person |
 | `tool_crashed` | unexpected failure, nothing changed | retry once; then report with the time |
 | `invalid_input` | input does not fit the schema | `describe`, fix the named key |
+| `batch_stopped` (1.2.2) | a call of a `wooltimate-write {"calls"}` batch failed; the ones before it ran | fix that call (`results[i]`), send the batch again with the answer's `batch_id` – what ran comes back `replayed` (without it: a new batch, runs again) |
 | `unknown_guide` / `unknown_guide_chapter` | that guide / chapter is not offered here | use the listed ones |
 | `token_mismatch`, `token_used`, `token_expired`, `token_malformed`, `token_busy` | confirm token problem | `10-levels-approvals-refusals.md` |
 | `approval_*` | approval state | `10-levels-approvals-refusals.md` |

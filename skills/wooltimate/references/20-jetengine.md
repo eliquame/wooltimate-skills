@@ -2,7 +2,7 @@
 
 **When to read:** the site runs JetEngine and the task shows its data (events, people, listings), builds a loop on it, or
 asks to create a post type, meta box, taxonomy or relation. Storage notes: `references/15-vendor-plugins.md`. Measured
-with JetEngine 3.9 on Wooltimate AI 1.2.1; names below (`event`, `ev_date`) are examples.
+with JetEngine 3.9 on Wooltimate AI 1.2.1 and 1.2.2; names below (`event`, `ev_date`) are examples.
 
 ## What the tools do today
 | Task | Works through the tools? | How |
@@ -10,15 +10,39 @@ with JetEngine 3.9 on Wooltimate AI 1.2.1; names below (`event`, `ev_date`) are 
 | List / read items of a JetEngine post type | yes | `content-list {"post_type":"event"}`; `meta-get {"id":21}` (a JetEngine date field comes back as a timestamp string) |
 | Find the Bricks tag of a meta field | yes | `bricks-dynamic-tag-find {"query":"ev_venue"}` -> `{je_event_ev_venue}` (pattern `je_<post type>_<field>`) |
 | Build a Query Builder loop in Bricks | yes | see below |
-| Create / change a post type, meta box, taxonomy, relation, Query Builder query, options page | **no** | As of 1.2.1 not possible through the tools (`rest-write` on `jet-engine/v2` answers `wooltimate_rest_param`: the routes declare no arguments). Tell the person to create it in JetEngine's own screens (JetEngine -> Post Types / Meta Boxes / Relations / Query Builder), or have the site owner do it with WP-CLI |
+| See what exists (post types, taxonomies, meta boxes, relations, queries, options pages) | yes (1.2.2) | `jet-inventory {"kind":"all"}`: slugs, fields, counts, query types, and the create routes with their profiles |
+| **Create** a post type, taxonomy, meta box, relation, Query Builder query | yes (1.2.2) | `rest-write` (destroy gateway) on the profiled route – see "Creating definitions" below; undoable (the whole definition store comes back) |
+| Change or delete an existing definition, options page, CCT, listing | **no** | As of 1.2.2 not possible through the tools (JetEngine's edit routes reset every group you leave out; delete may drop stored values). Tell the person to do it in JetEngine's screens |
 | Read or write relations between items | **no** | relations are stored separately, not as post meta: `meta-get` does not see them, `bricks-dynamic-tag-find "relation"` finds nothing |
 | Create a Gutenberg listing item | **no** | `content-draft-create` refuses the `jet-engine` post type (`wooltimate_type_not_writable`) – create it in JetEngine's screen |
 
-`wooltimate-find "jetengine"` returns no JetEngine tool; the block names come from `block-types {"search":"jet"}`.
-Discovery of a REST namespace needs the exact name: `rest-routes-list {"namespace":"jet-engine/v2"}`.
+`wooltimate-find "jetengine"` -> `jet-inventory`; the block names come from `block-types {"search":"jet"}`.
+`rest-routes-list {"namespace":"jet-engine/v2"}` shows each profiled route's `profile` (groups, required, example).
+
+## Creating definitions (1.2.2)
+Through `wooltimate-destroy` -> `rest-write` with `method:"POST"`; JetEngine's own handlers run (it needs a user with
+`manage_options` – an agent without it gets `rest_forbidden`). Only the groups below are accepted (closed schema): no HTML
+meta field, no custom storage, no SQL query type. Answer `success:false` -> `wooltimate_rest_failed` with JetEngine's
+notice. Undo = `wooltimate-undo` (the store is put back whole; the rewrite rules are rebuilt).
+```json
+{"path":"/jet-engine/v2/add-post-type","params":{"general_settings":{"name":"Events","slug":"event"},
+ "labels":{"singular_name":"Event"},"advanced_settings":{"public":true,"has_archive":true,"show_in_rest":true,
+ "supports":["title","editor","thumbnail"]},"meta_fields":[{"title":"Date","name":"ev_date","type":"date","is_timestamp":true}]}}
+{"path":"/jet-engine/v2/add-taxonomy","params":{"general_settings":{"name":"Event categories","slug":"event_category",
+ "object_type":["event"]},"advanced_settings":{"hierarchical":true,"show_in_rest":true}}}
+{"path":"/jet-engine/v2/add-meta-box","params":{"general_settings":{"name":"Event details","object_type":"post",
+ "allowed_post_type":["event"]},"meta_fields":[{"title":"Venue","name":"ev_venue","type":"text"}]}}
+{"path":"/jet-engine/v2/add-relation","params":{"args":{"name":"Events to performers","parent_object":"posts::event",
+ "child_object":"posts::performer","type":"many_to_many","parent_control":true,"child_control":true}}}
+{"path":"/jet-engine/v2/add-query","params":{"general_settings":{"name":"Upcoming events","query_type":"posts",
+ "posts":{"post_type":["event"],"post_status":["publish"],"posts_per_page":6,
+ "meta_query":[{"key":"ev_date","compare":">=","value":"now","type":"TIMESTAMP"}]}}}}
+```
+The answer's `item_id` is the new id (a query's id goes into `jet_engine_query_builder_id` below). Then check: the post
+type's archive / a new item on the front end, the field in `bricks-dynamic-tag-find`.
 
 ## Bricks: a Query Builder loop (works)
-Create the query in JetEngine first (the person does that), then:
+Create the query first (`add-query` above, or the person in JetEngine), then:
 ```json
 {"name":"block","settings":{"hasLoop":true,"query":{"objectType":"jet_engine_query_builder"},"jet_engine_query_builder_id":4},
  "children":[{"name":"heading","settings":{"text":"{post_title}","tag":"h3","link":{"type":"meta","dynamicData":"{post_url}"}}},
