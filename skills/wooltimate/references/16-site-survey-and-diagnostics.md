@@ -100,3 +100,19 @@ Report format: guide `audit` (chapter `report`) and `plugin-audit` (the three li
 | Did WP All Import create this item? | `import-origin {"ids": [...]}` or `{"import_id"}` | import id, name, source kind, last run, counts; the source record id masked; works with the plugin off. Saved imports: `allimport-list` |
 | WP Grid Builder grids, cards, facets, facet index, where placed | `wpgb-inventory {"limit"?, "placements"?}` | also shows what an uninstalled plugin left behind |
 | Theme / plugin option not readable by `option-get` | `option-get` with no `names` | the answer lists `allowed` and `candidates` (names of stored options of the active theme and plugins); an administrator ticks them in wp-admin (Tools → Reading settings → Plugin settings for the AI) – only then readable; values stay masked |
+
+## wp-config.php constants (1.2.3)
+A plugin switch that exists only as a constant (e.g. FastPixel's `FASTPIXEL_DISABLE_BOT_BYPASS`): read it with
+`wp-config-constants-get {"names": [...]}`; change it only with `wp-config-constant-set` (destroy gateway, always one
+yes, an administrator's own full connection, the admin switch "wp-config.php" on the Measurements tab). Switch off →
+give the person the exact line and the file-manager steps (guide `diagnostics`, chapter `wp-config`). Never edit
+wp-config.php through a browser, a hosting panel or another tool. The admin switch is **off by default**; a constant
+that holds a secret, an address / host or a protection (debug / security / DB / salts) is refused outright.
+
+## Settings and data: the tools, not wp-admin
+- A plugin's setting or stored data: `diag-plugin-settings`, `diag-plugin-data`; where a hook or string lives:
+  `diag-code-search`. Never open wp-admin or ask for a screenshot of a settings screen first.
+- A diagnostic answers `null` / adapter missing: write it into the report as "not readable from here" – do not switch
+  to a browser.
+- Many catalogue corrections of different kinds (attributes, categories, statuses): one `calls` batch under one yes
+  (`11-tool-traps-and-error-codes.md`), not item by item.

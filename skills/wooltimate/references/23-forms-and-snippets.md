@@ -35,4 +35,8 @@ Forms privacy rules: `15`. Measured on 1.2.1 with Fluent Forms 7, Code Snippets 
 - **Named-function trap:** a PHP snippet that declares `function my_fn()` can fatal on a second load or a second copy
   (`Cannot redeclare`). Wrap it in `if ( ! function_exists( 'my_fn' ) )` or use a closure; send updates as a new version of
   the same snippet (`snippet_id`), never a second copy.
+- After an approval, read the snippet's state again (`code-snippets-list` / `code-snippet-get`, `approval-get`): an
+  approved proposal is not yet proof that it is switched on and acts.
+- **Mass cleanup** (many posts / options): one run-once snippet that does the work and is then switched off, with the
+  undo kept – not a long row of single `wooltimate-destroy` calls. Show the person what it will touch first.
 - `wooltimate-changes` is the heaviest reader (about 5 s, 7 KB) – ask for few rows.

@@ -3,6 +3,10 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.3 – 2026-12-14
+
+- Follows Wooltimate AI 1.2.3: other plugins' code snippets (`code-snippets-list`, `code-snippet-get`, `code-snippet-status` – switching on shows first, trial + switch after the yes; undo never switches on), `wp-config-constants-get` / `wp-config-constant-set` (admin switch, always a yes), Core Framework colours and scales (`cf-*`), `woo-product-fields-bulk-set` (≤ 100), destroy batches of up to 25 with Bricks ownership chaining, ACF value / group delete, Elementor heading level, `session_id_missing`, `needs_confirmation` in find / describe. References 10, 11, 12, 15, 16, 19, 23 updated with lessons from real projects.
+
 ## v1.2.2 – 2026-12-13
 
 - Follows Wooltimate AI 1.2.2: several writes in one `wooltimate-write {"calls": […]}` with one yes (not a transaction; resend with the returned `batch_id`); compact `find` / `context` (`detail: "full"` for the long form; with at most 3 hits `find` brings the schema); publishing rules per level, patterns and coupons; `code-switch-on`; Yoast SEO with the `seo-*` tools and `seo-meta-bulk`; JetEngine building through `rest-write` profiles; shipping tables, `woo-shipping-quote`; ACF options pages for Bricks. References 10, 11, 12, 15, 20–24 updated.

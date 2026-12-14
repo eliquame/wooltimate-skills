@@ -101,6 +101,20 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
   security level (`wooltimate-destroy`, show the code and the trial result); on the "careful" level it is refused
   (`code_level`) – an administrator switches it on in wp-admin → Approvals → Active code. JS / CSS at once; undo
   switches it off again.
+- **Any** snippet of Fluent Snippets / WPCode / Code Snippets, also one a person pasted (from 1.2.3; an administrator's
+  full connection, the place's code switch on): list them all with `code-snippets-list` (paged, no code; `"query"`
+  finds a hook / function in every snippet's code – short masked lines with line numbers); read one with
+  `code-snippet-get {"ref": "fluent-snippets:<file>.php"}`
+  (a window of lines, secrets masked); switch it **off** with `code-snippet-status {"ref": "…", "active": false}`
+  (`wooltimate-write`, at once; undo restores the rest but never switches it on again); **on** with `"active": true`
+  (`wooltimate-destroy`: the first call only shows the code and the check, then always the person's yes – show the code and say that "yes" means a
+  one-time trial run, then the switch-on if it passes; a failed trial keeps it off and uses the yes up). Never
+  through `rest-write` (the vendors' REST routes stay closed). Not from here: Code Snippets "run once" snippets,
+  Fluent's mixed PHP + HTML kind, code the check refuses – the person uses the plugin's own screen.
+- The trial answer says what really ran (`trial_ran_as`: page and user; `hooks_not_run`): code on `admin_init` /
+  a custom hook did **not** run in a front-end or login-less wp-admin trial – its effect was neither tested nor done.
+  Code on `init` **does** run in the trial, on the live site: keep an `init` snippet free of writes (options, posts, mail)
+  until the trial is past.
 
 ## Code switches (admin, wp-admin)
 - Four places: snippet plugin, child theme, mu-plugin, builder code. Measured on 1.1.5: on by default without an end;

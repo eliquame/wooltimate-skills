@@ -34,7 +34,9 @@ With an experimental real-time collaboration mode the lock may not show – ask 
   remove the old.
 - Sizes and numbers are JSON numbers (`30`, not `"30"` → `invalid_value`); CSS classes: `_css_classes` on a widget,
   `css_classes` on a container.
-- A heading level of a theme widget is its own key (`tag` / `title_tag`), not core `header_size`.
+- A heading level is writable (1.2.3), under the widget's own key: core heading `header_size`, theme widgets `tag` /
+  `title_tag`. The `multiple_h1` lint also counts the theme's page title as an h1 – with a title-bar on, a second h1
+  in a widget is the fault; set the widget to h2.
 - **Links:** always full URLs for external targets – a social-icons link like `www.example.com/page` without a scheme
   becomes a relative link. Internal links are not checked for existence: resolve them first (`content-resolve-url`,
   `term-get` → `link`).

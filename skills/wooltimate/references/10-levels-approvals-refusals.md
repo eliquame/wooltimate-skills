@@ -103,6 +103,11 @@ A level never loosens the blocklists, masking, the PHP denylist / trial load, PH
   back, not that setting – tell the person to set it again. With the trash off (`wooltimate_trash_off`) a trash would
   be a permanent delete: a person does it.
 
+## Code rights are not borrowed from a builder
+- A Bricks user's "Execute code" permission (or any builder's code right) gives **no** Wooltimate AI code right: PHP,
+  JS and builder code follow `code_path` / the code switches (`12-code-and-markup-limits.md`). Read `wooltimate-context`
+  before promising code; never route code through a builder element to get around a refusal.
+
 ## Change rows that cannot be undone
 A write without a snapshot target is logged as `recorded` (`undoable: false`, the hint says "Recorded in the change
 log as #n"); `wooltimate-undo` refuses it (`wooltimate_change_recorded_only`). Say before the call that undo will not
@@ -120,6 +125,7 @@ cover it; read the state before, so a person can restore it by hand.
 | `code_level`, `code_switch_off`, `script_markup` | code rights / code switches | see `12-code-and-markup-limits.md` |
 | `shortcode_added` | shortcodes off | admin may allow (then high risk each time) |
 | `session_read_only`, `read_only_site`, `write_freeze`, `paused` | read-only window, wp-config constant, freeze, pause | admin in wp-admin / wp-config; ends by itself if timed |
+| `session_id_missing` | narrowing asked, but no `Mcp-Session-Id` header reached the site (1.2.3: refused, never silently widened to the connection) | ask the person; only with their yes send `"read_only_scope": "connection"` (narrows the whole connection, not just this chat); the `wooltimate-context` answer shows `session_id_seen` |
 | `foreign_override` | other code overrides Wooltimate AI's safety in memory | **stop**; admin runs the connection check, removes that code |
 | `wooltimate_foreign_guard` | another AI tool tried to write past Wooltimate AI | write through Wooltimate AI; its exception list is not a permission |
 | `site_moved` | database bound to another address | admin confirms the new address |

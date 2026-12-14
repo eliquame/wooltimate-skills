@@ -33,6 +33,9 @@ and thrifty reading are in the `start` guide (`#order`, `#thrifty`) – not repe
 - Same key + same input after a lost answer (broken connection): `replayed: true`, the same `change_id`, it ran once.
 - `idempotency_in_progress` = the first call is still running: ask again later with the same key and input.
 - `idempotency_conflict` = the key was used for a different call: new key for a new call.
+- `ECONNRESET` / a timeout on a confirmed call: repeat the **same** call with the **same** `confirm_token` and the same
+  `idempotency_key` (it ran once, or runs now). A `confirm_token` lapses (`token_expired`): ask for a new preview, show it
+  again, wait for a new yes.
 - A confirmed call repeated **without** its key after a lost answer meets an already-used token: check
   `wooltimate-changes` before anything else – it probably ran.
 
@@ -90,6 +93,20 @@ Never report success the answer does not show; undo first if the visible result 
 | `not_authenticated`, HTTP 401 / 403 / 503 | connection problem | `13-connect-troubleshooting.md` |
 
 Any other code: read `hint` and follow it; on `refused` do not try a second route to the same effect.
+
+## Batches, bulk tools and Bricks calls (1.2.3)
+- `wooltimate-destroy {"calls":[…]}`: up to 25 calls under one yes; `wooltimate-write {"calls":[…]}`: up to 10. Several
+  Bricks writes on one page: the batch chains the Bricks envelopes (`expectedOwnership`, `resourceDigest`) – send the
+  first call's, not one read earlier. Per object about 20 changes a minute (`object_write_limit`): a long loop on one
+  page is a sign to batch, not to retry.
+- The **same change on many items** (one field on 80 products) is a bulk tool, not a batch: `woo-product-fields-bulk-set`
+  (≤ 100 products, one yes; `describe` for the fields). Catalogue repairs of different kinds: one `calls` batch.
+- The `bricks/…` names of the official Bricks skills run here as `{"tool":"bricks/…","input":{…}}` on the gateways
+  (`bricks` guide, start).
+- `bricks/commit-agent-file` asks for the whole page (~60k tokens): read with `bricks/resolve-agent-file` and write with
+  the element-level writers. `bricks/list-color-palettes` is too large: read one palette. `set-design-setting` with an
+  empty value may answer a read-back mismatch although the write happened – read the setting, do not retry.
+- Global classes, variables and palettes share **one version**: one writer at a time, re-read right before each write.
 
 ## 1.2.1 notes
 - **`rest-write` on an item route** (`/wp/v2/posts/<id>`): the id lives only in the path – an `id` in `params` is

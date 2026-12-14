@@ -84,6 +84,9 @@ as code targets: `references/12` (code & markup limits). Versions are those meas
 - A scheduled database cleaner may delete revisions and transients Wooltimate AI's undo or a fingerprint relies on.
 - Admin menu editors hide menus – hiding is not a missing capability; their role editors have no lockout protection.
 - CSS frameworks (Core Framework and similar) lock and regenerate their own classes: do not edit them.
+- **Core Framework (1.2.3):** a CF colour or scale variable is changed in CF, not in Bricks' variable list – the CF
+  stylesheet regenerates and overwrites the Bricks copy. Read `cf-colors-get` / `cf-scales-get`; write `cf-color-set`,
+  `cf-scale-set`; remove `cf-color-delete`, `cf-scale-delete` (`dry_run` first; check what uses the variable).
 
 ## Not used by Wooltimate AI (reviewed 2026-11)
 Code Profiler, Health Check & Troubleshooting, Debug Log Manager and Transients Manager were reviewed as helpers and not
