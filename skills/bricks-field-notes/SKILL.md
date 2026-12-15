@@ -1,6 +1,6 @@
 ---
 name: bricks-field-notes
-description: "Measured Bricks Builder 2.4 / 2.5 field notes: silent failures, vendor bugs and workarounds the official bricks:* skills lack (components, dynamic data, loops, query filters, styling, Woo v2, conditions, forms, custom code, performance, Wooltimate MCP). Use before building or debugging Bricks, or when output is empty, wrong or disappears."
+description: "Measured Bricks Builder 2.4 / 2.5 field notes: silent failures, vendor bugs and workarounds the official bricks:* skills lack (components, dynamic data, loops, query filters, styling, Woo v2, conditions, forms, custom code, performance, Wooltimate AI). Use before building or debugging Bricks, or when output is empty, wrong or disappears."
 ---
 
 # Bricks field notes (measured)
@@ -26,12 +26,12 @@ and re-check after a Bricks upgrade (several hooks in the docs exist only from 2
 | PHP / JS extensions: elements, providers, query types, actions, conditions | `references/08-developer-extending.md` | `bricks-development`, `bricks:bricks-custom-*` |
 | Query counts, CSS weight, caching | `references/09-performance.md` | `bricks:bricks-performance` |
 | All traps and vendor bugs in one table | `references/10-traps-and-vendor-bugs.md` | – |
-| Working through the Wooltimate MCP (tool names, limits, admin-only tools) | `references/11-working-through-wooltimate-mcp.md` | – |
+| Working through Wooltimate AI (tool names, limits, admin-only tools) | `references/11-working-through-wooltimate-mcp.md` | – |
 | Woo shop grid from a loop, classic cart / checkout, v2 checkout layout, shipping / tax facts | `references/12-woo-shop-grid-cart-checkout.md` | `bricks:bricks-woocommerce` |
 | Popup layout keys, small patterns (ACF repeater loop, sticky bar, stars, icons, placeholders) | `references/13-popup-layout-and-small-patterns.md` | `bricks:bricks-popups` |
 | Local Docker lab: HTTPS, mail, PHP errors, CLI render check, `/tmp` trap, backups | `references/14-local-docker-lab.md` | `wp-local-dev` |
 | What changed 2.4.6 → 2.5 (breaking, off-by-default, filters, components, Woo, media, abilities) | `references/15-bricks-24-to-25-changes.md` | `bricks:bricks-maintenance` |
-| Writing Bricks through Wooltimate: whole-page validation, kses, ignored keys, preview vs real page | `references/16-wooltimate-bricks-write-traps.md` | – |
+| Writing Bricks through Wooltimate AI: whole-page validation, kses, ignored keys, preview vs real page | `references/16-wooltimate-bricks-write-traps.md` | – |
 | Shop UI patterns: class CSS traps, scroll-spy, purchase row, AJAX cart, mini cart, speculative loading, account v2 | `references/17-shop-ui-patterns.md` | `bricks:bricks-woocommerce` |
 | Bricks Ultimate 2.5.5: switches, interaction set, version notes | `references/18-bricks-ultimate-notes.md` + skill `bricks-ultimate` | – |
 | Testing and measurement recipes (counters, Playwright, Mailpit, tag matrix, filter index) | `references/19-testing-and-measurement-recipes.md` | `bricks:bricks-browser-verify` |

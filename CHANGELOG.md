@@ -3,6 +3,12 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.4 – 2026-12-15
+
+- Follows Wooltimate AI 1.2.4: `approval-plan-create` – for a long task list the deleting / irreversible steps first and ask once; stateless MCP (no session id: `read_only_scope: "connection"` or a read-only connection); `admin_menu` names in the site language; companion-skill version check.
+
+- Version contract (card 255): the skill carries `metadata.version` and `works_with_plugin: ">=1.2.4"`, sends `skill_version` in its first `wooltimate-context` call, tells the person how to update when the plugin says it is too old (`claude plugin update wooltimate@wooltimate-skills --yes`), and with an older plugin uses only what `wooltimate-find` lists. Plugin side: Wooltimate AI 1.2.4, `skill_min` 1.2.4, `skill_latest` 1.2.4.
+
 ## v1.2.3 – 2026-12-14
 
 - Follows Wooltimate AI 1.2.3: other plugins' code snippets (`code-snippets-list`, `code-snippet-get`, `code-snippet-status` – switching on shows first, trial + switch after the yes; undo never switches on), `wp-config-constants-get` / `wp-config-constant-set` (admin switch, always a yes), Core Framework colours and scales (`cf-*`), `woo-product-fields-bulk-set` (≤ 100), destroy batches of up to 25 with Bricks ownership chaining, ACF value / group delete, Elementor heading level, `session_id_missing`, `needs_confirmation` in find / describe. References 10, 11, 12, 15, 16, 19, 23 updated with lessons from real projects.

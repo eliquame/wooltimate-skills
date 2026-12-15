@@ -12,7 +12,7 @@ BU's source where marked.
   difference: element switches (`bu_active_els`, `bu_active_wcels`), module switches in `bu_settings` and companion
   plugins. **"No such element" → check the switch / plugin first, not the schema.**
 - Module keys: `ultimate_query`, `product_atc`, `product_el`, `product_filter`, `related_prds`, `upcross_sells`,
-  `cart_items`, `fsn`. Read them with `bu-settings-get` (Wooltimate); other "Misc" switches (admin bar, swatches,
+  `cart_items`, `fsn`. Read them with `bu-settings-get` (Wooltimate AI); other "Misc" switches (admin bar, swatches,
   cookie lifetimes, data deletion …) are not readable that way – ask the person or report "unknown".
 - "Every BU feature is on" was false on both sites measured – measure, do not repeat the claim.
 
@@ -32,7 +32,7 @@ BU's source where marked.
 - BU 2.5.5 adds its product-query keys to the Container / Div / Block schema **only when BU's "WooCommerce Query"
   switch is on**. Off: `query.wooQueryTpes` gets a BU error ("put the loop settings directly under settings"), the same
   key at top level a Bricks error ("not a registered setting") – together misleading; the switch is the cause. An
-  invalid mode gets a precise list from BU. Through Wooltimate: `bu-element-keys` / `bu-element-set` (plugin guide).
+  invalid mode gets a precise list from BU. Through Wooltimate AI: `bu-element-keys` / `bu-element-set` (plugin guide).
 - `buwooMiniCart` now appears in the loop-type list.
 - `bu-compare-items` without `fields`: a placeholder in the builder, nothing for visitors.
 

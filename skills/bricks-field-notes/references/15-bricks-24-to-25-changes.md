@@ -34,7 +34,7 @@ Switching any of these is an admin setting – tell the person.
   switcher search.
 
 ## Query filters (docs; measured where noted)
-- Global query filters + Filter Manager (writing them through Wooltimate: 16).
+- Global query filters + Filter Manager (writing them through Wooltimate AI: 16).
 - `filter-geolocation` (radius search, Google / Leaflet map, ACF / Meta Box coordinate field, `{filter_geo_distance}`,
   sort by distance) – not measured.
 - Collapsible checkbox hierarchy – **measured**: renders only once the taxonomy really has child terms. Child-term

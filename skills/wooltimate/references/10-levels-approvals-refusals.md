@@ -125,7 +125,7 @@ cover it; read the state before, so a person can restore it by hand.
 | `code_level`, `code_switch_off`, `script_markup` | code rights / code switches | see `12-code-and-markup-limits.md` |
 | `shortcode_added` | shortcodes off | admin may allow (then high risk each time) |
 | `session_read_only`, `read_only_site`, `write_freeze`, `paused` | read-only window, wp-config constant, freeze, pause | admin in wp-admin / wp-config; ends by itself if timed |
-| `session_id_missing` | narrowing asked, but no `Mcp-Session-Id` header reached the site (1.2.3: refused, never silently widened to the connection) | ask the person; only with their yes send `"read_only_scope": "connection"` (narrows the whole connection, not just this chat); the `wooltimate-context` answer shows `session_id_seen` |
+| `session_id_missing` | narrowing asked, but there is no MCP session: no `Mcp-Session-Id` reached the site, or the client speaks the stateless protocol (`stateless: true`, `protocol` 2026-07-28 – today's Claude Code has no session at all); refused, never silently widened to the connection | offer the two real ways: with the person's yes `"read_only_scope": "connection"` (narrows every chat of the connection until it expires), or a separate "Read only" connection an admin makes in wp-admin; the `wooltimate-context` answer shows `session_id_seen`, `stateless` |
 | `foreign_override` | other code overrides Wooltimate AI's safety in memory | **stop**; admin runs the connection check, removes that code |
 | `wooltimate_foreign_guard` | another AI tool tried to write past Wooltimate AI | write through Wooltimate AI; its exception list is not a permission |
 | `site_moved` | database bound to another address | admin confirms the new address |

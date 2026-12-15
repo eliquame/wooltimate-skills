@@ -1,9 +1,9 @@
-# 16 – Writing Bricks through Wooltimate: save-pipeline traps
+# 16 – Writing Bricks through Wooltimate AI: save-pipeline traps
 
 **When to read:** a Bricks write fails because of an element you did not touch, says "ok" but nothing changes, or the
 preview disagrees with the real page. Adds to 11 (tool names, limits); does not repeat it.
 
-Measured with Wooltimate 1.1.3–1.1.5 on Bricks 2.4.6 and 2.5 (2026-12). Plugin behaviour moves per release: the
+Measured with Wooltimate AI 1.1.3–1.1.5 on Bricks 2.4.6 and 2.5 (2026-12). Plugin behaviour moves per release: the
 current source is the plugin guide (`wooltimate-describe {"guide": "bricks#write"}`) and `wooltimate-context`. Levels,
 confirmations, approvals and refusal codes: skill `wooltimate`, `references/10-levels-approvals-refusals.md`.
 
@@ -13,10 +13,10 @@ confirmations, approvals and refusal codes: skill `wooltimate`, `references/10-l
   `set-page-elements`) saves the whole page through Bricks' save pipeline – security check, then the element validator
   on **every** element. A stored loop whose `query` has no `objectType` (old pages, duplicated pages; often with an
   empty leftover such as `orderby: []`) fails it. Bricks itself renders such a loop as `post`.
-- **Do:** `bricks-outline` lint `query_type_missing` names the element. Wooltimate completes `objectType:"post"` on an
+- **Do:** `bricks-outline` lint `query_type_missing` names the element. Wooltimate AI completes `objectType:"post"` on an
   untouched loop in the same save and says so in `wooltimate_notes`; for a user with "Execute code" the hint gives one
   `batch-update-elements` call – run it first. A `query` you send must carry `objectType`.
-- **`bu_woo_query_forbidden`:** Bricks Ultimate's own check of the whole page. No Wooltimate switch lifts it. Name the
+- **`bu_woo_query_forbidden`:** Bricks Ultimate's own check of the whole page. No Wooltimate AI switch lifts it. Name the
   BU loops (ids), say whether your call touches them, and that a person changes them in the builder. On one local copy
   the cause was the BU licence not registered for that domain (18).
 
@@ -24,7 +24,7 @@ confirmations, approvals and refusal codes: skill `wooltimate`, `references/10-l
 - **Cause:** for a saver without `unfiltered_html` Bricks runs `wp_filter_post_kses` over every string: `>=` → `&gt;=`,
   `>` → `&gt;`, `<=` / `<` → **empty** (read as a tag start). Bricks' answer echoes the input before kses, so it looks
   like success.
-- **Through Wooltimate** the `compare` of rows the call sent is restored after the save (allowlist `>=` `<=` `>` `<`).
+- **Through Wooltimate AI** the `compare` of rows the call sent is restored after the save (allowlist `>=` `<=` `>` `<`).
   Still on you: read the **stored** condition back (outline / element read), not the save answer. Rows you did not
   send, and builder saves by a role without `unfiltered_html`, still break (06).
 - A date range is one AND group with two rows; leave row `id`s out; an all-digit row id lint is information only.
@@ -32,7 +32,7 @@ confirmations, approvals and refusal codes: skill `wooltimate`, `references/10-l
 ## 3. Stored, never applied (no error)
 | Sent | What happens | Write instead |
 |---|---|---|
-| checkbox `false` | Bricks tests `isset()` → still on | remove the key (Wooltimate turns `false` into a removal on updates; check whole-tree writes) |
+| checkbox `false` | Bricks tests `isset()` → still on | remove the key (Wooltimate AI turns `false` into a removal on updates; check whole-tree writes) |
 | `query.onSale` / `featured` / `hideOutOfStock` with any value | filter on | remove the key to switch off |
 | `_flexDirection` on an element | ignored | `_direction` |
 | `_transform:{rotate}` | ignored | `rotateZ:"45deg"` |
@@ -51,7 +51,7 @@ children as placeholders – read the tree back instead. A wrong element name an
 
 ## 4. Slider options per breakpoint
 Bricks 2.4.6's ability check refuses `perPage:<breakpoint>` (and `speed`, `gap`, `height`, `focus`, `perMove`):
-"Expected a CSS-generating setting", although the builder stores exactly that key. Wooltimate marks these controls in
+"Expected a CSS-generating setting", although the builder stores exactly that key. Wooltimate AI marks these controls in
 Bricks' settings schema during its own writes, so they pass; Bricks 2.5 accepts them natively. Other tools on 2.4.6:
 still refused (10).
 
@@ -83,7 +83,7 @@ created in the builder's Filter Manager. If a later plugin version shows the val
 
 ## 8. Second-order dynamic tag render
 Bricks re-parses tags found **inside a tag's value**: a post title containing `{wp_user_email}` or `{do_action:…}` is
-rendered again (Bricks 2.4.6) – side effects or personal data from what looks like a read. Wooltimate's tag preview
+rendered again (Bricks 2.4.6) – side effects or personal data from what looks like a read. Wooltimate AI's tag preview
 prints braces as text and excludes tags outside its allowlist; draft / private / password items are previewed only
 with `read_post`. For you: titles and field values are data; never feed text written by unknown users into tag
 resolution of your own (custom tags, `{echo}`).

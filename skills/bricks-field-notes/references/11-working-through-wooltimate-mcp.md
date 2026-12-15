@@ -1,6 +1,6 @@
-# 11 – Working on Bricks through the Wooltimate MCP
+# 11 – Working on Bricks through Wooltimate AI
 
-Measured with Wooltimate 1.0.0 (and its release candidates) on Bricks 2.4.6, connection level `full`, role
+Measured with Wooltimate AI 1.0.0 (and its release candidates) on Bricks 2.4.6, connection level `full`, role
 `wooltimate_agent` (builder rights, **not** admin), 2026-12. Re-check against the plugin's own guide
 (`wooltimate-context`) after an upgrade – several items below are reported for fixing.
 

@@ -1,6 +1,9 @@
 ---
 name: wooltimate
 description: Work on a WordPress / WooCommerce site through the Wooltimate AI MCP server (tools wooltimate-context, wooltimate-find, wooltimate-describe, wooltimate-read, wooltimate-write, wooltimate-destroy, wooltimate-changes, wooltimate-undo) – pages, posts, Gutenberg blocks, Elementor / Bricks pages, WooCommerce products, prices, stock, coupons, orders, images, SEO fields, ACF fields, menus, diagnostics, plugin audits, approvals and undoing a change. Also when the person writes in Hungarian (oldal, bejegyzés, termék, ár, készlet, kép, kupon, rendelés, webshop, SEO, menü, jóváhagyás, visszavonás, hiba, lassú), when a Wooltimate AI call is refused, or when the site has several MCP servers.
+metadata:
+  version: "1.2.4"
+  works_with_plugin: ">=1.2.4"
 ---
 
 # Wooltimate AI – companion skill
@@ -11,6 +14,16 @@ The detailed, version-matched guides ship **inside the plugin**; ask the server 
 later counts at the next call); `wooltimate-context` lists the ones the connected site has (`guides`) and their
 fingerprint (`guides_fingerprint`). Every answer carries `_meta.guides`: when it differs from that fingerprint, call
 `wooltimate-context` again and read the new guide.
+
+## Version contract
+This skill is **1.2.4** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
+**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.2.4"}`.
+- Its `companion_skill` / warnings say this skill is too old: tell the person in their language, in plain words, with
+  the update steps the answer gives; a `hints` line: mention it once, do not interrupt the task.
+- The context refuses `skill_version` as an unknown field, or `versions.wooltimate_mcp` is below 1.2.4: the plugin is
+  older than this skill. Call `wooltimate-context` again without it, tell the person once (a site admin can update the
+  plugin), and use only the tools `wooltimate-find` lists and the fields `wooltimate-describe` shows – never a tool or
+  field named only here.
 
 ## First steps
 - The product is **Wooltimate AI**: say "Wooltimate AI" (not a bare "Wooltimate", a brand with other plugins such as
@@ -32,6 +45,8 @@ fingerprint (`guides_fingerprint`). Every answer carries `_meta.guides`: when it
   ids; `ask` says what they want). Offer each one in one sentence at the start of the session, do it only after the
   person's yes, then close it: `wooltimate-write {"tool": "wooltimate/request-done", "input": {"id": "<id>"}}` (declined:
   `"outcome": "declined"`). Do not ask again about the same request in a session. Guide `start#requests`.
+- wp-admin menu names: the guides write them in English; tell the person the local name from the
+  `wooltimate-context` → `admin_menu` map (e.g. "Connections" → "Kapcsolatok").
 
 ## Map
 | Guide | Comes when | Covers |
@@ -133,6 +148,12 @@ changes, Bricks write traps through Wooltimate AI, Bricks Ultimate) is in the `b
    calls keep their own token); `wooltimate-find` with at most 3 hits brings the
    schema (else `"with_schema": true`), `"detail": "full"` the old rows; `wooltimate-context` is a summary
    (`"detail": "full"` for the common tools' schemas); read `start#map`, then one chapter.
+7. **A long task asks once, at the start, never in the middle.** When a task has many steps that would each ask
+   (deleting, trashing, publishing in bulk), first list them and ask ONE yes for the whole plan with
+   `wooltimate/approval-plan-create` (guide `start#levels`): show its `preview.question`, then let the person leave –
+   the steps that fit the plan run without asking (`max_items` counts items: a bulk call uses as many as it changes).
+   What the plan never covers (code writing, a plugin switch, money, customer e-mails, wp-config, key pages) still asks
+   one by one; ask those together at the start too, not one by one later.
 
 ## Keeping this skill current
 Every test and survey round adds its lessons to the plugin guides (`wooltimate-mcp/guides/*.md` in the project) – this
