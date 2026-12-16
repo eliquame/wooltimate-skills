@@ -3,6 +3,10 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.5 – 2026-12-16
+
+- Follows Wooltimate AI 1.2.5: `seo-list` and `seo-audit-missing` `check: "social"` / `fields`, `theme-file-get`, `fields` / `offset` / `per_page` on big Bricks lists, `code-snippet-propose` `run_once` (show the whole code, runs once, no undo), the Bricks skills' calls through the gateways. Works with Wooltimate AI 1.2.4 or newer (with 1.2.4 only what `wooltimate-find` lists).
+
 ## v1.2.4 – 2026-12-15
 
 - Follows Wooltimate AI 1.2.4: `approval-plan-create` – for a long task list the deleting / irreversible steps first and ask once; stateless MCP (no session id: `read_only_scope: "connection"` or a read-only connection); `admin_menu` names in the site language; companion-skill version check.
