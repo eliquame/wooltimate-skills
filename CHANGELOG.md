@@ -3,6 +3,10 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.6 – 2026-12-17
+
+- Follows Wooltimate AI 1.2.6: MPN through `woo-mpn-set` / the product tools' `mpn` (never `_mpn` as meta). Works with Wooltimate AI 1.2.4 or newer.
+
 ## v1.2.5 – 2026-12-16
 
 - Follows Wooltimate AI 1.2.5: `seo-list` and `seo-audit-missing` `check: "social"` / `fields`, `theme-file-get`, `fields` / `offset` / `per_page` on big Bricks lists, `code-snippet-propose` `run_once` (show the whole code, runs once, no undo), the Bricks skills' calls through the gateways. Works with Wooltimate AI 1.2.4 or newer (with 1.2.4 only what `wooltimate-find` lists).
