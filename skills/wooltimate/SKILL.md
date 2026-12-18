@@ -2,7 +2,7 @@
 name: wooltimate
 description: Work on a WordPress / WooCommerce site through the Wooltimate AI MCP server (tools wooltimate-context, wooltimate-find, wooltimate-describe, wooltimate-read, wooltimate-write, wooltimate-destroy, wooltimate-changes, wooltimate-undo) – pages, posts, Gutenberg blocks, Elementor / Bricks pages, WooCommerce products, prices, stock, coupons, orders, images, SEO fields, ACF fields, menus, diagnostics, plugin audits, approvals and undoing a change. Also when the person writes in Hungarian (oldal, bejegyzés, termék, ár, készlet, kép, kupon, rendelés, webshop, SEO, menü, jóváhagyás, visszavonás, hiba, lassú), when a Wooltimate AI call is refused, or when the site has several MCP servers.
 metadata:
-  version: "1.2.6"
+  version: "1.2.7"
   works_with_plugin: ">=1.2.4"
 ---
 
@@ -16,8 +16,8 @@ fingerprint (`guides_fingerprint`). Every answer carries `_meta.guides`: when it
 `wooltimate-context` again and read the new guide.
 
 ## Version contract
-This skill is **1.2.6** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
-**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.2.6"}`.
+This skill is **1.2.7** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
+**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.2.7"}`.
 - Its `companion_skill` / warnings say this skill is too old: tell the person in their language, in plain words, with
   the update steps the answer gives; a `hints` line: mention it once, do not interrupt the task.
 - The context refuses `skill_version` as an unknown field, or `versions.wooltimate_mcp` is below 1.2.4: the plugin is
@@ -158,6 +158,8 @@ changes, Bricks write traps through Wooltimate AI, Bricks Ultimate) is in the `b
    item; social title / image gaps: `seo-audit-missing {"check": "social"}`; a theme file: `theme-file-get` (window,
    secrets hidden); big Bricks lists: `fields` / `offset` / `per_page`. A one-off maintenance PHP:
    `code-snippet-propose {"run_once": true}` – show the WHOLE code verbatim before the yes; it runs once, no undo.
+   Text you see on the site but cannot find in the content: `text-locate` says where it is stored. Category / tag / comment
+   custom fields: `meta-get` / `meta-update` with `"object_type": "term"` / `"comment"`.
    MPN (WooCommerce 11.4+): `woo-mpn-set` or the `mpn` field of the product tools – never `_mpn` as meta.
    The Bricks skills' `bricks/...` calls run through the gateways as `{"tool": "bricks/<name>", "input": {…}}`.
 

@@ -3,6 +3,10 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.7 – 2026-12-18
+
+- Follows Wooltimate AI 1.2.7: `text-locate` for text whose storage is unknown; term / comment custom fields through `meta-get` / `meta-update` `object_type`. Works with Wooltimate AI 1.2.4 or newer.
+
 ## v1.2.6 – 2026-12-17
 
 - Follows Wooltimate AI 1.2.6: MPN through `woo-mpn-set` / the product tools' `mpn` (never `_mpn` as meta). Works with Wooltimate AI 1.2.4 or newer.
