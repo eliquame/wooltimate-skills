@@ -3,6 +3,10 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.8 – 2026-12-18
+
+- Follows Wooltimate AI 1.2.8: `term-update` `full_rebuild` replaces a term description that holds headings (the old markup goes, undoable). Works with Wooltimate AI 1.2.4 or newer.
+
 ## v1.2.7 – 2026-12-18
 
 - Follows Wooltimate AI 1.2.7: `text-locate` for text whose storage is unknown; term / comment custom fields through `meta-get` / `meta-update` `object_type`. Works with Wooltimate AI 1.2.4 or newer.
