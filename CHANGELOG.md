@@ -3,6 +3,10 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.11 – 2026-12-19
+
+- Follows Wooltimate AI 1.2.11: true UTC order dates, the cash-on-delivery payout is not a return, `woo-order-status-set` batches with one yes. Works with Wooltimate AI 1.2.4 or newer.
+
 ## v1.2.10 – 2026-12-19
 
 - Follows Wooltimate AI 1.2.10: `woo-order-status-set` (close old orders quietly with real dates) and the parcel fixes (`delivered_at`, `returned`, `stale`). Works with Wooltimate AI 1.2.4 or newer.
