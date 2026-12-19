@@ -3,6 +3,10 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.10 – 2026-12-19
+
+- Follows Wooltimate AI 1.2.10: `woo-order-status-set` (close old orders quietly with real dates) and the parcel fixes (`delivered_at`, `returned`, `stale`). Works with Wooltimate AI 1.2.4 or newer.
+
 ## v1.2.9 – 2026-12-18
 
 - Follows Wooltimate AI 1.2.9: `code-file-export` (exact code copy for a move, behind an admin switch), `woo-order-parcels` and parcel tracking in `woo-order-get`. Works with Wooltimate AI 1.2.4 or newer.
