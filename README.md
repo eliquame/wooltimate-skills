@@ -18,7 +18,8 @@ dolgozzon biztonságosan** a Wooltimate AI eszközeivel, és hol találja a plug
 mért receptek (webshop-oldalak, termékszűrő, termékfeltöltés), terepjegyzetek (jóváhagyások és elutasítások, hibakódok,
 bekötés, WooCommerce, külső pluginek, felmérés, sebesség, magyar / uniós webshop, Elementor) és egy második skill, a `bricks-field-notes`: Bricks
 Builder-tapasztalatok (néma hibák, gyártói hibák és kerülőutak). Egy telepítéssel mindkettő megjön.
-Sima szöveg (Markdown) – nincs benne futtatható program, nincs telemetria (lásd [SECURITY.md](SECURITY.md)).
+Sima szöveg (Markdown) és két kis, olvasható szkript az oldalak közti átvitelhez; telemetria nincs (lásd
+[SECURITY.md](SECURITY.md)).
 
 **Nem kötelező**, a plugin enélkül is működik – de a Claude vele kevesebbet téved, és kevesebb körből jut célba.
 
@@ -102,7 +103,7 @@ safely** with the Wooltimate AI tools and where to find the plugin's built-in, v
 (shop pages, product filters, product uploads), field notes (approvals and refusals, error codes, connecting,
 WooCommerce, third-party plugins, site surveys, speed, Hungarian / EU shops, Elementor) and a second skill, `bricks-field-notes`: measured Bricks Builder notes
 (silent failures, vendor bugs and workarounds). One install brings both. It is plain text
-(Markdown) – no executable code, no telemetry (see [SECURITY.md](SECURITY.md)).
+(Markdown) plus two small readable scripts for moving content between sites; no telemetry (see [SECURITY.md](SECURITY.md)).
 
 It is **optional**; the plugin works without it – but Claude makes fewer mistakes and needs fewer rounds with it.
 

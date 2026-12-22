@@ -134,3 +134,7 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
 - After removing code, read back that it is gone (`code_snippet_left` names a leftover).
 - Snippet plugins that publish their own write abilities to every MCP client (the adapter's default server) bypass
   this flow: write code only through Wooltimate AI.
+
+## PHP that prints HTML
+- In a snippet, print HTML with `printf` / `echo` and `wp_kses_post()` instead of closing and reopening PHP
+  (`?> … <?php`): the checks read such a block as raw output and may refuse it.

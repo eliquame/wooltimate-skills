@@ -103,3 +103,12 @@ resolution of your own (custom tags, `{echo}`).
 - **Builder lock:** an open builder tab locks the page (`_edit_lock`, released ~150 s after the tab closes); a Bricks
   write locks it for the agent too, so the builder offers "take over" for ~150 s. `dry_run` works on a locked page. If
   the person edits in the builder as the same WordPress user, their next builder save overwrites your write – say so.
+
+## Measured 2026-12-16 (bricks-lab, Bricks 2.5)
+- `set-design-setting` with an empty value ends in Bricks' own `manual_recovery` (its `site-changeset.php` read-back
+  check, `verify_inner_readback()`), not in the Wooltimate AI bridge – vendor ticket sent separately; set a real value or
+  remove the setting in the builder.
+- With Core Framework, `core_framework.css` loads after Bricks' variables and overrides the CF-named Bricks variables –
+  change the value in Core Framework, not in Bricks.
+- Bricks has no bulk delete for global classes: each delete re-reads ownership (~8 s / class). For many deletions use one
+  Wooltimate AI approval plan (one yes, e.g. 80 classes, 0 extra prompts) and expect minutes, not seconds.

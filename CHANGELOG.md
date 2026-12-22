@@ -3,6 +3,15 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.13 – 2026-12-22
+
+- Follows Wooltimate AI 1.2.13: theme / plugin translations through Loco Translate (`translation-get`, `translation-update`), visible text of an Elementor HTML widget (`elementor-html-replace-text`), Must-Have Cookie banner texts. Works with Wooltimate AI 1.2.4 or newer (the new tools need 1.2.13).
+- The first public release with the two site-to-site transfer scripts (`skills/wooltimate/scripts/transfer.sh`, `transfer.ps1`, described under v1.2.12, which was not published separately). `SECURITY.md` and `README.md` say what they do; there is still no other executable file and no telemetry.
+
+## v1.2.12 – 2026-12-21
+
+- Follows Wooltimate AI 1.2.12: site-to-site content package with `scripts/transfer.sh` / `transfer.ps1` (one-time ticket, through your computer), WP-CLI `run`, closing old orders and parcel tracking, many items / term meta / several servers, a firewall seen as "credential rejected", PHP that prints HTML. Works with Wooltimate AI 1.2.4 or newer (the package tools need 1.2.12).
+
 ## v1.2.11 – 2026-12-19
 
 - Follows Wooltimate AI 1.2.11: true UTC order dates, the cash-on-delivery payout is not a return, `woo-order-status-set` batches with one yes. Works with Wooltimate AI 1.2.4 or newer.

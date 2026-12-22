@@ -116,3 +116,12 @@ Any other code: read `hint` and follow it; on `refused` do not try a second rout
 - **`wooltimate-changes` `structure`:** a builder change (Bricks, Elementor) carries a short summary of the page's
   elements: counts before / after and the ids added, removed and moved (long lists end in `*_more` counts). Use it to
   check that a write touched only what you meant, before saying "done".
+
+## Many items at once, term meta (1.2.12)
+- A list of many items: use the list tool (`seo-list`, `code-snippets-list`, `woo-emails-list`, `content-list` with
+  `fields`) – never a loop of `*-get` calls.
+- Term meta (e.g. a Hitek / WooCommerce second category description `seconddesc`): `meta-get` / `meta-update` with
+  `object_type: "term"`. A whole category description with headings: `term-update` with `full_rebuild` – the answer
+  names the replaced headings (`markup_removed`); check them.
+- Several MCP servers on one machine (one per site): batch the writes (`calls`, a bulk tool, an approval plan) so the
+  person answers few prompts.

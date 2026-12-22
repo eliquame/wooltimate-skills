@@ -101,3 +101,16 @@ Measured on WooCommerce 11.3.x unless stated otherwise.
 - **Specification-table groups** (plugin "WooCommerce Group Attributes"): `woo-attribute-groups {"search"?, "per_page"?,
   "page"?}` (read) lists each group's title, order, status, its attributes and the product categories it is bound to.
   The attributes themselves: `woo-attribute-list`.
+
+## Closing old orders, parcel tracking (1.2.11)
+- Closing orders afterwards: `woo-order-status-set` – no e-mail, no stock change by default. Give `date_completed` (and
+  `date_paid`) in **site time** (`"2025-05-09 11:49"`), else WooCommerce stamps today. Check the answer: `emails_sent: false`
+  and the date read back. Several orders: one `{"calls": [...]}` batch (at most 10 calls a batch, one yes for all) – never
+  one call per order. With customer e-mails use `woocommerce/order-update-status` instead.
+- Parcel tracking (`woo-order-parcels`, `woo-order-get` `parcel`): only `delivered` (with `delivered_at`) proves delivery.
+  "Not delivered", `stale` (no update for 14+ days) or `no_data` is **not** a proof of anything – say so, do not close or
+  refund on it. A cash-on-delivery payout is not a return.
+- Order notes (`woocommerce/order-notes-query`): WooCommerce's own times are right; notes a shipping / tracking plugin wrote can
+  be two hours off (UTC labelled as site time) – compare with `woo-order-get` `dates` before you quote a note's time.
+- A parcel with `sync_stopped: true`: the tracking plugin stopped updating it – the stored stage may be old. Ask before
+  `woo-order-parcels-refresh` (the plugin then calls the carrier), and read again afterwards.

@@ -78,3 +78,9 @@ Inside a working session the same states appear as refusals (`paused`, `site_mov
 - Another plugin registering abilities under Wooltimate AI's names: those never run (`wooltimate_ability_hijacked`) –
   the admin deactivates that plugin.
 - A plugin switched on or off changes the tool set and guides: `_meta.guides` differs → call `wooltimate-context` again.
+
+## "Credential rejected" or a connection that drops on one call
+- A firewall / security plugin in front of the endpoint (NinjaFirewall, Wordfence and similar) can block one request – often
+  one carrying PHP code – and the client then shows it as a credential / auth error although the password is fine. Ask the
+  admin to look at the firewall's log and allow the MCP endpoint; `wooltimate/friction-list` collects such cases. A
+  `code_refused` from Wooltimate AI itself comes back as a normal refusal with a `hint`, not as an auth error.
