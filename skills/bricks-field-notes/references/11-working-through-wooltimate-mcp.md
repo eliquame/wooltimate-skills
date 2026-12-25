@@ -89,6 +89,6 @@ builder; `{query_results_count:<loop id>}` in a heading is a cheap loop check.
 - `wooltimate-changes` with a large `per_page` can return `response_too_large` – page smaller.
 
 ## Code snippets (custom tags, query types, conditions)
-- `wooltimate/code-snippet-propose` with target `auto` (snippet plugin) gives a test load + undo; on non-admin
+- `wooltimate/code-snippet-propose` with target `auto` (snippet plugin) gives (PHP: after the person's yes) a test load + undo; on non-admin
   connections everything goes to the admin approval queue. `verified:true` proves the file / record exists, not that it
   runs – confirm with `diag-hooks` and a render.

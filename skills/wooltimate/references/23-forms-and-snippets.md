@@ -26,7 +26,7 @@ Forms privacy rules: `15`. Measured on 1.2.1 with Fluent Forms 7, Code Snippets 
   should be active**; with two, `auto` is ambiguous – ask which to keep, or pass the target explicitly.
 - Agent connection: CSS, JS and PHP all end in `approval_required` (`state: waiting_for_admin`) – an admin approves in
   wp-admin; follow it with `approval-get {"approval_id":1}`, cancel with `approval-cancel`. An admin connection runs CSS and
-  JS at once (`ok`, change id); PHP runs the trial first (`references/12`). `wooltimate-context` -> `code_path` tells which.
+  JS at once (`ok`, change id); PHP asks the person's yes first, then runs its trial (`references/12`). `wooltimate-context` -> `code_path` tells which.
 - **Code Snippets** stores a row per snippet (name `[Wooltimate] <title>`; scope site CSS / site footer JS) and serves CSS and
   JS as separate files – you will not find them by grepping the page HTML; that is normal. In `wooltimate-changes` the
   object is `code-snippets:<id>`.

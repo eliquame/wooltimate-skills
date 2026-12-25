@@ -110,3 +110,13 @@ array of allowed names. Casting the string to an array and appending your names 
   note. `filter_element/datepicker_date_format` is `datepicker_db_date_format` since 2.3.
 - The nestable element `render_builder` example misses `?>` / `<?php`; query types and form actions have no developer
   page; `register_providers` is not in the Academy. Check the version before relying on a hook page.
+
+## Own data provider: measured traps (2.5.1)
+- **Tags inside data run.** Bricks parses the finished element HTML once more (`bricks/frontend/render_data`), so a product attribute or title that
+  contains `{do_action:hook}` executes. `esc_html()` leaves braces alone: write `{` / `}` as `&#123;` / `&#125;` in element and tag output.
+- **Archive, outside the loop:** `$this->post_id` of an element is the **term ID** and `get_the_ID()` the first post of the list. Both can hit a foreign
+  product. Accept a page post only if `is_singular()` (or builder / AJAX / REST), else only the object of the running loop.
+- **Inline `style` variables beat breakpoints and global classes** (their keys / CSS never reach `$settings`). Drop defaults with a class instead.
+- **Extending `Providers\Base`** through `bricks/dynamic_data/register_providers` gives `@fallback`, `:plain` etc. for free; the 3-filter method does not.
+- In a product list `wc_get_product_terms()` costs one query per attribute although WP_Query primed the terms: use `get_object_term_cache()` first.
+- Same element id in two test trees = the first query's result is reused; give every loop its own id.

@@ -1,6 +1,6 @@
 ---
 name: bricks-field-notes
-description: "Measured Bricks Builder 2.4 / 2.5 field notes: silent failures, vendor bugs and workarounds the official bricks:* skills lack (components, dynamic data, loops, query filters, styling, Woo v2, conditions, forms, custom code, performance, Wooltimate AI). Use before building or debugging Bricks, or when output is empty, wrong or disappears."
+description: "Measured Bricks Builder 2.4 / 2.5 and Bricks Ultimate 2.5.5 notes: silent failures, vendor bugs and workarounds the bricks:* skills lack (components, dynamic data, loops, filters, styling, Woo, forms, custom code). Read before building or debugging Bricks, or when output is empty or wrong."
 ---
 
 # Bricks field notes (measured)

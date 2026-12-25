@@ -2,7 +2,7 @@
 name: wooltimate
 description: Work on a WordPress / WooCommerce site through the Wooltimate AI MCP server (tools wooltimate-context, wooltimate-find, wooltimate-describe, wooltimate-read, wooltimate-write, wooltimate-destroy, wooltimate-changes, wooltimate-undo) – pages, posts, Gutenberg blocks, Elementor / Bricks pages, WooCommerce products, prices, stock, coupons, orders, images, SEO fields, ACF fields, menus, diagnostics, plugin audits, approvals and undoing a change. Also when the person writes in Hungarian (oldal, bejegyzés, termék, ár, készlet, kép, kupon, rendelés, webshop, SEO, menü, jóváhagyás, visszavonás, hiba, lassú), when a Wooltimate AI call is refused, or when the site has several MCP servers.
 metadata:
-  version: "1.2.13"
+  version: "1.2.14"
   works_with_plugin: ">=1.2.4"
 ---
 
@@ -16,8 +16,8 @@ fingerprint (`guides_fingerprint`). Every answer carries `_meta.guides`: when it
 `wooltimate-context` again and read the new guide.
 
 ## Version contract
-This skill is **1.2.13** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
-**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.2.13"}`.
+This skill is **1.2.14** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
+**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.2.14"}`.
 - Its `companion_skill` / warnings say this skill is too old: tell the person in their language, in plain words, with
   the update steps the answer gives; a `hints` line: mention it once, do not interrupt the task.
 - The context refuses `skill_version` as an unknown field, or `versions.wooltimate_mcp` is below 1.2.4: the plugin is
@@ -26,6 +26,11 @@ This skill is **1.2.13** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin
   field named only here.
 
 ## First steps
+- **Audit, security check, speed, "is this shop safe"**: call `wooltimate-context` and read guide `audit#order` before
+  the first finding, **next to** any source-reading audit skill (wp-audit, security-audit), not instead of it: those read
+  code, this reads the running site. A helper agent usually has no MCP connection – the coordinating chat makes the
+  reads and hands over the answers. One plugin: guide `plugin-audit` (payment gateways: `#payment`, block checkout:
+  `#block-checkout`; plugin 1.2.14 or newer).
 - The product is **Wooltimate AI**: say "Wooltimate AI" (not a bare "Wooltimate", a brand with other plugins such as
   Wooltimate Order Flow) in every `intent`, in chat and in local files.
 - The "Allow" window before each Wooltimate AI tool is Claude Code's own permission prompt, not the plugin's: it ends when

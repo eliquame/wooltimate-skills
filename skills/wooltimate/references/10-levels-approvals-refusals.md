@@ -27,7 +27,7 @@ A level never loosens the blocklists, masking, the PHP denylist / trial load, PH
 | publishing, bulk write (> 20 items), structure (field group, CPT, global class), trash | runs | runs | runs | chat yes | refused |
 | cannot be undone, another plugin's settings | runs | runs | chat yes | wp-admin | refused |
 | code: CSS / JS / HTML | runs | runs | runs | chat yes | refused |
-| code: PHP (after its trial load) | runs | chat yes | chat yes | wp-admin | refused |
+| code: PHP (its trial load runs only after the yes; from 1.2.14) | chat yes | chat yes | chat yes | wp-admin | refused |
 | money, customer e-mail, customer / order data | chat yes | chat yes | chat yes | wp-admin | refused |
 
 - `super` / `free` / `admin` exist only for a connection whose user has `manage_options` + `unfiltered_html`; on any

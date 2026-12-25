@@ -64,24 +64,38 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
    bank details are set by a person in WooCommerce → Settings → Emails / Payments.
    **Limits that surprise (1.2.1):** a structured `$wpdb->insert/update/replace/delete` is not refused but flagged
    (first line of the preview and of the chat text) – tell the person before you ask for the yes; raw SQL stays
-   refused. Also refused: `class_alias`, a dynamic `constant()`, the `DB_*` / key / salt constants, file-level `use`
+   refused. **From 1.2.14** such a write is refused for the `users`, `usermeta`, `options`, `sitemeta`, `snippets` tables (any
+   prefix, `$wpdb->users` too) and for Wooltimate AI's own tables – use `update_option()` or the settings / user tools –,
+   for a table the check cannot read (write it in the call: `$wpdb->prefix . 'my_table'`, `$wpdb->prefix . self::TABLE` with
+   the `const` in the same class, or one variable set once in the same function; not `$this->table`) and for `$wpdb` handed on (`$db = $wpdb`, an argument, a return, a `$wpdb` parameter): write
+   `global $wpdb;` in the function that uses it. File reads need a path written in the call (`__DIR__`, `ABSPATH`,
+   `WP_CONTENT_DIR`, `get_stylesheet_directory()` + plain text); `wp-config.php`, dot files, `..` and a path in a
+   variable are refused, and so is `wp_upload_bits()`. A request to an address put together at run time and a DOMDocument
+   load pass, but lead the preview as a warning: say where it goes and what it sends.
+   Also refused: `class_alias`, a dynamic `constant()`, the `DB_*` / key / salt constants, file-level `use`
    (import / alias / trait), the `namespace\` prefix, `dbDelta` / `maybe_*` table helpers, `$wpdb->__get` and other
    `wpdb::` methods, callback arrays in `*_args` / `rest_endpoints` filters. SQL-filter hooks are flagged. Write the
    options array of `register_*` / `register_rest_route` / `->register()` **in place inside the call** – a keyed array
    prepared in a variable is refused. Rule source (read only): `wooltimate-mcp/src/Code/CodeGate.php`.
-3. **Trial load:** the site loads the code once in a separate request. The top level really runs – put the work inside
+3. **The person's yes comes first (from 1.2.14, every level and trust):** `confirmation_required` → show the **whole**
+   code and say it has not run yet → after their yes repeat the identical call with `confirm_token`. No dry run, preview
+   or batch runs the code. With `DISALLOW_FILE_MODS` in wp-config PHP is refused for snippet plugins too
+   (`code_disallowed`); JS / CSS / HTML stay possible there.
+4. **Trial load, after the yes:** the site loads the code once in a separate request. The top level really runs – put the work inside
    hooks; prefix names and wrap **each function** in `if ( ! function_exists( 'x' ) ) { function x() {…} }` (a
    `function_exists` + `return` at the file top does not guard: PHP declares top-level functions at compile time →
    "Cannot redeclare" on the second load).
-4. Chat path: `confirmation_required` → the person's yes → written **and switched on**, `change_id`, undo removes it.
-   **The trial is a real run.** Every answer carries `side_effects_possible` (+ `side_effects_note`): code that writes
-   data at the top level (an option, a table, a post, a request) has already done it once – tell the person before
-   proposing such code, and keep the work inside hooks. `location: admin` → only the wp-admin test runs.
+   Passed → written **and switched on** in the same step, `change_id`, undo removes it. Failed (`code_trial_failed`) →
+   nothing is written and the yes is used up: corrected code needs a new yes.
+   **The trial is a real run.** The answer after the yes carries `side_effects_possible` (+ `side_effects_note`), also
+   when the trial failed: code that writes data at the top level (an option, a table, a post, a request) has done it
+   once – tell the person when you ask for the yes, and keep the work inside hooks. `location: admin` → only the
+   wp-admin test runs.
    `trial_unreachable` is not a fault of the code: the front-end test page answered without reporting back (a page
-   cache or a CDN). If the wp-admin test passed, relay the call's warning in plain words and, **only after the
-   person's yes**, repeat with `confirm_token` – the code is written and switched on (over an AI connection the
-   wp-admin test only checks that the code loads; admin hooks did not run). If it failed too, nothing is written:
-   the person can paste the code by hand.
+   cache or a CDN). Nothing is written. If the wp-admin test passed, call again **without** a token (a new
+   `idempotency_key`): the preview now carries the warning – relay it in plain words and only after a **new** yes repeat
+   with `confirm_token`; then the code is switched on (over an AI connection the wp-admin test only checks that the code
+   loads; admin hooks did not run). If it failed too, the person can paste the code by hand.
    wp-admin path: the call only files a proposal (`approval_required`); the admin's approval runs the same check,
    trial load and switch-on; a failed trial writes nothing and the row says why. Follow it with `approval-get` (its
    `state`: waiting / rejected / approved_not_running / running).
@@ -91,14 +105,16 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
 - Send a **new version**, never a second copy: `code-snippet-propose` with `snippet_id` = the ref from the first answer
   or `wooltimate-changes` (`"wpcode:12"`, `"code-snippets:5"`, `"file:code-…"`). The trial runs without the earlier
   version, so the same function name does not hit "cannot redeclare"; the earlier version is switched off only after a
-  successful trial and is kept – undo of the new one switches it back on. Same place and type; give `location` again.
+  successful trial and is kept – undo of the new one switches it back on (PHP: that undo asks a yes, because the earlier
+  version is trial-loaded once). If the earlier one cannot come back, the undo changes nothing and says why;
+  `"remove_only": true` (1.2.14) only removes the new version, the earlier one stays off. Same place and type; give `location` again.
 - A second copy beside the first declares the same functions → fatal error on the trial (or the site). Do not stack
   copies when "it does not work" – find why with `diag-hooks` / `diag-error-log`.
 - A pending proposal you want to replace: withdraw it first (`approval-cancel`), then propose the new version.
 - Only code Wooltimate AI wrote can be switched or removed through it (`code_not_ours` otherwise).
 - Code of ours that is **switched off** (Active code tab, its crash fuse, or replaced): `code-switch-on {"ref": "…"}`
-  (from 1.2.2) – the switch, the code check and for PHP a fresh trial run again; PHP asks the person's yes on every
-  security level (`wooltimate-destroy`, show the code and the trial result); on the "careful" level it is refused
+  (from 1.2.2) – the switch and the code check run again; PHP asks the person's yes on every security level
+  (`wooltimate-destroy`, show the code), then a fresh trial load, and only a passed one switches it on; on the "careful" level it is refused
   (`code_level`) – an administrator switches it on in wp-admin → Approvals → Active code. JS / CSS at once; undo
   switches it off again.
 - **Any** snippet of Fluent Snippets / WPCode / Code Snippets, also one a person pasted (from 1.2.3; an administrator's
@@ -129,7 +145,7 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
   report it – do not add a counter-snippet.
 - **Fluent Snippets:** snippets are files; in its standalone mode they can run even while the plugin is switched off,
   and their state cannot be read then. Never say "it no longer runs" without checking the effect. It also executes the
-  code when saving – the trial load is the only safe preview.
+  code when saving – which happens only after the yes and a passed trial load.
 - **Code Snippets:** its safe mode is a wp-config constant – a person's step.
 - After removing code, read back that it is gone (`code_snippet_left` names a leftover).
 - Snippet plugins that publish their own write abilities to every MCP client (the adapter's default server) bypass
