@@ -42,6 +42,17 @@ tools: tell the person to tick it on the field group's field in wp-admin, then r
 See `references/20`: listing item made in JetEngine, grid placed with `jet-engine/listing-grid` (`lisitng_id`), front end
 verified by counting `jet-listing-grid__item`.
 
+## Custom CSS on a block theme
+For the person's own CSS or a plugin's (measured on WordPress 7.2 block themes); what a block setting does differently
+on the page: guide `gutenberg`, chapter `page-differs`.
+- `:is()` weighs as much as its strongest member: one strong selector inside lifts all the others, and a later, simpler
+  rule no longer wins.
+- A child-theme rule with the same weight loses to a parent-theme stylesheet loaded later: double the class
+  (`.card.card`) rather than `!important`.
+- A setting that must beat the theme's CSS without changing the default look: set a CSS variable on the block only when
+  the setting is chosen, and print the rule as `.block.block[style*="--var:"] .part`.
+- A block's own stylesheet is printed only on pages that hold that block.
+
 ## Not possible / not measured
 Publishing a Gutenberg page or a pattern with an agent connection (needs an admin connection or a person); batching a whole
 page into one write call; WooCommerce blocks and Gutenberg SEO fields in this round.

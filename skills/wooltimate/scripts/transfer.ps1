@@ -127,6 +127,9 @@ if (-not (Test-Path -LiteralPath $File) -or ('' -ne $up.Sha -and (Get-Sha256 $Fi
 	$got = Invoke-Ticket $down @('-o', $part, $down.Url)
 	if ($got.Code -ne 200) {
 		Remove-Item -LiteralPath $part -Force -ErrorAction SilentlyContinue
+		if ($got.Code -eq 0) {
+			throw 'No connection to the source site (curl error above: certificate, network, proxy) - the ticket may be unused; fix the connection, write the same ticket into a file again (this script deleted it) and run again (Windows / a local test site: CRYPT_E_NO_REVOCATION_CHECK -> a .curlrc with ssl-no-revoke).'
+		}
 		throw "The download was refused: $(Get-Message $got) (a used or expired ticket: ask the source site for a new one)."
 	}
 	$sha = Get-Sha256 $part
@@ -145,6 +148,7 @@ Write-Host "Package: $File ($size bytes, sha256 $sha) - keep it until the upload
 
 # 2. Where the target site stands (a resumed upload continues there).
 $state = Invoke-Ticket $up @($up.Url)
+if ($state.Code -eq 0) { throw 'No connection to the target site (curl error above: certificate, network, proxy) - the upload ticket is unused; fix the connection, write the same ticket into a file again (this script deleted it) and run again.' }
 if ($state.Code -ne 200) { throw "The upload ticket is not usable: $(Get-Message $state)" }
 $j = Get-Json $state.Body
 if ($null -ne $j -and $j.done) { Write-Output $state.Body; return }

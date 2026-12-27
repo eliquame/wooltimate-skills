@@ -42,6 +42,13 @@ Verify on the published page or with `{post_title}` in a native text inside the 
   `builder_edit_url` lead to the builder (form element → Actions): tell the person what to set; do not look for another
   way.
 
+## Bricks 2.5.1
+- Template condition rows have an `id` that the writer takes: send back what you read, so each row stays the same row in
+  the builder (measured on 2.5.1; plugin 1.2.14+).
+- From Bricks' own skills 0.2.1, **not measured here**: component repeater properties take `icon` fields (send the icon
+  object as stored); spacing has logical keys (`_marginInlineStart`, `_paddingBlockEnd`, `_insetInlineStart` …) next to
+  the physical ones. Read the key back and look at the page before you rely on it.
+
 ## Older plugin versions
 A plugin older than 1.2.0 refuses the 2.5 form keys above as if outgoing (`bricks_outgoing_refused`) and the element
 condition `inner_content` as "not registered" (`bricks_condition_refused`), and leaves `%selector%` in element custom CSS

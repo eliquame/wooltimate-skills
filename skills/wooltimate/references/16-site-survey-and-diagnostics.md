@@ -37,6 +37,13 @@ Let each step's output decide the next; do not re-run a step "to be sure".
   undoable through MCP. Fetch each page once, list what the visit may have written, never loop downloads. Admin
   URLs, `?action=` URLs and feed / export addresses are never opened (guide `plugin-audit`).
 
+## Sideways scroll and before / after pictures (a browser, not the MCP)
+The MCP does not lay a page out. In a browser the person allowed:
+- At several widths (375, 768, 1025, 1440 px) list the elements whose right edge passes the window. One "sideways scroll"
+  often has several causes, some at one breakpoint only; an element can stick out of its card without any scrollbar.
+- Fix each cause on its own, then run the same measurement again: nothing left over.
+- For a change the person should see, take the same pages at the same widths before and after, side by side.
+
 ## A local copy with real customer data
 - The copy usually has `DISABLE_WP_CRON` and a stopped queue holding hundreds of pending jobs: delayed customer
   e-mails, carrier tracking calls, WooCommerce database update steps.

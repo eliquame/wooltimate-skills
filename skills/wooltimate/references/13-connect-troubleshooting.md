@@ -41,6 +41,7 @@ Diagnostics → Connection check) names most causes – ask the person to run it
 | 404 with a JSON-RPC body mid-session | the MCP session expired (measured) | reconnect / restart the client session |
 | 503 `wooltimate_mcp_paused` | paused by an admin (admin bar or settings), by a wp-config constant, or because the settings are damaged (fail closed) | admin resumes; a wp-config pause can only be removed in wp-config |
 | 503 `wooltimate_mcp_off` | switched off in wp-config | admin removes the constant |
+| an HTML page where JSON was expected ("not valid JSON"), often 503 | the site is in maintenance: an update is running, a `maintenance.php` drop-in or a maintenance / coming-soon plugin | wait a few minutes; before you repeat a write, look in `wooltimate-changes` whether it ran; if it stays, the person checks the plugin or a leftover `.maintenance` file |
 
 Inside a working session the same states appear as refusals (`paused`, `site_moved`, `foreign_override`) – the
 `10-levels-approvals-refusals.md` map applies.

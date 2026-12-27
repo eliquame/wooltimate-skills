@@ -82,7 +82,8 @@ Never report success the answer does not show; undo first if the visible result 
 | `write_conflict` | the item changed while the call was checked | read again; a confirmed / approved call needs a new preview |
 | `object_busy`, `locked`, `editor_unsaved` | another call or an open editor holds it | wait; builder locks: the builder guide |
 | `object_write_limit` | too many writes to one item per minute | you are looping – stop, check `wooltimate-changes` |
-| `wooltimate_no_change` | the values sent are the stored ones | nothing to do |
+| `wooltimate_no_change` | the values sent are the stored ones | nothing to do (in a batch: an `unchanged` row, the rest runs) |
+| `wooltimate_nothing_to_change` | the call names nothing to change (a missing field) | send the field the message names |
 | `masked_value_in_input` | you sent back a masked `[rejtve]` value | leave the field out or ask for the real value |
 | `mojibake_in_input` | double-encoded UTF-8 | resend clean UTF-8 |
 | `content_loss` | the new text drops most of the stored text / media / blocks | send it complete or use block tools |

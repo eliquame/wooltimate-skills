@@ -3,6 +3,10 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.15 – 2026-12-27
+
+- Follows Wooltimate AI 1.2.15: the new tools in the guides (block changes on several pages, classic content, raw Elementor data, shop checks, closing many orders with a carrier's export), measured traps of Gutenberg, WooCommerce and WordPress (new `references/26-wordpress-code-traps.md`), Bricks 2.5.1 notes. Works with Wooltimate AI 1.2.4 or newer (the new tools need 1.2.15).
+
 ## v1.2.14 – 2026-12-25
 
 - Follows Wooltimate AI 1.2.14: PHP runs only after the person's yes (the trial load too), with the tables proposed code may not write; the way through an audit (site or one plugin) with the server's own diagnostics; what an MCP-less helper agent needs from the main chat. Works with Wooltimate AI 1.2.4 or newer.

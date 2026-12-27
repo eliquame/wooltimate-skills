@@ -6,7 +6,9 @@ loops and recipes are in the plugin guide `bricks-ultimate` – read it first.
 ## Measure
 1. `wooltimate-read` → `bu-settings-get`: the switched-on BU elements, BU WooCommerce elements and module switches
    (e.g. `ultimate_query` – without it a BU wishlist / compare loop is empty). The licence is not shown.
-2. Report what is off and what each missing switch breaks. Switching on is `bu-settings-set` – a write: preview, one
+2. Look at BU's version (`diag-snapshot {"sections": ["plugins"]}`): below 2.5.5 the `{bu_cust_order_*}` /
+   `{bu_cust_billing_*}` tags could show another customer's data – say so, and search the public templates for them.
+3. Report what is off and what each missing switch breaks. Switching on is `bu-settings-set` – a write: preview, one
    plain `intent` sentence, and only what the person asked for (each module adds front-end weight).
 
 ## Silent failures (no error, no notice)

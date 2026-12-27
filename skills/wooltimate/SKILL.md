@@ -2,7 +2,7 @@
 name: wooltimate
 description: Work on a WordPress / WooCommerce site through the Wooltimate AI MCP server (tools wooltimate-context, wooltimate-find, wooltimate-describe, wooltimate-read, wooltimate-write, wooltimate-destroy, wooltimate-changes, wooltimate-undo) – pages, posts, Gutenberg blocks, Elementor / Bricks pages, WooCommerce products, prices, stock, coupons, orders, images, SEO fields, ACF fields, menus, diagnostics, plugin audits, approvals and undoing a change. Also when the person writes in Hungarian (oldal, bejegyzés, termék, ár, készlet, kép, kupon, rendelés, webshop, SEO, menü, jóváhagyás, visszavonás, hiba, lassú), when a Wooltimate AI call is refused, or when the site has several MCP servers.
 metadata:
-  version: "1.2.14"
+  version: "1.2.15"
   works_with_plugin: ">=1.2.4"
 ---
 
@@ -16,8 +16,8 @@ fingerprint (`guides_fingerprint`). Every answer carries `_meta.guides`: when it
 `wooltimate-context` again and read the new guide.
 
 ## Version contract
-This skill is **1.2.14** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
-**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.2.14"}`.
+This skill is **1.2.15** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
+**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.2.15"}`.
 - Its `companion_skill` / warnings say this skill is too old: tell the person in their language, in plain words, with
   the update steps the answer gives; a `hints` line: mention it once, do not interrupt the task.
 - The context refuses `skill_version` as an unknown field, or `versions.wooltimate_mcp` is below 1.2.4: the plugin is
@@ -30,7 +30,8 @@ This skill is **1.2.14** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin
   the first finding, **next to** any source-reading audit skill (wp-audit, security-audit), not instead of it: those read
   code, this reads the running site. A helper agent usually has no MCP connection – the coordinating chat makes the
   reads and hands over the answers. One plugin: guide `plugin-audit` (payment gateways: `#payment`, block checkout:
-  `#block-checkout`; plugin 1.2.14 or newer).
+  `#block-checkout`; plugin 1.2.14 or newer). From 1.2.15: `diag-public-exposure` shows what an outsider can reach, and
+  `diag-snapshot` with `marks` / `before` what a change altered.
 - The product is **Wooltimate AI**: say "Wooltimate AI" (not a bare "Wooltimate", a brand with other plugins such as
   Wooltimate Order Flow) in every `intent`, in chat and in local files.
 - The "Allow" window before each Wooltimate AI tool is Claude Code's own permission prompt, not the plugin's: it ends when
@@ -132,7 +133,8 @@ relying on it. The site's admin can switch a guide off (Skills → Notes and gui
 | zone with several methods, Table Rate / Pickup Points / Extra Rates, real shipping price check, Google product feed | `references/22-woo-shipping-and-feed.md` |
 | Fluent Forms, `code-snippet-propose` with Code Snippets / Fluent Snippets | `references/23-forms-and-snippets.md` |
 | ACF options page in Bricks, BricksExtras, BU add-ons, Core Framework, WP Grid Builder, Advanced Themer | `references/24-bricks-addons.md` |
-| Gutenberg page / pattern / menu build, ACF block bindings | `references/25-gutenberg-building.md` |
+| Gutenberg page / pattern / menu build, ACF block bindings, custom CSS on a block theme | `references/25-gutenberg-building.md` |
+| own PHP, an import or move between sites, a before / after measurement that looks wrong | `references/26-wordpress-code-traps.md` |
 
 General Bricks Builder behaviour (silent failures, vendor bugs, workarounds – independent of these tools; Bricks 2.4 → 2.5
 changes, Bricks write traps through Wooltimate AI, Bricks Ultimate) is in the `bricks-field-notes` skill of the same plugin.
@@ -162,7 +164,7 @@ changes, Bricks write traps through Wooltimate AI, Bricks Ultimate) is in the `b
 8. **Read many at once, not one by one.** SEO of many items: `seo-list` (`fields`, paging) instead of a `seo-get` per
    item; social title / image gaps: `seo-audit-missing {"check": "social"}`; a theme file: `theme-file-get` (window,
    secrets hidden); moving a site's own code exactly: `code-file-export` (admin switch); parcels of many orders:
-   `woo-order-parcels` ("not delivered" is no proof; `sync_stopped` → `woo-order-parcels-refresh`, then read again); closing old orders quietly with real dates: `woo-order-status-set`; big Bricks lists: `fields` / `offset` / `per_page`. A one-off maintenance PHP:
+   `woo-order-parcels` ("not delivered" is no proof; `sync_stopped` → `woo-order-parcels-refresh`, then read again); closing old orders quietly with real dates: `woo-order-status-set` (many: `woo-order-status-bulk-set`); big Bricks lists: `fields` / `offset` / `per_page`. A one-off maintenance PHP:
    `code-snippet-propose {"run_once": true}` – show the WHOLE code verbatim before the yes; it runs once, no undo.
    Text you see on the site but cannot find in the content: `text-locate` says where it is stored. Category / tag / comment
    custom fields: `meta-get` / `meta-update` with `"object_type": "term"` / `"comment"`.

@@ -131,6 +131,7 @@ echo "Package: $FILE ($SIZE bytes, sha256 $SHA) – keep it until the upload is 
 
 # 2. Where the target site stands (a resumed upload continues there).
 STATE=$(ticket_curl "$UP_HDR" '' "$UP_URL")
+[ "$(code_of "$STATE")" != '000' ] || die 'no connection to the target site (curl error above: certificate, network, proxy) – the upload ticket is unused; fix the connection, write the same ticket into a file again (this script deleted it) and run again.'
 [ "$(code_of "$STATE")" = '200' ] || die "the upload ticket is not usable (HTTP $(code_of "$STATE")): $(json_str message "$(body_of "$STATE")")"
 if json_done "$(body_of "$STATE")"; then body_of "$STATE"; echo; exit 0; fi
 OFFSET=$(json_num received "$(body_of "$STATE")"); OFFSET=${OFFSET:-0}

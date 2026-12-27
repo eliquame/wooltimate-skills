@@ -19,8 +19,9 @@ hero heading.
 - Prefer **excluding your page** from the template over deleting the template's heading:
   `bricks/set-template-conditions` replaces the **whole** condition array – send every existing row plus one new row
   `{"main": "ids", "ids": [<page id>], "exclude": true}`.
-- Rows you have read go back as they are on plugin 1.2.0+ (Wooltimate AI drops each row's `id` and makes `ids` integers –
-  `input_notes` says so). On an older plugin do that yourself: the read shape is refused ("id is not a valid property").
+- Rows you have read go back as they are on plugin 1.2.0+: Wooltimate AI makes `ids` integers, and drops each row's `id`
+  where Bricks does not take it (`input_notes` says so). Bricks 2.5.1+ takes the `id` and it stays (plugin 1.2.14+). On
+  a plugin older than 1.2.0 do that yourself: the read shape is refused ("id is not a valid property").
 - Template conditions decide what visitors see: the write goes through `wooltimate-destroy` (undoable), show the
   person the before / after rows first.
 - Re-count the h1s on the published page.

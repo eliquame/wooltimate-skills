@@ -105,8 +105,9 @@ Measured on WooCommerce 11.3.x unless stated otherwise.
 ## Closing old orders, parcel tracking (1.2.11)
 - Closing orders afterwards: `woo-order-status-set` – no e-mail, no stock change by default. Give `date_completed` (and
   `date_paid`) in **site time** (`"2025-05-09 11:49"`), else WooCommerce stamps today. Check the answer: `emails_sent: false`
-  and the date read back. Several orders: one `{"calls": [...]}` batch (at most 10 calls a batch, one yes for all) – never
-  one call per order. With customer e-mails use `woocommerce/order-update-status` instead.
+  and the date read back. Several orders: `woo-order-status-bulk-set` (plugin 1.2.15; up to 200, one yes, one undo);
+  older plugin: one `{"calls": [...]}` batch (at most 10) – never one call per order. With customer e-mails use
+  `woocommerce/order-update-status` instead.
 - Parcel tracking (`woo-order-parcels`, `woo-order-get` `parcel`): only `delivered` (with `delivered_at`) proves delivery.
   "Not delivered", `stale` (no update for 14+ days) or `no_data` is **not** a proof of anything – say so, do not close or
   refund on it. A cash-on-delivery payout is not a return.
@@ -114,3 +115,33 @@ Measured on WooCommerce 11.3.x unless stated otherwise.
   be two hours off (UTC labelled as site time) – compare with `woo-order-get` `dates` before you quote a note's time.
 - A parcel with `sync_stopped: true`: the tracking plugin stopped updating it – the stored stage may be old. Ask before
   `woo-order-parcels-refresh` (the plugin then calls the carrier), and read again afterwards.
+
+## Old open orders and a carrier's export
+When the shop's orders stayed open and the carrier gives a file of delivered / returned parcels (read only until the
+person approves the list):
+1. Pair by the order number in the sender's reference field, where the parcel has it.
+2. Otherwise: cash-on-delivery amount = order total, sent within 14 days after the order, and unique **both ways**
+   among all orders, closed and cancelled ones too. Several candidates: the town decides. Prepaid parcels: date, town
+   and product code together. Then compare the recipient name and the shipping method; set the differing ones aside.
+3. Try the rule first on parcels that do carry the order number; report the count of right and wrong pairs.
+4. Skip parcels of another shop on the same carrier account (their reference has another prefix).
+5. Show the person the list in groups by certainty. Close with `woo-order-status-bulk-set`: `date_completed` = the
+   carrier's final status date; returned parcels get their own status. What has no parcel row stays open (personal
+   pick-up, never sent, a missing export month) – not proof of anything.
+
+## Products, variations and orders: traps in own code and checks
+- A variation without its own SKU: `get_sku()` returns the parent's – match or export with `get_sku( 'edit' )`.
+- Attribute terms ordered by `name_num`: equal values come in random order from load to load; use custom ordering.
+- **A password does not keep a product secret:** WooCommerce's own Store API and the data embedded in the product page
+  still give its attributes and GTIN, and on block themes some product blocks render on the password screen. A secret
+  product is a draft. `woo-product-guest-view` shows per place what a visitor gets (`leaks`).
+- `$product->get_meta()` inside a product list costs one query per product; `get_post_meta()` reads the cache the loop
+  already loaded.
+- Code that must read an order's lines when it is deleted for good: `woocommerce_before_delete_order` with a priority
+  **below 10** – at 10 WooCommerce has already removed the lines.
+- `wc_format_decimal()` keeps only the number characters, so a shipping cost formula (`10 + 5`,
+  `[fee percent="10"]`) becomes another number: never print a cost setting through it.
+- Hiding products from lists in code: hidden from lists is still open by address and API (the product's reviews are in
+  the comment feed); a `post__not_in` added to a query that has `post__in` does nothing (`references/26`); put an
+  existing OR `tax_query` / `meta_query` inside AND before adding a condition; a mark on variations is found through
+  `post_parent`. Check the result with `woo-product-guest-view`.

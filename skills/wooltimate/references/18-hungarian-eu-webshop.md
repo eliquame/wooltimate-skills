@@ -52,6 +52,10 @@ reviewed batch, then check a product and the checkout.
 - **Omnibus rule (verify current law):** a price reduction shown to consumers must state the lowest price of the
   previous 30 days. WooCommerce does not track this by itself; a placeholder box ("Omnibus – …") left in a product card
   component is a finding. Ask how the shop meets it before building a sale display.
+- **The percentage on the badge:** themes and plugins usually compare the sale price with the regular price. Under CJEU
+  C-330/23 (2024) the percentage of an announced reduction is measured against that lowest 30-day price, so the badge can
+  overstate the discount. `woo-price-history` (plugin 1.2.15) gives the lowest price where history is stored; show the
+  person both numbers – which to print, or a plain "Sale" label, is their (legal) decision.
 - Invented reviews are a consumer-protection risk (EU 2019/2161, Hungarian unfair commercial practices rules): on a
   live site Wooltimate AI creates reviews pending; demo reviews only on a test site.
 - Structured data must match the shop: a custom stock state (e.g. "coming soon") is exported by WooCommerce as
