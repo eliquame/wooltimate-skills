@@ -102,3 +102,18 @@ The shortcode check knows shortcodes registered **in the MCP request**. A theme 
 - Per-page theme options (`_xts_*` meta) are neither readable nor writable here – a page template
   (`elementor_canvas`, `elementor_header_footer`) is the substitute. Mega-menu item settings are not visible.
 - Check contrast of brand-colour buttons with white text before reusing them on Bricks (WCAG AA 4.5 : 1).
+
+## Moving an Elementor page to blocks
+- **`post_content` of an Elementor page is a fallback copy** rendered from `_elementor_data` (noisy, with stray "Array"
+  words). Read the page through the Elementor tools, never from `post_content`, and never treat that text as the
+  source to convert.
+- **Compare with the live data before converting:** a weeks-old copy may differ. A fingerprint of the raw Elementor
+  data (length + hash) per page tells which pages changed; convert at switch-over time, from the data of that moment.
+- **Never save an empty result:** an element the converter does not know (foreign widget, video, unknown list source)
+  must stop that page before saving – WordPress saves an empty content next to the title without an error.
+- **Page template after Elementor is off:** the `elementor_header_footer` / `elementor_canvas` template is refused on
+  save ("Invalid page template") once Elementor is switched off – set `default` in the same write.
+- **Dates:** updating a draft resets its date to now unless the old dates are passed (`edit_date`); saving an item
+  whose status is `future` with a date in the past publishes it. Check status and dates before a mass write.
+- **Check the result:** every source text is in the new content (machine comparison), and the editor opens every
+  block as valid.

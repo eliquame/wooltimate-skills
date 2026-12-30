@@ -3,6 +3,10 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.16 – 2026-12-30
+
+- Follows Wooltimate AI 1.2.16: switching a plugin for a limited time on a test site, where a block theme's style comes from, text changes in templates, leftover styles and templates, where a synced pattern is used, settings that point at a missing payment or shipping method. New measured traps of Gutenberg styles and templates, WooCommerce, Elementor, SEO plugins and WordPress. New feedback address: info@simplecreative.hu. Works with Wooltimate AI 1.2.4 or newer (the new tools need 1.2.16).
+
 ## v1.2.15 – 2026-12-27
 
 - Follows Wooltimate AI 1.2.15: the new tools in the guides (block changes on several pages, classic content, raw Elementor data, shop checks, closing many orders with a carrier's export), measured traps of Gutenberg, WooCommerce and WordPress (new `references/26-wordpress-code-traps.md`), Bricks 2.5.1 notes. Works with Wooltimate AI 1.2.4 or newer (the new tools need 1.2.15).

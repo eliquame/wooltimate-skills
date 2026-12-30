@@ -61,3 +61,6 @@ test site); the tools themselves stay fast. Its own `seopress/get-*-settings` ab
 | `wooltimate_unavailable` on `seo-sitemap-scan` | page-weight measuring is switched off (Diagnostics -> Measurements) | fetch the sitemap yourself, or ask the person to switch it on |
 | the tool is called `seo-sitemap-scan` | not `-check` | `did_you_mean` helps |
 | `noindex` on every page | "discourage search engines" (`blog_public = 0`) | not the SEO plugin; see `15` |
+| a placeholder (`{shop:phone}`) shows raw in the meta description | it is replaced while blocks render (`render_block`, a block binding); the SEO plugin reads the stored `post_content` (`get_post_field`) | replace it on the `the_content` / `post_content` filter in `display` context too, as plain text – or set the description with `seo-update` |
+
+A block binding's `before` / `after` text is invisible in the editor: keep such a prefix as plain text next to the placeholder.

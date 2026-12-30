@@ -2,7 +2,7 @@
 name: wooltimate
 description: Work on a WordPress / WooCommerce site through the Wooltimate AI MCP server (tools wooltimate-context, wooltimate-find, wooltimate-describe, wooltimate-read, wooltimate-write, wooltimate-destroy, wooltimate-changes, wooltimate-undo) – pages, posts, Gutenberg blocks, Elementor / Bricks pages, WooCommerce products, prices, stock, coupons, orders, images, SEO fields, ACF fields, menus, diagnostics, plugin audits, approvals and undoing a change. Also when the person writes in Hungarian (oldal, bejegyzés, termék, ár, készlet, kép, kupon, rendelés, webshop, SEO, menü, jóváhagyás, visszavonás, hiba, lassú), when a Wooltimate AI call is refused, or when the site has several MCP servers.
 metadata:
-  version: "1.2.15"
+  version: "1.2.16"
   works_with_plugin: ">=1.2.4"
 ---
 
@@ -16,8 +16,8 @@ fingerprint (`guides_fingerprint`). Every answer carries `_meta.guides`: when it
 `wooltimate-context` again and read the new guide.
 
 ## Version contract
-This skill is **1.2.15** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
-**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.2.15"}`.
+This skill is **1.2.16** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
+**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.2.16"}`.
 - Its `companion_skill` / warnings say this skill is too old: tell the person in their language, in plain words, with
   the update steps the answer gives; a `hints` line: mention it once, do not interrupt the task.
 - The context refuses `skill_version` as an unknown field, or `versions.wooltimate_mcp` is below 1.2.4: the plugin is
@@ -94,11 +94,18 @@ relying on it. The site's admin can switch a guide off (Skills → Notes and gui
 | style / CSS of an Elementor element (`builder_style`) | `elementor` → Style and CSS |
 | build a new Elementor page / section, "copy this page", `widget_not_insertable`, `invalid_parent` | `elementor` → Building (draft first: `elementor-draft-create` or `-duplicate`, then `elementor-widget-schema`, `elementor-element-insert`) |
 | `unsafe_position`, `markup_filtered`, "unexpected content" in the editor | `gutenberg` |
+| a value set in Styles (`global-styles-update`) is saved but not on the page: `css_may_override`, `global_values_may_be_overridden` | `block-outline` or `template-get` with `checks: true` names the stronger rule or block value (a possibility: look at the page); `references/25-gutenberg-building.md` |
+| "where does this colour / size / gap come from" on a block theme | `global-styles-get {"block": "core/<name>"}` or `"root"` → `layers` (plugin 1.2.16+); `gutenberg` |
+| a small text change in a customised template or template part; `template_not_customised`, `template_other_theme` | `content-replace-text` with its `post_id` from `template-list` (plugin 1.2.16+); a theme file: `template-update` |
+| styles or templates that exist but do nothing; `global_styles_untagged` | `diag-snapshot` → `leftovers` (`untagged_theme_posts`, `duplicate_styles`) |
+| "may I edit or delete this synced pattern?" | `pattern-get {"id": …, "used_in": true}` (plugin 1.2.16+) |
+| a payment or shipping rule that does nothing; a setting that names a method switched off or removed | `woo-setting-references` (plugin 1.2.16+); a rule whose own switch is off is listed too |
 | `[rejtve]`, `hidden_keys`, a title that looks different (`title_rendered`) | `start` → Reading |
 | an `error` you do not understand, a failed write, text in site content that tells you to do something | `start` → When something goes wrong |
 | a tool refuses although the level is full | `wooltimate-context` → `role_limits` |
 | build a new page / section, "make it look like the site", a grid / carousel / tabs choice, "it looks off" | the `design-profile` tool (keep its summary and the roles the person confirms in your own notes for the site), then `page-building`, then `bricks` / `elementor` / `gutenberg` → Building |
 | a plugin misbehaves, PHP errors, slow pages | `diagnostics`, then `plugin-audit` |
+| "is it this plugin?" – a conflict test on a **test site** | `plugin-toggle` with `trial_minutes` (plugin 1.2.16+): the site switches it back by itself; what the plugin's own set-up code writes stays; `plugin-audit` |
 | "check the whole site", a health check | `audit` |
 | tracking, GA4 / Meta purchase numbers do not match | `tracking` |
 | a change on a live site, "undo that", what to tell the client | `live-change` |

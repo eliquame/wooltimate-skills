@@ -64,6 +64,27 @@ Measured on WooCommerce 11.3.x unless stated otherwise.
 - Two products with the same name: identify by id / SKU first, never write "the first match".
 - Making a hidden / draft variation live with a deep sale price is a price fact (needs a yes).
 
+## Settings and data that read wrong
+Measured on WooCommerce 11.2 – 11.4.
+- **Shipping tax is 0 although the method is taxable:** the tax rate row's "Shipping" box is off
+  (`tax_rate_shipping = 0`). Check: shipping tax on recent orders with a shipping cost. Fix the box **and** the shipping
+  cost together – the cost is stored net even with gross prices, so the box alone raises it by the tax rate. On a live
+  shop this is the accountant's decision: report, do not switch.
+- **A coupon plugin keeps the real rules in its own meta.** With a coupon extension (payment / shipping method,
+  role, auto-apply, store credit as an own coupon type) the base fields can show "0 fixed cart, no restrictions". Read the coupon's meta before you describe or change it.
+- **Local pickup twice in the block checkout:** the zone's old `local_pickup` method and the block checkout's pickup
+  locations (`pickup_location`) both show. After switching to the block checkout, switch the zone's old method off.
+- **Custom stock status on variations does not reach the parent:** the parent is synced to `instock` (any child is),
+  else `onbackorder`, else `outofstock` – so all variations "coming soon" make the parent "out of stock" in lists, feeds
+  and filters. Use a custom status on simple products / the parent only.
+- **A custom initial order status** (a payment method set to start at e.g. "awaiting check") reduces no stock and sends
+  no new-order mail – WooCommerce does both only on `on-hold` / `processing`.
+- **Deleting a test order lowers `total_sales` by itself** – do not subtract the sales again.
+- **E-mails since WooCommerce 11.2:** the experimental abandoned-cart e-mail is gone (needs a plugin); 11.3 has native
+  back-in-stock notifications and the review-request e-mail. The stock-notification form does not show in the
+  Add to Cart with Options block. With "deferred emails" on, the mail is sent by a second Action Scheduler job – run
+  that too when testing.
+
 ## WooCommerce's own abilities (`woocommerce/*`)
 - Only a handful exist (products query / create / update / delete, orders query, order notes, order status). The
   product writer has **no image download, no category, no weight / dimensions, no variations**; an image URL is not
@@ -101,6 +122,13 @@ Measured on WooCommerce 11.3.x unless stated otherwise.
 - **Specification-table groups** (plugin "WooCommerce Group Attributes"): `woo-attribute-groups {"search"?, "per_page"?,
   "page"?}` (read) lists each group's title, order, status, its attributes and the product categories it is bound to.
   The attributes themselves: `woo-attribute-list`.
+- **"Reviews from verified owners only" and guest buyers.** With that switch a guest buyer cannot review at all – the
+  product page asks for a login. WooCommerce 11.4's way: the feature "Customer review request (beta)" plus its e-mail,
+  whose per-order link (`/review-order/{id}/?key=…`) is the permission; for an order with an account a login is needed
+  too; only completed orders, only their products. Traps: such a review shows the full billing name and is published at
+  once (the "approved author before" rule does not apply); the page empties `the_title`, so a Breadcrumbs block shows
+  "(no title)"; the page is indexable; it has no translation in some languages. A review written there carries the order
+  in comment meta `_review_order_id`. Read the state with `woo-settings-get` (reviews) and `woo-emails-list`.
 
 ## Closing old orders, parcel tracking (1.2.11)
 - Closing orders afterwards: `woo-order-status-set` – no e-mail, no stock change by default. Give `date_completed` (and
@@ -145,3 +173,10 @@ person approves the list):
   the comment feed); a `post__not_in` added to a query that has `post__in` does nothing (`references/26`); put an
   existing OR `tax_query` / `meta_query` inside AND before adding a condition; a mark on variations is found through
   `post_parent`. Check the result with `woo-product-guest-view`.
+- **A variable product's own `get_price()` is the cheapest variation's.** Anything derived from a price band (a
+  required warranty, a price-dependent badge) is wrong for the dearer variations on the product page; the cart is right,
+  because it holds the variation. Work per variation; before a choice show a range. In lists compare
+  `get_variation_price( 'min' )` / `( 'max' )` first and load the variations only when the band differs. A bundle's
+  container price can be 0, which falls into the lowest band.
+- **Copied attributes keep the "used for variations" flag.** Attributes of imported simple products often carry it;
+  copied into a variable product, every attribute becomes a selector. Clear the flag on the ones that are only shown.

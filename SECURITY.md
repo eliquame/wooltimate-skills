@@ -51,11 +51,11 @@ el) kerülhet a skillbe. Kérjük, ne küldj jelszót, kulcsot, vevői adatot, r
 ## Reporting a problem or abuse / Hiba vagy visszaélés bejelentése
 
 **EN.** If you find a mistake in the skill text, text that could mislead Claude or cause harm, or any abuse of this
-repository, write to **patrik.varga@gmail.com** (or open a GitHub issue for non-sensitive matters). Please do not put
+repository, write to **info@simplecreative.hu** (or open a GitHub issue for non-sensitive matters). Please do not put
 secrets or personal data into an issue.
 
 **HU.** Ha hibát találsz a skill szövegében, olyan szöveget, ami félrevezetheti a Claude-ot vagy kárt okozhat, vagy
-visszaélést tapasztalsz a tárolóval, írj a **patrik.varga@gmail.com** címre (nem érzékeny ügyben GitHub issue is jó).
+visszaélést tapasztalsz a tárolóval, írj a **info@simplecreative.hu** címre (nem érzékeny ügyben GitHub issue is jó).
 Titkot vagy személyes adatot ne írj issue-ba.
 
 ## Trust note / Megbízhatóság

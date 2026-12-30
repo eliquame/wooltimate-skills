@@ -82,7 +82,7 @@ Ha a Wooltimate AI plugin **Készségek** oldalán bekapcsolod a **tapasztalat-n
 mappájában rövid jegyzeteket vezet (mi volt a feladat, hol akadt el, mi oldotta meg). Ezt te előbb átnézheted, és ha
 akarod, **elküldheted nekünk**:
 
-- **Tapasztalatodat (a plugin Készségek oldaláról letölthető naplót) küldd el: patrik.varga@gmail.com**
+- **Tapasztalatodat (a plugin Készségek oldaláról letölthető naplót) küldd el: info@simplecreative.hu**
 - vagy nyiss egy **GitHub-issue**-t ebben a tárolóban (személyes adat, jelszó, kulcs, vevői adat, rendelés nélkül!).
 
 **Mi történik vele?** A beküldött tapasztalatot **ember nézi át**: kiszűrjük a kártékony vagy az MI-nek szóló utasításokat
@@ -166,7 +166,7 @@ If you switch on the **experience log** on the Wooltimate AI plugin's **Dashboar
 own computer*, in the project folder (what the task was, where it got stuck, what solved it). You can read them first
 and, if you wish, **send them to us**:
 
-- **Send your experience (the log in your project folder, `wooltimate/kozossegi-naplo/`) to: patrik.varga@gmail.com**
+- **Send your experience (the log in your project folder, `wooltimate/kozossegi-naplo/`) to: info@simplecreative.hu**
 - or open a **GitHub issue** in this repository (no personal data, passwords, keys, customer data or orders, please).
 
 **What happens to it?** A **person reviews** every submitted experience: malicious or AI-directed instructions and
