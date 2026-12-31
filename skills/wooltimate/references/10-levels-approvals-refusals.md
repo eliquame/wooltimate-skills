@@ -30,6 +30,17 @@ A level never loosens the blocklists, masking, the PHP denylist / trial load, PH
 | code: PHP (its trial load runs only after the yes; from 1.2.14) | chat yes | chat yes | chat yes | wp-admin | refused |
 | money, customer e-mail, customer / order data | chat yes | chat yes | chat yes | wp-admin | refused |
 
+- **From 1.2.17** a call of several kinds gets the strictest answer of them, and these count as follows:
+  - *publishing:* a product or variation that goes on sale, however it gets there (status, create, restore, a bridge);
+  - *money:* the status of one order as of many; the tax status of a product; a coupon that works again or for more
+    people; where the shop sells and ships, coupons on / off, "coming soon"; price cuts of one product that reach 50 %
+    together within 24 hours; undoing any of these;
+  - *structure:* the address and the page settings of a key page (asks on `careful`);
+  - *publishing on `careful`:* a reply to a comment, approving a comment, a visible review.
+- **Key pages keep what they need (from 1.2.17):** cart, checkout, account and shop page may not lose their block or
+  shortcode (`wooltimate_key_page_content`), not even through a synced pattern the page shows. Keep that part, change
+  the text around it.
+- **Price cuts:** once the person said yes to a price, the next cut is measured from that one; a raise never asks as a cut.
 - `super` / `free` / `admin` exist only for a connection whose user has `manage_options` + `unfiltered_html`; on any
   other user they count as `careful`. In wp-admin (Connections → the connection's row) they are called Everything /
   Almost everything / Daily work / Small steps / Read only; quote `security_note`, not this table.
@@ -65,17 +76,31 @@ A level never loosens the blocklists, masking, the PHP denylist / trial load, PH
   once. Pending requests expire after 3 days.
 - `approval_mismatch` = your repeat differs from the approved input; `approval_target_changed` = the item changed since:
   new request. `approval_rejected` / `approval_cancelled` (an admin's) / `approval_expired`: nothing changed – say so.
+- **Password steps (from 1.2.17).** In wp-admin some steps ask the administrator for their own WordPress password, namely approving
+  code or a wp-config change, switching code writing on, showing a script to administrators, releasing a held e-mail,
+  turning the e-mail hold off, a freer level, full trust or a new connection that starts free. Rejecting and switching off
+  never ask. Tell the person to expect it. **Never ask for, accept or type that password in the chat.** Someone who logs
+  in with Google only must first set a password on their profile page.
+- A tool the admin set to "always ask first" waits in wp-admin on a live site on every level (from 1.2.17).
+- `object_busy`: another call is writing one of the same items – wait a few seconds and send the same call again.
+- An import that was interrupted before the update to 1.2.17 cannot be continued: start it again.
+- Terminal use (`wp mcp-adapter serve`) is read only from 1.2.17; the site's owner sets `WOOLTIMATE_MCP_STDIO_LEVEL` to
+  `draft` or `full` to write that way.
+- SEO fields of Yoast are written by `seo-update` only, not as custom fields.
 - `approval-cancel {"approval_id": n}` withdraws **your own** pending request (e.g. before proposing a better version);
   someone else's or a decided one → `approval_not_found` / `approval_not_pending`.
 - A `draft` connection's write to a published content item (post, page, product, variation, public term) is
   `level_draft_public` – or waits for approval if the admin switched that on. Settings, options, customers, styles,
-  templates, menus and comments stay refused for `draft`.
+  templates, menus and comments stay refused for `draft`; orders and customers are `level_draft_customer` (from 1.2.17).
 
 ## Money, customers, e-mails
 - Counts as money: a value that raises risk (price cut, free shipping, tax / currency change), customer or order data,
   a call that can e-mail a customer, and any general writer whose effect cannot be seen but may reach shop, payment or
   mailing data (REST writer, a vendor ability without a profile, an order import). Orders, refunds, coupons,
-  customers: use Wooltimate AI's own tools (`wooltimate-find`), not a REST writer.
+  customers: use Wooltimate AI's own tools (`wooltimate-find`), not a REST writer. **From 1.2.17** the REST writer
+  refuses products, product terms, reviews and tax rates too and names the tool to use (`wooltimate_rest_own_tool`);
+  only a few product fields without a tool of their own stay open, with a yes. `wc-analytics` is reports only, and a
+  module, licence or connection of a plugin is not switched over REST.
 - E-mails an agent write would send are **held** for an admin (released or discarded in wp-admin; deleted unsent after
   7 days); you only learn the count. Not held: e-mails of an order status change the person asked for (the preview
   names them), cron and background jobs. If another plugin replaces `wp_mail()`, the preview says the hold is not
@@ -116,7 +141,7 @@ cover it; read the state before, so a person can restore it by hand.
 ## Refusal → who changes what
 | Code | Cause | Who / where |
 |---|---|---|
-| `level_read`, `level_draft_public`, `level_draft_no_destructive` / `_high` | connection level | admin raises level (Connections) or enables draft approvals |
+| `level_read`, `level_draft_public`, `level_draft_customer`, `level_draft_no_destructive` / `_high` | connection level | admin raises level (Connections) or enables draft approvals |
 | `wooltimate_forbidden` (+ `role_limits`) | the WP role lacks a right (e.g. `publish_pages`) | admin changes the role; level does not help |
 | `wooltimate_vendor_forbidden` | the vendor plugin's own permission check | admin grants it in that plugin's role settings |
 | `tool_disabled_by_admin`, `level_below_tool_minimum`, `admin_requires_confirmation` | per-tool restriction | admin (tool rules); never auto-approved |

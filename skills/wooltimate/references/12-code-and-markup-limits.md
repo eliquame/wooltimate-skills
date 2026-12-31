@@ -41,6 +41,24 @@ builder texts) and every role. It looks only at **new** parts – markup the sto
   blocked on the bridge too.
 - Elementor custom CSS and style writes: `elementor` guide, Style and CSS.
 
+## Names and titles (from 1.2.17)
+- Product, variation, category and attribute names, SKU, menu labels, draft titles, coupon descriptions, tax rate names:
+  no script, embed, link, form or picture markup and no text-direction control characters; `<strong>`, `<em>`, `<br>`,
+  `<sup>` stay allowed. What the stored name already holds may stay. Put a link in the description instead.
+
+## Files, forms and links that count as code (from 1.2.17)
+- **XML import files** with a DOCTYPE are refused, and a server without the PHP extension xmlreader takes CSV / Excel
+  only: ask for the file as CSV.
+- **A form that sends to another website** (a pasted newsletter or search form) counts as code. Use the newsletter
+  plugin's own block or shortcode, or an administrator's connection with the code right.
+- A script inside an import file is brought in only by a person in wp-admin or by a connection with the code right.
+- A Bricks Ultimate link to another website asks one yes.
+- **Undo brings no script back** when another connection made the change or somebody changed the item since
+  (`undo_markup_filtered`, also with `change-undo-force`), unless this connection may write code. Your own last step
+  always goes back. A person can do the rest in wp-admin → Changes.
+- **Comments, reviews and order notes** are not written through `rest-write` (`/wp/v2/comments`): use `comment-reply`,
+  `comment-update`, `comment-moderate`, `comment-trash`, or the review tools.
+
 ## Code rights by connection
 | Connection | CSS / JS / HTML snippets | PHP snippets | Builder code (JS, HTML) |
 |---|---|---|---|
@@ -77,6 +95,10 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
    `wpdb::` methods, callback arrays in `*_args` / `rest_endpoints` filters. SQL-filter hooks are flagged. Write the
    options array of `register_*` / `register_rest_route` / `->register()` **in place inside the call** – a keyed array
    prepared in a variable is refused. Rule source (read only): `wooltimate-mcp/src/Code/CodeGate.php`.
+   **From 1.2.17** the check also refuses reflection and callbacks it cannot read, and a mixed `?> … <?php` block; what it
+   cannot judge leads the preview as one warning – read it out. The check is a safety net, the person's yes decides. Code
+   that already runs keeps running, but an older snippet that meets a new rule cannot be switched on again as it is:
+   propose a corrected version.
 3. **The person's yes comes first (from 1.2.14, every level and trust):** `confirmation_required` → show the **whole**
    code and say it has not run yet → after their yes repeat the identical call with `confirm_token`. No dry run, preview
    or batch runs the code. With `DISALLOW_FILE_MODS` in wp-config PHP is refused for snippet plugins too
@@ -117,12 +139,19 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
   (`wooltimate-destroy`, show the code), then a fresh trial load, and only a passed one switches it on; on the "careful" level it is refused
   (`code_level`) – an administrator switches it on in wp-admin → Approvals → Active code. JS / CSS at once; undo
   switches it off again.
+- **A script is hidden from logged-in administrators first (from 1.2.17):** JS, or HTML with a script in it, that comes
+  from the chat reaches visitors and customers at once, but not an administrator until they press "Show it to
+  administrators too" (wp-admin → Log → Approvals → Active code). So "I do not see it" from the person usually means
+  this, not a fault: ask them to press the button or to look in a private window. Where the condition cannot be set
+  (Code Snippets, a Bricks code element, a multisite network) the script asks one yes instead. CSS and plain HTML:
+  unchanged.
 - **Any** snippet of Fluent Snippets / WPCode / Code Snippets, also one a person pasted (from 1.2.3; an administrator's
   full connection, the place's code switch on): list them all with `code-snippets-list` (paged, no code; `"query"`
   finds a hook / function in every snippet's code – short masked lines with line numbers); read one with
   `code-snippet-get {"ref": "fluent-snippets:<file>.php"}`
   (a window of lines, secrets masked); switch it **off** with `code-snippet-status {"ref": "…", "active": false}`
-  (`wooltimate-write`, at once; undo restores the rest but never switches it on again); **on** with `"active": true`
+  (your own code at once; from 1.2.17 a snippet a person made asks one yes first, and undo does not bring it back –
+  say so); **on** with `"active": true`
   (`wooltimate-destroy`: the first call only shows the code and the check, then always the person's yes – show the code and say that "yes" means a
   one-time trial run, then the switch-on if it passes; a failed trial keeps it off and uses the yes up). Never
   through `rest-write` (the vendors' REST routes stay closed). Not from here: Code Snippets "run once" snippets,

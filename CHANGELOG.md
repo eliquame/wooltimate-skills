@@ -3,6 +3,10 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.17 – 2026-12-31
+
+- Follows Wooltimate AI 1.2.17, a security update: which steps ask the administrator's password in wp-admin, why a new script is not visible to administrators at first, which calls count as publishing, money or structure, and what is refused in names, forms, imports and undo. Works with Wooltimate AI 1.2.4 or newer; updating the plugin is recommended.
+
 ## v1.2.16 – 2026-12-30
 
 - Follows Wooltimate AI 1.2.16: switching a plugin for a limited time on a test site, where a block theme's style comes from, text changes in templates, leftover styles and templates, where a synced pattern is used, settings that point at a missing payment or shipping method. New measured traps of Gutenberg styles and templates, WooCommerce, Elementor, SEO plugins and WordPress. New feedback address: info@simplecreative.hu. Works with Wooltimate AI 1.2.4 or newer (the new tools need 1.2.16).

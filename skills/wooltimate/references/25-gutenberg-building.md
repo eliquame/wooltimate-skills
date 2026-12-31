@@ -2,7 +2,7 @@
 
 **When to read:** a page, pattern or menu is built in the block editor, or a block should show ACF / JetEngine data.
 Block paths, the write loop and templates: guide `gutenberg`; JetEngine blocks: `references/20`; ACF values and rows:
-`references/24`. Measured on Wooltimate AI 1.2.1 – 1.2.16, WordPress 7.2,
+`references/24`. Measured on Wooltimate AI 1.2.1 – 1.2.17, WordPress 7.2,
 WooCommerce 11.4, block theme.
 
 ## A page: draft, content, publish

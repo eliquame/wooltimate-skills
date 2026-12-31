@@ -2,7 +2,7 @@
 name: wooltimate
 description: Work on a WordPress / WooCommerce site through the Wooltimate AI MCP server (tools wooltimate-context, wooltimate-find, wooltimate-describe, wooltimate-read, wooltimate-write, wooltimate-destroy, wooltimate-changes, wooltimate-undo) – pages, posts, Gutenberg blocks, Elementor / Bricks pages, WooCommerce products, prices, stock, coupons, orders, images, SEO fields, ACF fields, menus, diagnostics, plugin audits, approvals and undoing a change. Also when the person writes in Hungarian (oldal, bejegyzés, termék, ár, készlet, kép, kupon, rendelés, webshop, SEO, menü, jóváhagyás, visszavonás, hiba, lassú), when a Wooltimate AI call is refused, or when the site has several MCP servers.
 metadata:
-  version: "1.2.16"
+  version: "1.2.17"
   works_with_plugin: ">=1.2.4"
 ---
 
@@ -16,8 +16,8 @@ fingerprint (`guides_fingerprint`). Every answer carries `_meta.guides`: when it
 `wooltimate-context` again and read the new guide.
 
 ## Version contract
-This skill is **1.2.16** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
-**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.2.16"}`.
+This skill is **1.2.17** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
+**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.2.17"}`.
 - Its `companion_skill` / warnings say this skill is too old: tell the person in their language, in plain words, with
   the update steps the answer gives; a `hints` line: mention it once, do not interrupt the task.
 - The context refuses `skill_version` as an unknown field, or `versions.wooltimate_mcp` is below 1.2.4: the plugin is
@@ -37,7 +37,7 @@ This skill is **1.2.16** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin
 - The "Allow" window before each Wooltimate AI tool is Claude Code's own permission prompt, not the plugin's: it ends when
   the person answers the last question of the connect script ("what should Claude no longer ask about": reading, or
   reading + undoable changes), or adds `mcp__<server>__wooltimate-<tool>` lines to `permissions.allow` in the project's
-  `.claude/settings.json` (or uses `/permissions`); `wooltimate-destroy` should always keep asking.
+  `.claude/settings.local.json` (or uses `/permissions`); `wooltimate-destroy` should always keep asking.
 - Local files go under one root in the project folder, `wooltimate/` – the paths are in `wooltimate-context` →
   `local_files.files` (design copy `wooltimate/oldal/design.md`, change log `wooltimate/oldal/valtozasok.md`, handoff
   `wooltimate/atadas/`, audits `wooltimate/audit/`, measurements `wooltimate/meres/`, experience log
