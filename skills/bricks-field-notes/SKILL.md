@@ -8,7 +8,7 @@ description: "Measured Bricks Builder 2.4 / 2.5 and Bricks Ultimate 2.5.5 notes:
 Adds to the official `bricks:*` skills, `bricks-development` and `bricks-academy-docs`; it does not repeat them. Read the
 official skill for the data model, then the matching file here for what was measured and where it disagrees.
 
-**Measured on:** Bricks 2.4.6 and 2.5 (files 15–19 and lines marked "2.5" on Bricks 2.5), Bricks Ultimate 2.5.5, WooCommerce 11.3, WordPress 7.1, ACF PRO 6.8, Core Framework 2.1 (2026-12), clean test
+**Measured on:** Bricks 2.4.6 and 2.5 (files 15–19 and lines marked "2.5" on Bricks 2.5; file 20 on 2.5.1), Bricks Ultimate 2.5.5, WooCommerce 11.3, WordPress 7.1, ACF PRO 6.8, Core Framework 2.1 (2026-12), clean test
 site plus a copy of a real shop. When measurement and docs disagree, the file says so; trust the measurement for 2.4.x
 and re-check after a Bricks upgrade (several hooks in the docs exist only from 2.5).
 
@@ -20,7 +20,8 @@ and re-check after a Bricks upgrade (several hooks in the docs exist only from 2
 | Dynamic tags, `:raw`, context, ACF output, privacy of tags | `references/02-dynamic-data.md` | `bricks:bricks-dynamic-data` |
 | Query loops, global queries, query filters, URL format, pagination | `references/03-query-loops-and-filters.md` | `bricks:bricks-query-loops`, `bricks:bricks-query-filters` |
 | Theme styles, global classes, palette variables, pseudo-classes, Core Framework | `references/04-styling-and-css.md` | `bricks:bricks-design-systems` |
-| WooCommerce v2 (Cart / Checkout / Account v2, multistep, Dynamic Fragment) | `references/05-woocommerce-v2.md` | `bricks:bricks-woocommerce` |
+| WooCommerce v2 reference (Cart / Checkout / Account v2, multistep, Dynamic Fragment) | `references/05-woocommerce-v2.md` | `bricks:bricks-woocommerce` |
+| **Build or change a v2 cart / checkout / multistep page**: setup, states, fields, styling, test list | `references/20-woo-v2-pages-from-setup-to-order.md` | `bricks:bricks-woocommerce` |
 | Templates, popups, element conditions, interactions | `references/06-templates-popups-conditions-interactions.md` | `bricks:bricks-templates-conditions`, `bricks:bricks-popups`, `bricks:bricks-interactions`, `bricks:bricks-element-conditions` |
 | Form element | `references/07-forms.md` | `bricks:bricks-forms` |
 | PHP / JS extensions: elements, providers, query types, actions, conditions | `references/08-developer-extending.md` | `bricks-development`, `bricks:bricks-custom-*` |
@@ -70,6 +71,14 @@ and re-check after a Bricks upgrade (several hooks in the docs exist only from 2
 | Class rules missing for a class added by an interaction; comma selector broken | 17 |
 | BU element missing, BU loop empty, extra items in cart, double swatches | 18 |
 | Filter index stuck at 0 % for hours | 19 |
+| Free-shipping limit reached, cart still charges shipping | 20 |
+| Checkout error names a field that is not on the page | 20 (element deleted, field still required) |
+| Multistep lets empty fields through; Next / Back dead from the keyboard | 20 |
+| Cart or checkout appears twice after "Generate" | 20 (appends, never overwrites) |
+| Order-withdrawal page missing in the account | 20 |
+| After the Woo Setup Wizard: shop page lost its design, categories fine; 13 account templates appeared | 20 (section 8) |
+| WordPress "restore revision" leaves a Bricks page unchanged | 20 (section 8, undo) |
+| Builder: elements of a cart / checkout state "disappeared" | 20 (another STATE is open) |
 
 ## Ground rules (measured)
 - Element ids are exactly 6 characters. Give your own (`ab12cd`) when one call must reference another element.

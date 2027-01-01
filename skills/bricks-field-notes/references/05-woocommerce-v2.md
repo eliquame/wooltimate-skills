@@ -1,7 +1,9 @@
 # 05 – WooCommerce v2 elements (measured)
 
 Measured on Bricks 2.4.6 + WooCommerce 11.3.1 (2026-12): Cart v2, Checkout v2 (single and multistep), Account v2,
-Dynamic Fragment, full purchase with a mail catcher. Read `bricks:bricks-woocommerce` first.
+Dynamic Fragment, full purchase with a mail catcher; lines marked 2.5.1 re-measured on Bricks 2.5.1 + WooCommerce 11.4.2.
+Read `bricks:bricks-woocommerce` first. **Building or changing a page: start with the recipe in file 20**; this file is
+the reference.
 
 ## Prerequisites
 - Cart v2, Checkout v2, Account v2, Dynamic Fragment and the ~52 modular `woocommerce-*` elements exist only when the
@@ -37,13 +39,12 @@ Dynamic Fragment, full purchase with a mail catcher. Read `bricks:bricks-woocomm
 6. Write conditions in a separate small batch after the tree; condition ids must be unique per element.
 
 ## Multistep checkout
-- Generate with the predefined-element provider, not the wizard key:
-  `Woocommerce_Predefined_Elements::generate('generate', 'complete-checkout-block', [], [ 'generator_page' => 'checkout',
-  'generator_area' => 'state-checkout', 'checkout_fields' => WC()->checkout()->get_checkout_fields(), 'multistep' => true ])`.
-  The wizard's `v2-multistep` key alone **silently returns the single-step tree**.
+- The wizard's *Advanced multistep (v2)* (`checkout-v2-multistep`) builds the full 6-step tree (2.5.1: 275 elements against
+  234 for the single page).
 - Result: step nav (`woocommerce-checkout-step-nav-item` per step), 6 `woocommerce-checkout-step` (`stepId`:
   account-login, customer-info, shipping, extras, order-review, payment), Back / Next as plain `button` elements with
-  an interaction `{action:"checkoutStep", checkoutStepMode:"next"|"prev"}`, and ~20 `{do_action}` text elements.
+  an interaction `{action:"checkoutStep", checkoutStepMode:"next"|"prev"}` (printed as `<span>`, dead for the keyboard – set
+  `tag: "button"`, file 20), and ~20 `{do_action}` text elements.
 - Conditional steps: login only with `woo_checkout_login_step_needed == 1`; shipping only with
   `woo_checkout_needs_shipping == 1`.
 
@@ -51,7 +52,7 @@ Dynamic Fragment, full purchase with a mail catcher. Read `bricks:bricks-woocomm
 |---|---|
 | `allowDirectEntry` | nav can jump straight to that step; earlier steps unlock |
 | `validateBeforeLeave` | off by default (empty fields pass until "Place order"). On: blocks, sets `aria-invalid`, focuses the first invalid field, but shows **no message text**, no `aria-describedby`, no live region – add your own notice |
-| `autoFocusFirstField` | only on page load, **not** on Next / nav (control text says "when the step becomes active") |
+| `autoFocusFirstField` | 2.5.1: on page load, Next and nav (2.4.6: only on page load) |
 
 - Unreached nav items are `aria-disabled`; completed ones can be revisited; no URL hash.
 - Step changes fire `bricks/woocommerce/checkout-step-changed` on `document.body`.
@@ -90,8 +91,8 @@ reload (~2.4 s). Same result – keep it on.
 
 ## States and testing
 - Cart: `cart`, `empty`. Checkout: `checkout`, `login` (needs guest checkout and registration off), `pay`
-  (`order-pay`), `thankyou`, `receipt` (only with a receipt-page gateway). Account: 13 states. 2.4.6 has no
-  order-withdrawal state element (only tag and condition).
+  (`order-pay`), `thankyou`, `receipt` (only with a receipt-page gateway). Account: 13 states; 2.5.1
+  adds `order-withdrawal` when WooCommerce's feature is on (file 20).
 - Preview settings (`previewMode`, `previewOrderId`, `notice.previewType`) affect the builder only.
 - Payment / shipping radios are visually hidden (`brx-a11y-hidden`); in browser automation click the `<label>`.
 - A guest's order-received page works without a session for 10 minutes (Woo grace period), then asks for the billing

@@ -38,12 +38,12 @@ Bricks; "trap" = works as designed but surprises. Details in the linked file.
 | Responsive `perPage` rejected via Abilities | only CSS-generating keys take breakpoint suffix | builder | bug | 04 |
 | Woo v2 element names unknown | setting `woocommerceUseAdvancedModularElements` off | enable (admin) | trap | 05 |
 | Bricks rejects its own Woo preset | unregistered keys in presets (`_rowGap`, `commonFieldStylesRequiredMarkerColor`) | strip them | bug | 05 |
-| Multistep preset is single-step | wizard key ignores multistep flag | predefined-element generator | trap | 05 |
 | JS listener on `document` never fires | Woo events dispatched on `document.body` without bubbles | listen on `document.body` | doc gap | 05 |
 | Field has no accessible name | `hideLabel` deletes the label | `screen-reader-text` class | bug (a11y) | 05 |
 | Duplicate `id` attributes on checkout fields | root id copied into field attributes | target by `name` | bug | 05 |
 | Step validation blocks silently | `validateBeforeLeave` shows no message | own notice | bug (a11y) | 05 |
-| Focus not moved on Next | `autoFocusFirstField` only on load | listen to step-changed | bug (a11y) | 05 |
+| Multistep: focus not moved on Next (2.4.6; fixed in 2.5.1) | `autoFocusFirstField` only on load | update Bricks, or listen to step-changed | bug (a11y) | 05 |
+| Multistep Next / Back dead from the keyboard (2.5.1) | preset prints `<span role="button">` without a key handler | `tag: "button"` on each button | bug (a11y) | 20 |
 | Thank-you heading on failed order; empty payment row on free order | preset conditions | add conditions | bug | 05 |
 | Dynamic Fragment does nothing | inside component or loop | header / content / footer only | trap | 05 |
 | Popup button opens nothing | popup has no display condition / is draft | condition + publish | trap | 06 |
