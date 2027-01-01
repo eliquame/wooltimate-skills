@@ -11,7 +11,7 @@ the person's – never look for another way.
 | `connection_level` | `read` / `draft` / `full` – what the connection may touch at all |
 | `security_level`, `security_note` | when it asks (below); `not_chosen` = the older rule of the connection level |
 | `role_limits` | what the WordPress role itself may not do (e.g. publish) – no level adds a WP right |
-| `code_path` | `chat` / `wp_admin` / `none` – how code gets in (`12-code-and-markup-limits.md`) |
+| `code_path`, `code_note` | `chat` / `chat_phone` / `chat_wp_admin` / `wp_admin` / `none` – how code gets in (`12-code-and-markup-limits.md`) |
 | `approval_queue`, `mode` | whether some calls wait for an admin in wp-admin; development / staging / production |
 | `paused`, `writes_frozen`, `session_mode` | nothing writes now |
 | `switched_off` | tools, plugins, code places, uploads, styles, shortcodes an admin switched off |
@@ -30,6 +30,8 @@ A level never loosens the blocklists, masking, the PHP denylist / trial load, PH
 | code: PHP (its trial load runs only after the yes; from 1.2.14) | chat yes | chat yes | chat yes | wp-admin | refused |
 | money, customer e-mail, customer / order data | chat yes | chat yes | chat yes | wp-admin | refused |
 
+- **PHP on a live site (from 1.2.19):** where the table says "chat yes", the person also types the six-digit number of
+  their paired phone; without a paired phone the call waits for wp-admin. No level, full trust or approval plan skips it.
 - **From 1.2.17** a call of several kinds gets the strictest answer of them, and these count as follows:
   - *publishing:* a product or variation that goes on sale, however it gets there (status, create, restore, a bridge);
   - *money:* the status of one order as of many; the tax status of a product; a coupon that works again or for more
@@ -65,6 +67,12 @@ A level never loosens the blocklists, masking, the PHP denylist / trial load, PH
 - **Batch** (`confirm_batch`): send each further preview with `"confirm_batch": "<first token>"`; `batch.covers` lists
   the calls – show the whole list, one yes covers each, repeat each call with the same token. 30 minutes after the last
   use, at most 2 hours and 20 calls; a batch takes no new call once one ran. `token_busy`: repeat in a moment.
+- **`needs: "phone_code"` (PHP on a live site, from 1.2.19):** repeat the identical call with `confirm_token` **and**
+  `phone_code` = the number the person reads from their authenticator app, at once (it lives half a minute and works
+  once). Missing, wrong, late or used → nothing runs and the same token stays valid: ask for the next number. Several PHP
+  calls of one `calls` batch: each its own token, one `phone_code` beside `calls` (tell the person how many pieces it lets run; the answer's `phone_covered` counts them). Five wrong numbers in ten minutes close
+  it: then only wp-admin. No phone at hand: `"phone_code": "wp-admin"`. Never guess a number, look for it (mail, files,
+  the site) or keep it; never ask for the QR code or the key of the pairing.
 - Never batched (own token; a batch token there → `token_mismatch`): code / PHP, money, a customer e-mail, a plugin
   switch, a vendor plugin's high or destructive ability. Never add calls the person has not seen.
 - Send confirmed calls with an `idempotency_key`; after a lost answer repeat the same call with the same key – see

@@ -77,6 +77,8 @@ Never report success the answer does not show; undo first if the visible result 
 | `batch_stopped` (1.2.2) | a call of a `wooltimate-write {"calls"}` batch failed; the ones before it ran | fix that call (`results[i]`), send the batch again with the answer's `batch_id` – what ran comes back `replayed` (without it: a new batch, runs again) |
 | `unknown_guide` / `unknown_guide_chapter` | that guide / chapter is not offered here | use the listed ones |
 | `token_mismatch`, `token_used`, `token_expired`, `token_malformed`, `token_busy` | confirm token problem | `10-levels-approvals-refusals.md` |
+| `phone_code_missing`, `phone_code_malformed`, `phone_code_wrong`, `phone_code_used` (1.2.19) | PHP on a live site: the number from the person's phone is missing or does not fit; nothing ran, the token is still valid | ask the person for the number the app shows now, repeat the identical call with the same `confirm_token` |
+| `phone_code_locked`, `phone_code_none`, `phone_code_broken` (1.2.19) | too many wrong numbers / no paired phone / the site's keys changed | repeat without `confirm_token` and `phone_code`: it waits for wp-admin; tell the person |
 | `approval_*` | approval state | `10-levels-approvals-refusals.md` |
 | `hash_mismatch` / `expected_hash` mismatch | the item changed since you read it | read again (the hint names the right reader), show the difference |
 | `write_conflict` | the item changed while the call was checked | read again; a confirmed / approved call needs a new preview |

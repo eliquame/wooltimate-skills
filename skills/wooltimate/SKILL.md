@@ -2,7 +2,7 @@
 name: wooltimate
 description: Work on a WordPress / WooCommerce site through the Wooltimate AI MCP server (tools wooltimate-context, wooltimate-find, wooltimate-describe, wooltimate-read, wooltimate-write, wooltimate-destroy, wooltimate-changes, wooltimate-undo) – pages, posts, Gutenberg blocks, Elementor / Bricks pages, WooCommerce products, prices, stock, coupons, orders, images, SEO fields, ACF fields, menus, diagnostics, plugin audits, approvals and undoing a change. Also when the person writes in Hungarian (oldal, bejegyzés, termék, ár, készlet, kép, kupon, rendelés, webshop, SEO, menü, jóváhagyás, visszavonás, hiba, lassú), when a Wooltimate AI call is refused, or when the site has several MCP servers.
 metadata:
-  version: "1.2.18"
+  version: "1.2.19"
   works_with_plugin: ">=1.2.4"
 ---
 
@@ -16,8 +16,8 @@ fingerprint (`guides_fingerprint`). Every answer carries `_meta.guides`: when it
 `wooltimate-context` again and read the new guide.
 
 ## Version contract
-This skill is **1.2.18** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
-**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.2.18"}`.
+This skill is **1.2.19** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
+**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.2.19"}`.
 - Its `companion_skill` / warnings say this skill is too old: tell the person in their language, in plain words, with
   the update steps the answer gives; a `hints` line: mention it once, do not interrupt the task.
 - The context refuses `skill_version` as an unknown field, or `versions.wooltimate_mcp` is below 1.2.4: the plugin is
@@ -149,7 +149,8 @@ changes, Bricks write traps through Wooltimate AI, Bricks Ultimate) is in the `b
 ## Rules that always hold
 1. Start with `wooltimate-context` and repeat its warnings to the person.
 2. Preview every write (`dry_run: true`); the `confirm_token` is not the person's approval – ask them. On a live site
-   an admin approves in wp-admin: never retry another way.
+   an admin approves in wp-admin: never retry another way. `needs: "phone_code"` (PHP on a live site, from 1.2.19): show
+   the whole code, then ask the person for the number on their phone – never guess, look for or keep it.
 3. Write only through Wooltimate AI – only it records and undoes changes. Never open admin or `?action=` URLs "to look".
 4. Never send `[rejtve]` back in a write. A test mark in a text is "(teszt)", never "[teszt]" (a `[` + name counts as a shortcode – `shortcode_added` – unless the site knows it is not one;
    `references/12-code-and-markup-limits.md`).

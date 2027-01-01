@@ -3,6 +3,10 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.2.19 – 2027-01-01
+
+- Follows Wooltimate AI 1.2.19: PHP on a live site with the six-digit number of the person's phone (`needs: "phone_code"`), the SEOPress PRO local business fields, FastPixel's cache at plugin updates and pages that redirect. Works with Wooltimate AI 1.2.4 or newer.
+
 ## v1.2.18 – 2027-01-01
 
 - Skills only; the plugin stays at 1.2.17. Bricks field notes: new `references/20-woo-v2-pages-from-setup-to-order.md` – building a WooCommerce v2 cart, checkout and multistep checkout from setup to a placed order, what the Woo Setup Wizard really writes and how to undo it, measured on Bricks 2.5.1 and WooCommerce 11.4.2; corrections in files 05 and 10. Works with Wooltimate AI 1.2.4 or newer.

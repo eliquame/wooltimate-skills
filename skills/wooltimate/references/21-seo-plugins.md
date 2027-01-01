@@ -54,6 +54,13 @@ Same calls as Rank Math (`seo-get`, `seo-update`, `seo-meta-bulk`, `seo-robots-b
 registration step). Sitemap: `/sitemaps.xml`. A PRO licence slows each WordPress start a little (about 1.5 s on a small
 test site); the tools themselves stay fast. Its own `seopress/get-*-settings` abilities exist (admin-only readers).
 
+**Two company blocks:** `knowledge_graph` (free) and `local_business` (PRO) are stored apart; changing one leaves the other.
+Read both with `diag-plugin-settings {"plugin": "seopress", "section": "…"}`, write both in one
+`wooltimate-write {"calls": [...]}` with two `seopress-site-settings` calls and the same `logo_id`. `local_business` also takes
+`image_id` (business photo; empty = the knowledge graph logo is printed), `email`, `area_served` and `same_as` (each the whole
+list). It is printed only on the home page or the page chosen in SEOPress, only with a street address and the Local Business
+module on (`notes` in the answer says so). An older PRO without these fields refuses them: update it first.
+
 ## Errors and traps (all three)
 | Sign | Cause | Do |
 |---|---|---|

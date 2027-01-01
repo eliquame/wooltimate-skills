@@ -74,8 +74,16 @@ as code targets: `references/12` (code & markup limits). Versions are those meas
   the same field for its page types – the preview names it.
 - **FastPixel:** purge goes through its own ability, which requires `manage_options` (an agent connection is refused by
   its own check). At most 50 URLs / 20 s per call (`truncated`, `next_urls`). Re-optimisation is an outgoing call that
-  uses the account's quota – only when asked (`fastpixel_reoptimize`). Its `success: false` is an error, not "done".
-  Exclusion lists are readable, not writable.
+  uses the account's quota: for the whole cache only when asked (`fastpixel_reoptimize`), for single addresses
+  FastPixel always asks for it itself. Its `success: false` is an error, not "done".
+  - **The cache empties at every plugin update** (pages slow for hours): FastPixel 2.3+ has a setting for it –
+    `described-value-set {"plugin": "fastpixel", "field": "fastpixel_purge_on_plugin_update", "value": "notify"}`.
+    `clear` empties everything, `notify` asks in an admin notice, `ignore` does nothing. A site that had FastPixel before
+    2.3 has nothing stored and works as `clear`. With `notify` / `ignore`, empty the cache after an update that
+    changes the public pages.
+  - **The page stays old after a purge by `post_id`:** the item's address redirects, and only that address was emptied.
+    The bridged `fastpixel/purge-cache` answer names the final page (`redirects_to`, `warning`); `site-flush` with
+    `urls` empties both. No signal does not prove there is no redirect (server rules and redirects in code are not seen).
 - A page-cache plugin not among the known purgers: `site-flush page_cache` reports it instead of emptying.
 
 ## Other plugins worth knowing

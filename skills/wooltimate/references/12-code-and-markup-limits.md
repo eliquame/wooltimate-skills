@@ -62,12 +62,15 @@ builder texts) and every role. It looks only at **new** parts – markup the sto
 ## Code rights by connection
 | Connection | CSS / JS / HTML snippets | PHP snippets | Builder code (JS, HTML) |
 |---|---|---|---|
-| full, user with `manage_options` + `unfiltered_html` | as the security level says (`10-…`) | chat yes (or per level); `code_path: chat` | with the builder code switch |
+| full, user with `manage_options` + `unfiltered_html` | as the security level says (`10-…`) | chat yes (or per level), on a live site with the number from the phone; `code_path: chat` / `chat_phone` | with the builder code switch |
 | full, any other user | wp-admin approval queue | wp-admin approval queue | refused; builder texts are filtered by the role's HTML rules |
 | draft / read | refused (`code_level`) | refused | refused |
 
 `code_path: none` = no code at all (below full, or every code place switched off). Without a chosen security level a
-live site sends even the administrator's code to wp-admin (`code_path: wp_admin`). Check it before promising anything.
+live site sends even the administrator's code to wp-admin (`code_path: wp_admin`). `chat_phone` (from 1.2.19): a live site
+with a paired phone – PHP takes the person's number. `chat_wp_admin`: a live site without one – PHP waits for wp-admin,
+JS / CSS / HTML go as in `chat`; tell the person once that pairing is possible (Rules → Code writing). Check it before
+promising anything.
 
 ## The PHP snippet flow
 1. `code-snippet-propose {"type", "title", "purpose", "code", "target"?, "location"?}`. Title and purpose without
@@ -103,6 +106,11 @@ live site sends even the administrator's code to wp-admin (`code_path: wp_admin`
    code and say it has not run yet → after their yes repeat the identical call with `confirm_token`. No dry run, preview
    or batch runs the code. With `DISALLOW_FILE_MODS` in wp-config PHP is refused for snippet plugins too
    (`code_disallowed`); JS / CSS / HTML stay possible there.
+   **On a live site (from 1.2.19)** the yes is the six-digit number from the person's phone: `needs: "phone_code"` → after
+   the code was shown, ask for the number and send it as `phone_code` beside `confirm_token`
+   (`10-levels-approvals-refusals.md`). The same holds for every way PHP runs: a changed version, `run_once`,
+   `code-switch-on`, `code-snippet-status`, an undo that brings earlier PHP back, a Bricks code element, the command line
+   (`--phone-code`).
 4. **Trial load, after the yes:** the site loads the code once in a separate request. The top level really runs – put the work inside
    hooks; prefix names and wrap **each function** in `if ( ! function_exists( 'x' ) ) { function x() {…} }` (a
    `function_exists` + `return` at the file top does not guard: PHP declares top-level functions at compile time →
