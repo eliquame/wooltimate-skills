@@ -152,7 +152,7 @@ restart Claude.
 
 ### How do I know it works?
 
-Ask Claude (the same check prompt can be copied from the plugin's **Skills** page):
+Ask Claude (the same check prompt can be copied from the plugin: **Knowledge → Companion skill**):
 
 > Do not change anything. List the wooltimate skills that are loaded and tell me their version.
 
@@ -161,8 +161,7 @@ Claude should name the `wooltimate` skill. Alternatively type `/wooltimate:` –
 
 ### Feedback – help us make it better
 
-If you switch on the **experience log** on the Wooltimate AI plugin's **Dashboard** ("Community collaboration") or
-**Skills** page, Claude keeps short notes *on your
+If you switch on the **experience log** in the Wooltimate AI plugin (**Knowledge → Community**), Claude keeps short notes *on your
 own computer*, in the project folder (what the task was, where it got stuck, what solved it). You can read them first
 and, if you wish, **send them to us**:
 

@@ -1,7 +1,7 @@
 # Experience log (`wooltimate/kozossegi-naplo/`) – only when the person asked for it
 
-The site administrator can switch on the experience log in wp-admin → Wooltimate AI → Dashboard ("Community
-collaboration" card) or Skills → Companion skill – the same switch, off by default. `wooltimate-context` then answers
+The site administrator can switch on the experience log in wp-admin → Wooltimate AI → Knowledge → Community
+(off by default; before plugin 1.3.0 a card of the first page). `wooltimate-context` then answers
 `"experience_log": true`; the path is `local_files.files.community` (`wooltimate/kozossegi-naplo/YYYY-MM-DD.md`).
 `experience_log_folder` (`wooltimate-naplo/`) is only the older place. When `experience_log` is `false` (or missing),
 write nothing.
@@ -13,7 +13,7 @@ write nothing.
 - Entries at the older place (`wooltimate-naplo/`): tell the person once and, after their yes, move the files to the
   new folder.
 - Tell the person in one sentence that you added the entry and where it is. They read it first and decide
-  themselves whether to send it to the address shown on the Dashboard's "Community collaboration" card ("Send the
+  themselves whether to send it to the address shown there ("Send the
   Wooltimate AI experience log." asks you to prepare it).
 
 ## What one entry holds (in the person's language; at most ~10 lines)

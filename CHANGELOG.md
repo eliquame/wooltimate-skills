@@ -3,6 +3,10 @@
 Each release of this repository is a tagged version (`vX.Y.Z`) and follows the Wooltimate AI plugin version it was
 written for. / A tároló minden kiadása címkézett verzió, és a hozzá tartozó Wooltimate AI plugin-verziót követi.
 
+## v1.3.0 – 2027-01-02
+
+- Follows Wooltimate AI 1.3.0: the new menu of the plugin (where a person finds each switch), things closed by default that the person opens for 30 or 60 minutes with the number on their phone (`closed_area`, `open_areas`), the site's own note (`site-note-update`), and what the "careful" level asks about from now on: every change visitors already see, one yes for several. Works with Wooltimate AI 1.2.4 or newer (the new tools need 1.3.0).
+
 ## v1.2.19 – 2027-01-01
 
 - Follows Wooltimate AI 1.2.19: PHP on a live site with the six-digit number of the person's phone (`needs: "phone_code"`), the SEOPress PRO local business fields, FastPixel's cache at plugin updates and pages that redirect. Works with Wooltimate AI 1.2.4 or newer.

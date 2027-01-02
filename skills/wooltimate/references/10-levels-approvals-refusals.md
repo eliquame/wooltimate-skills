@@ -23,7 +23,8 @@ A level never loosens the blocklists, masking, the PHP denylist / trial load, PH
 ## Security levels (chosen by an admin in wp-admin; never over MCP)
 | Kind of call | `super` | `free` | `admin` | `careful` | `read` |
 |---|---|---|---|---|---|
-| undoable write | runs | runs | runs | runs | refused |
+| undoable write (a draft, something no visitor sees) | runs | runs | runs | runs | refused |
+| undoable write of what visitors already see: text, price, stock, picture, SEO, shared style (from 1.3.0) | runs | runs | runs | chat yes, one for several | refused |
 | publishing, bulk write (> 20 items), structure (field group, CPT, global class), trash | runs | runs | runs | chat yes | refused |
 | cannot be undone, another plugin's settings | runs | runs | chat yes | wp-admin | refused |
 | code: CSS / JS / HTML | runs | runs | runs | chat yes | refused |
@@ -39,6 +40,8 @@ A level never loosens the blocklists, masking, the PHP denylist / trial load, PH
     together within 24 hours; undoing any of these;
   - *structure:* the address and the page settings of a key page (asks on `careful`);
   - *publishing on `careful`:* a reply to a comment, approving a comment, a visible review.
+- **On `careful` from 1.3.0 these count as seen by visitors too:** the texts of any image (a picture used only inside a
+  page's text cannot be told from an unused one), an ACF field of a user, an item whose status a plugin made public.
 - **Key pages keep what they need (from 1.2.17):** cart, checkout, account and shop page may not lose their block or
   shortcode (`wooltimate_key_page_content`), not even through a synced pattern the page shows. Keep that part, change
   the text around it.

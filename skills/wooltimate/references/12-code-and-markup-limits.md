@@ -69,7 +69,7 @@ builder texts) and every role. It looks only at **new** parts – markup the sto
 `code_path: none` = no code at all (below full, or every code place switched off). Without a chosen security level a
 live site sends even the administrator's code to wp-admin (`code_path: wp_admin`). `chat_phone` (from 1.2.19): a live site
 with a paired phone – PHP takes the person's number. `chat_wp_admin`: a live site without one – PHP waits for wp-admin,
-JS / CSS / HTML go as in `chat`; tell the person once that pairing is possible (Rules → Code writing). Check it before
+JS / CSS / HTML go as in `chat`; tell the person once that pairing is possible (Connections → Phone for approvals). Check it before
 promising anything.
 
 ## The PHP snippet flow
@@ -142,14 +142,14 @@ promising anything.
   copies when "it does not work" – find why with `diag-hooks` / `diag-error-log`.
 - A pending proposal you want to replace: withdraw it first (`approval-cancel`), then propose the new version.
 - Only code Wooltimate AI wrote can be switched or removed through it (`code_not_ours` otherwise).
-- Code of ours that is **switched off** (Active code tab, its crash fuse, or replaced): `code-switch-on {"ref": "…"}`
+- Code of ours that is **switched off** (list of running code, its crash fuse, or replaced): `code-switch-on {"ref": "…"}`
   (from 1.2.2) – the switch and the code check run again; PHP asks the person's yes on every security level
   (`wooltimate-destroy`, show the code), then a fresh trial load, and only a passed one switches it on; on the "careful" level it is refused
-  (`code_level`) – an administrator switches it on in wp-admin → Approvals → Active code. JS / CSS at once; undo
+  (`code_level`) – an administrator switches it on in wp-admin → Permissions → Running code. JS / CSS at once; undo
   switches it off again.
 - **A script is hidden from logged-in administrators first (from 1.2.17):** JS, or HTML with a script in it, that comes
   from the chat reaches visitors and customers at once, but not an administrator until they press "Show it to
-  administrators too" (wp-admin → Log → Approvals → Active code). So "I do not see it" from the person usually means
+  administrators too" (wp-admin → Permissions → Running code). So "I do not see it" from the person usually means
   this, not a fault: ask them to press the button or to look in a private window. Where the condition cannot be set
   (Code Snippets, a Bricks code element, a multisite network) the script asks one yes instead. CSS and plain HTML:
   unchanged.

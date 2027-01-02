@@ -2,7 +2,7 @@
 name: wooltimate
 description: Work on a WordPress / WooCommerce site through the Wooltimate AI MCP server (tools wooltimate-context, wooltimate-find, wooltimate-describe, wooltimate-read, wooltimate-write, wooltimate-destroy, wooltimate-changes, wooltimate-undo) – pages, posts, Gutenberg blocks, Elementor / Bricks pages, WooCommerce products, prices, stock, coupons, orders, images, SEO fields, ACF fields, menus, diagnostics, plugin audits, approvals and undoing a change. Also when the person writes in Hungarian (oldal, bejegyzés, termék, ár, készlet, kép, kupon, rendelés, webshop, SEO, menü, jóváhagyás, visszavonás, hiba, lassú), when a Wooltimate AI call is refused, or when the site has several MCP servers.
 metadata:
-  version: "1.2.19"
+  version: "1.3.0"
   works_with_plugin: ">=1.2.4"
 ---
 
@@ -16,8 +16,8 @@ fingerprint (`guides_fingerprint`). Every answer carries `_meta.guides`: when it
 `wooltimate-context` again and read the new guide.
 
 ## Version contract
-This skill is **1.2.19** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
-**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.2.19"}`.
+This skill is **1.3.0** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`) and works with Wooltimate AI
+**1.2.4 or newer**. The first call of a session is `wooltimate-context {"skill_version": "1.3.0"}`.
 - Its `companion_skill` / warnings say this skill is too old: tell the person in their language, in plain words, with
   the update steps the answer gives; a `hints` line: mention it once, do not interrupt the task.
 - The context refuses `skill_version` as an unknown field, or `versions.wooltimate_mcp` is below 1.2.4: the plugin is
@@ -51,6 +51,10 @@ This skill is **1.2.19** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin
   ids; `ask` says what they want). Offer each one in one sentence at the start of the session, do it only after the
   person's yes, then close it: `wooltimate-write {"tool": "wooltimate/request-done", "input": {"id": "<id>"}}` (declined:
   `"outcome": "declined"`). Do not ask again about the same request in a session. Guide `start#requests`.
+- The site's own note (`guide` in `wooltimate-context`, read at every start): propose a change with `site-note-update`
+  when the person asks (also the `site-note` request) or tells you a lasting rule of the site. Show the whole new text
+  first. It always needs the person's own yes – on a live site in wp-admin – and you never go around it: not with code,
+  an option writer or an undo. Plugin 1.3.0 or newer; guide `start#site-note`.
 - wp-admin menu names: the guides write them in English; tell the person the local name from the
   `wooltimate-context` → `admin_menu` map (e.g. "Connections" → "Kapcsolatok").
 
@@ -78,13 +82,14 @@ This skill is **1.2.19** (the `version` of `${CLAUDE_PLUGIN_ROOT}/.claude-plugin
 | `transfer` | Transfer module | downloading / uploading files through a one-time link; moving products / pages to another site (package-build on A, package-preview / package-import on B; script: `${CLAUDE_PLUGIN_ROOT}/skills/wooltimate/scripts/transfer.ps1` / `.sh`) |
 
 A guide written for an older version of its plugin or theme starts with "Checked with … up to …" – verify a step before
-relying on it. The site's admin can switch a guide off (Skills → Notes and guides); `start` always stays.
+relying on it. The site's admin can switch a guide off (Knowledge → Guides); `start` always stays.
 
 ## Symptom → guide
 | You see | Read |
 |---|---|
 | `approval_required`, `confirm_token`, `auto_approved` | `start` → Levels, modes, approvals |
 | `executed_without_confirm` (a destroy call ran at once), `key_page` (front / shop / cart page confirmed) | `start` (order, step 4); `references/10-levels-approvals-refusals.md` |
+| `closed_area`; customers' phone or e-mail, submitted forms, webhooks, payment methods, theme switch (plugin 1.3.0+) | `start` → Things closed by default: the person opens it in wp-admin with the number on their own phone; never ask for that number in the chat |
 | `code_refused` on a mail / `recipient` hook, `woocommerce_*_settings`, `function_exists` "Cannot redeclare" | `code-placement` → Rules; `references/12-code-and-markup-limits.md` |
 | a filter list renders empty after a reindex | `bricks-filter-index-status`; `references/05-bricks-product-filter-panel.md` |
 | `undo_conflict`, `kept_later_edits`, "the date / revisions did not come back" | `start` → Undo |

@@ -12,6 +12,8 @@ products for a page, a sale or a test.
 ## Images first
 `media-upload-link` (title + alt) → send the file with the `curl` line of the answer (one-time, 5 minutes; keep the link
 private). Several links can be asked for in one read batch; write calls are not batched – send them one by one.
+From 1.3.0, on `careful`: a link with `attach_to` a published item goes through `wooltimate-write` and asks first; without
+`attach_to` (or for a draft) it is a read call as before.
 
 ## Variable product in one call
 `wooltimate-write` → `woo-product-full` with `"type": "variable"`:
